@@ -20,6 +20,19 @@
     fa: {
       page_title: "شرکت داروسازی دارو درمان پارس (DDP)",
       top_adr: "گزارش عوارض جانبی",
+      top_adr_tooltip: "ثبت محرمانه و سریع گزارش عوارض دارویی برای پزشکان و بیماران",
+      kicker_featured: "محصولات شاخص",
+      kicker_areas: "حوزه‌های درمانی تخصصی",
+      kicker_archive: "سبد تخصصی دارویی",
+      kicker_about: "آشنایی با شرکت",
+      kicker_quality: "کیفیت و تحقیق و توسعه",
+      kicker_resources: "منابع علمی و ایمنی",
+      kicker_news: "اخبار و رویدادها",
+      kicker_gallery: "مستندات تصویری",
+      kicker_part: "فرصت‌های همکاری تجاری",
+      kicker_contact: "راه‌های ارتباطی",
+      hero_chip_1: "تحقیق و توسعه · علوم مولکولی",
+      hero_chip_2: "تضمین کیفیت · ایمنی دارو",
       nav_products: "محصولات",
       nav_company: "شرکت ما",
       nav_about: "درباره ما",
@@ -130,6 +143,25 @@
       status_needs_review: "نیازمند تأیید علمی",
       view_details: "مشاهده جزئیات",
       read_full: "مطالعه متن کامل ←",
+      open_sci_details: "مشاهده جزئیات علمی ←",
+      adr_badge_label: "فارماکوویژیلنس و ایمنی دارو",
+      adr_demo_notice: "نسخه دمو: اطلاعات واردشده صرفاً برای پیش‌نمایش تعاملی است و به هیچ سروری ارسال نمی‌شود.",
+      adr_step_of: (cur, tot) => `مرحله ${toFaDigits(cur)} از ${toFaDigits(tot)}`,
+      adr_prev: "مرحله قبلی",
+      adr_next: "مرحله بعد",
+      adr_submit: "ثبت پیش‌نمایش گزارش",
+      adr_reset: "ثبت گزارش جدید",
+      adr_official_link: "ورود به سامانه رسمی گزارش عوارض ↗",
+      adr_done_title: "پیش‌نمایش گزارش عوارض با موفقیت آماده شد",
+      adr_done_sub: "این خروجی جهت بررسی تجربه کاربری در نسخه دمو تولید شده است. برای ارسال رسمی و واقعی، از پیوند سامانه اصلی سایت استفاده کنید.",
+      tip_search: "جست‌وجوی سریع در ۳۸ محصول و مواد مؤثره",
+      tip_lang: "تغییر زبان رابط کاربری به انگلیسی (پیش‌نمایش)",
+      tip_partner: "ثبت درخواست همکاری پخش، تولید قراردادی یا صادرات",
+      tip_menu: "باز کردن منوی ناوبری",
+      tip_reset: "حذف تمام فیلترها و نمایش کل سبد محصولات",
+      tip_close: "بستن پنجره",
+      tip_wa_footer: "ارسال پیام مستقیم در واتساپ",
+      tip_rd_more: "برای مشاهده شرح فنی و استانداردها کلیک کنید",
       clinical_heading: "خلاصه اطلاعات علمی و رده درمانی",
       clinical_disclaimer: "اطلاعات این صفحه صرفاً برای آگاهی عمومی و کادر درمان ارائه شده است. تصمیم درمانی باید بر اساس ارزیابی پزشک معالج و منابع رسمی تجویز اتخاذ شود.",
       safety_heading: "اطلاعات ایمنی و فارماکوویژیلنس",
@@ -168,6 +200,19 @@
     en: {
       page_title: "Darou Darman Pars (DDP) — EN Preview",
       top_adr: "Report Adverse Event",
+      top_adr_tooltip: "Submit a confidential adverse drug reaction report for HCPs and patients",
+      kicker_featured: "PORTFOLIO HIGHLIGHTS",
+      kicker_areas: "THERAPEUTIC AREAS",
+      kicker_archive: "PRODUCT PORTFOLIO",
+      kicker_about: "ABOUT DDP",
+      kicker_quality: "QUALITY & R&D",
+      kicker_resources: "MEDICAL RESOURCES",
+      kicker_news: "NEWS & EVENTS",
+      kicker_gallery: "MEDIA GALLERY",
+      kicker_part: "PARTNERSHIPS & B2B",
+      kicker_contact: "CONTACT DDP",
+      hero_chip_1: "R&D · Molecular Science",
+      hero_chip_2: "QA / QC · PV",
       nav_products: "Products",
       nav_company: "Company",
       nav_about: "About Us",
@@ -278,6 +323,25 @@
       status_needs_review: "Pending Scientific Review",
       view_details: "View Details",
       read_full: "Read Full Content →",
+      open_sci_details: "View Scientific Details →",
+      adr_badge_label: "Pharmacovigilance & Drug Safety",
+      adr_demo_notice: "Demo mode: Entered information is strictly for interactive preview and is not transmitted to any server.",
+      adr_step_of: (cur, tot) => `Step ${cur} of ${tot}`,
+      adr_prev: "Previous Step",
+      adr_next: "Next Step",
+      adr_submit: "Preview Report",
+      adr_reset: "Start New Report",
+      adr_official_link: "Open Official ADR Portal ↗",
+      adr_done_title: "Adverse Event Report Preview Ready",
+      adr_done_sub: "Generated in demo mode only. Please use the official live portal link below to submit a real report.",
+      tip_search: "Quick search across 38 products & active ingredients",
+      tip_lang: "Switch interface back to Persian",
+      tip_partner: "Submit distribution, CMO, or export inquiry",
+      tip_menu: "Open navigation menu",
+      tip_reset: "Clear all filters and show full portfolio",
+      tip_close: "Close dialog",
+      tip_wa_footer: "Chat directly on WhatsApp",
+      tip_rd_more: "Click to read technical details and standards",
       clinical_heading: "Scientific Summary & Drug Class",
       clinical_disclaimer: "Provided for general and healthcare professional reference only. Clinical decisions should follow qualified physician evaluation and official prescribing information.",
       safety_heading: "Safety Information & Pharmacovigilance",
@@ -318,6 +382,145 @@
   let currentLang = "fa";
   let lastActiveProduct = null;
   let visibleLimit = PAGE_SIZE;
+  let revealObserver = null;
+  let adrWizardState = createInitialAdrState("");
+
+  function toFaDigits(val) {
+    return String(val ?? "").replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+  }
+
+  function createInitialAdrState(preselect) {
+    return {
+      step: 1,
+      submitted: false,
+      error: "",
+      data: {
+        reporter_first: "",
+        reporter_last: "",
+        reporter_role: "پزشک",
+        reporter_email: "",
+        reporter_mobile: "",
+        patient_age: "",
+        patient_age_unit: "سال",
+        patient_gender: "نامشخص",
+        patient_pregnancy: "نامشخص / غیرمرتبط",
+        patient_history: "",
+        drug_name: preselect || "",
+        drug_other: "",
+        drug_batch: "",
+        drug_start: "",
+        drug_stop: "",
+        drug_concurrent: "",
+        adr_desc: "",
+        adr_start: "",
+        adr_outcome: "در حال بهبود",
+        adr_treatment: ""
+      }
+    };
+  }
+
+  /* Interactive R&D / Quality Knowledge Topics */
+  const RD_TOPICS = {
+    formulation: {
+      badge: "فرمولاسیون و R&D",
+      code: "R&D",
+      color: "#0F766E",
+      soft: "#E6F7F5",
+      title: "فرمولاسیون تخصصی و توسعه دارویی",
+      title_en: "Advanced Pharmaceutical Formulation",
+      desc: "تیم تحقیق و توسعه دارو درمان پارس با تمرکز بر اشکال دارویی نوین و ترکیبات ثابت دوگانه، به دنبال افزایش زیست‌فراهمی، پایداری فیزیکوشیمیایی و بهبود پذیرش درمان توسط بیماران در بیماری‌های مزمن است.",
+      standards: [
+        "طراحی فرمولاسیون قرص‌های ترکیبی با دوز ثابت (FDC) جهت کاهش بار دارویی بیمار",
+        "بهینه‌سازی رهایش دارو در اشکال روکش‌دار، پیوسته‌رهش (SR) و بازشونده در دهان (ODT)",
+        "مطالعات پیش‌فرمولاسیون، سازگاری مواد جانبی و ارزیابی پایداری تسریع‌شده و بلندمدت",
+        "همکاری با شرکت‌های دانش‌بنیان جهت انتقال فناوری و بومی‌سازی فرآورده‌های تخصصی"
+      ],
+      filterFn: (p) => String(p.acf_fields.dosage_form || "").includes("دولایه") || String(p.acf_fields.dosage_form || "").includes("پیوسته") || String(p.acf_fields.dosage_form || "").includes("بازشونده") || String(p.acf_fields.dosage || "").includes("/"),
+      icon: `<circle cx="16" cy="10" r="4" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2"/><path d="M12 14l-5 10a2 2 0 001.8 3h14.4a2 2 0 001.8-3l-5-10" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.5 21h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`
+    },
+    qc_docs: {
+      badge: "کنترل و تضمین کیفیت",
+      code: "QA / QC",
+      color: "#0052CC",
+      soft: "#E6F0FF",
+      title: "کنترل کیفیت و مستندسازی علمی",
+      title_en: "Quality Control & Scientific Documentation",
+      desc: "کلیه مراحل تأمین مواد اولیه دارویی (API)، کنترل‌های حین تولید و آزمون‌های آزادسازی محصول نهایی تحت نظارت واحدهای تضمین کیفیت و آزمایشگاه کنترل کیفیت و همراه با پرونده فنی دقیق انجام می‌شود.",
+      standards: [
+        "ارزیابی و صحه‌گذاری روش‌های آنالیز دستگاهی برای مواد اولیه و محصولات نهایی",
+        "پایش مستمر پایداری و تطابق مشخصات فیزیکی، شیمیایی و میکروبی با فارماکوپه‌های معتبر",
+        "ثبت و مستندسازی یکپارچه پرونده ساخت (BMR) و ردیابی کامل سری ساخت‌ها",
+        "مستندسازی علمی ادعاهای دارویی و ارائه اطلاعات شفاف به پزشکان و داروسازان"
+      ],
+      filterFn: (p) => !p.needs_scientific_review,
+      icon: `<path d="M16 4l10 4v7.5c0 6-4.2 10.6-10 12.5-5.8-1.9-10-6.5-10-12.5V8l10-4z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 16l2.8 2.8L20.5 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`
+    },
+    fc_bilayer: {
+      badge: "فناوری قرص جامد",
+      code: "FC / Bilayer",
+      color: "#0F766E",
+      soft: "#E6F7F5",
+      title: "قرص‌های روکش‌دار و دولایه",
+      title_en: "Film-Coated & Bilayer Tablets",
+      desc: "روکش فیلمی (Film-Coated) از ماده مؤثره در برابر رطوبت و نور محافظت می‌کند و طعم نامطلوب دارو را می‌پوشاند؛ فناوری قرص‌های دولایه (Bilayer) نیز امکان جداسازی فیزیکی دو ماده مؤثره ناسازگار را در یک واحد دارویی فراهم می‌سازد.",
+      standards: [
+        "افزایش پایداری شیمیایی مواد حساس به رطوبت و اکسیداسیون",
+        "امکان ترکیب دو داروی مکمل در یک قرص جهت سهولت مصرف روزانه بیمار",
+        "کنترل یکنواختی وزن، سختی، زمان باز شدن و پروفایل انحلال هر دو لایه"
+      ],
+      filterFn: (p) => String(p.acf_fields.dosage_form || "").includes("روکش") || String(p.acf_fields.dosage_form || "").includes("دولایه"),
+      icon: `<rect x="5" y="10" width="22" height="12" rx="6" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2"/><line x1="16" y1="10" x2="16" y2="22" stroke="currentColor" stroke-width="2"/>`
+    },
+    sr_odt: {
+      badge: "رهایش کنترل‌شده و سریع",
+      code: "SR / ODT",
+      color: "#0052CC",
+      soft: "#E6F0FF",
+      title: "قرص‌های پیوسته‌رهش و بازشونده در دهان",
+      title_en: "Sustained-Release & Orally Disintegrating Tablets",
+      desc: "قرص‌های پیوسته‌رهش (SR) غلظت پلاسمایی یکنواخت‌تری را در طول روز حفظ می‌کنند و تعداد دفعات مصرف را کاهش می‌دهند؛ در مقابل، قرص‌های بازشونده در دهان (ODT) بدون نیاز به آب و به‌سرعت در دهان حل می‌شوند.",
+      standards: [
+        "پایش دقیق پروفایل انحلال چندنقطه‌ای برای تضمین آزادسازی تدریجی در فرم‌های SR",
+        "تنظیم تخلخل و زمان فروپاشی سریع دهانی در قرص‌های ODT مناسب بیماران دچار اختلال بلع",
+        "کاهش نوسان دوز پلاسمایی و بهبود پایبندی به درمان در بیماری‌های مزمن و حمله‌ای"
+      ],
+      filterFn: (p) => String(p.acf_fields.dosage_form || "").includes("پیوسته") || String(p.acf_fields.dosage_form || "").includes("بازشونده") || String(p.acf_fields.dosage_form || "").includes("دهانی") || String(p.name || "").includes("ریگارو"),
+      icon: `<circle cx="16" cy="16" r="10" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/><path d="M16 10v6l4 2.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`
+    },
+    susp_herbal: {
+      badge: "اشکال مایع و گیاهی",
+      code: "Susp / Herbal",
+      color: "#15803D",
+      soft: "#F0FDF4",
+      title: "سوسپانسیون‌های خوراکی و شربت‌های گیاهی",
+      title_en: "Oral Suspensions & Herbal Syrups",
+      desc: "طراحی اشکال مایع، سوسپانسیون‌های خوراکی (به‌ویژه با دوز دقیق برای اطفال و سالمندان) و شربت‌های گیاهی استانداردسازی‌شده نیازمند کنترل دقیق ویسکوزیته، همگنی توزیع ذرات و پایداری میکروبی است.",
+      standards: [
+        "استانداردسازی عصاره‌های گیاهی بر اساس ترکیبات نشانگر فعال",
+        "آزمون پایداری فیزیکی، ته‌نشینی کنترل‌شده و قابلیت تعلیق مجدد آسان در سوسپانسیون‌ها",
+        "پذیرش حسی و طعم‌سازی مناسب جهت مصرف آسان‌تر در کودکان و بزرگسالان"
+      ],
+      filterFn: (p) => String(p.acf_fields.dosage_form || "").includes("سوسپانسیون") || String(p.acf_fields.dosage_form || "").includes("شربت") || String(p.acf_fields.therapeutic_area || "").includes("گیاهی"),
+      icon: `<path d="M25 7C14 7 7 13.5 7 23c9.5 0 18-5.5 18-16z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 25c3.5-5 8-9 14-12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`
+    },
+    pv: {
+      badge: "ایمنی دارو و پایش",
+      code: "PV",
+      color: "#B91C1C",
+      soft: "#FEF2F2",
+      title: "پایش ایمنی پس از عرضه (فارماکوویژیلنس)",
+      title_en: "Post-Marketing Safety Monitoring (PV)",
+      desc: "نظام فارماکوویژیلنس (PV) دارو درمان پارس به‌منظور جمع‌آوری، ارزیابی، درک و پیشگیری از عوارض ناخواسته دارویی و ارتقای ایمنی بیماران در سراسر کشور فعال است.",
+      standards: [
+        "دریافت محرمانه و سریع گزارش عوارض جانبی از پزشکان، داروسازان، بیماران و همراهان",
+        "ثبت و تحلیل علمی سیگنال‌های ایمنی مطابق با ضوابط سازمان غذا و دارو",
+        "به‌روزرسانی مستمر اطلاعات ایمنی و راهنمای مصرف محصولات بر اساس شواهد جدید"
+      ],
+      filterFn: () => false,
+      ctaAdr: true,
+      icon: `<path d="M16 4l10 4v7.5c0 6-4.2 10.6-10 12.5-5.8-1.9-10-6.5-10-12.5V8l10-4z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.5 16h3l1.5-3.5 2.5 7 1.5-3.5h2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
+    }
+  };
 
   const els = {
     metaDesc: document.getElementById("metaDescriptionTag"),
@@ -507,8 +710,7 @@
         if (!href || href.startsWith("#/")) return;
         const targetId = href.slice(1);
         closeMegaMenus();
-        els.mobileMenu.classList.add("hidden");
-        els.mobileMenuBtn.setAttribute("aria-expanded", "false");
+        closeMobileMenu();
         if (!els.galleryRouteView.classList.contains("hidden")) {
           e.preventDefault();
           hideGalleryRouteView();
@@ -520,29 +722,51 @@
     });
   }
 
-  /* Header (Official Navy Logo, NO Scientific WhatsApp) & Footer (Official White Logo + Green WhatsApp) */
+  function closeMobileMenu() {
+    els.mobileMenu.classList.add("hidden");
+    els.mobileMenuBtn.setAttribute("aria-expanded", "false");
+  }
+
+  /* Guarantee clicking ANY link or button in the mobile drawer closes it immediately */
+  function bindMobileMenuLinks() {
+    els.mobileMenu.querySelectorAll("a, button").forEach((el) => {
+      el.addEventListener("click", () => {
+        const href = el.getAttribute("href") || "";
+        closeMobileMenu();
+        closeMegaMenus();
+        if (href.startsWith("#/")) {
+          setTimeout(() => window.scrollTo({ top: 0, behavior: "instant" }), 20);
+        }
+      });
+    });
+  }
+
+  /* Header (Official Navy Logo, NO Scientific WhatsApp, Prominent Safety-Red ADR Button) & Footer (Official White Logo + Green WhatsApp) */
   function renderHeaderAndFooter() {
     const groupText = currentLang === "fa"
       ? `زیرمجموعه ${META.parent_group_fa || "گروه دارویی اوین"}`
       : `Subsidiary of ${META.parent_group_en || "Avin Darou Group"}`;
 
     document.getElementById("topUtilityBar").innerHTML = `
-      <div class="flex flex-wrap items-center gap-3 sm:gap-4 min-w-0">
-        <span class="opacity-90 truncate">${esc(groupText)}</span>
-        <a href="${esc(safeUrl(META.phone_href))}" class="font-latin hover:underline opacity-95 inline-flex items-center gap-1.5">
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <span class="hidden sm:inline opacity-90 truncate">${esc(groupText)}</span>
+        <a href="${esc(safeUrl(META.phone_href))}" class="font-latin hover:underline opacity-95 inline-flex items-center gap-1.5 whitespace-nowrap" data-tooltip="${esc(currentLang === "fa" ? "تماس مستقیم با دفتر مرکزی دارو درمان پارس" : "Call DDP Head Office")}" >
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
           <span>${esc(META.phone_display)}</span>
         </a>
       </div>
-      <div class="flex items-center gap-3 shrink-0">
-        <a href="${esc(safeUrl(META.adr_url))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-red-200 hover:text-white transition-colors">
-          <span class="w-2 h-2 rounded-full bg-[#EF4444] ring-2 ring-red-300/40"></span>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="#/page/adr" class="adr-top-btn" data-tooltip="${esc(t("top_adr_tooltip"))}" aria-label="${esc(t("top_adr"))}">
+          <span class="adr-pulse-dot" aria-hidden="true"></span>
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
           <span>${esc(t("top_adr"))}</span>
         </a>
       </div>`;
 
-    document.getElementById("modalSafetyAdrLink").href = safeUrl(META.adr_url);
-    document.getElementById("modalFooterAdrLink").href = safeUrl(META.adr_url);
+    document.getElementById("modalSafetyAdrLink").href = "#/page/adr";
+    document.getElementById("modalSafetyAdrLink").removeAttribute("target");
+    document.getElementById("modalFooterAdrLink").href = "#/page/adr";
+    document.getElementById("modalFooterAdrLink").removeAttribute("target");
 
     const copyright = currentLang === "fa" ? META.copyright_fa : META.copyright_en;
     const waLabel = currentLang === "fa" ? "ارتباط در واتساپ: 09042804953" : "WhatsApp: 09042804953";
@@ -555,9 +779,10 @@
         </div>
         <div>
           <h3 class="text-white font-bold text-sm mb-4">${esc(t("footer_links"))}</h3>
-          <ul class="space-y-2 text-sm">
+          <ul class="space-y-2.5 text-sm">
             <li><a href="#products-archive" class="nav-anchor hover:text-white transition-colors">${esc(t("nav_products"))}</a></li>
             <li><a href="#about-ddp" class="nav-anchor hover:text-white transition-colors">${esc(t("nav_about"))}</a></li>
+            <li><a href="#quality-rd" class="nav-anchor hover:text-white transition-colors">${esc(t("nav_quality"))}</a></li>
             <li><a href="#/page/gallery" class="hover:text-white transition-colors">${esc(t("nav_gallery"))}</a></li>
             <li><a href="#contact-us" class="nav-anchor hover:text-white transition-colors">${esc(t("nav_contact"))}</a></li>
           </ul>
@@ -566,33 +791,44 @@
           <h3 class="text-white font-bold text-sm mb-4">${esc(t("footer_contact"))}</h3>
           <ul class="space-y-3 text-sm break-words">
             <li>
-              <a href="${esc(safeUrl(META.phone_href))}" class="font-latin hover:text-white transition-colors inline-flex items-center gap-2">
-                <svg class="w-4 h-4 text-blue-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                <span>${esc(META.phone_display)}</span>
+              <a href="${esc(safeUrl(META.phone_href))}" class="hover:text-white transition-colors inline-flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-[#0052CC]/25 border border-[#3B82F6]/40 text-blue-200 inline-flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </span>
+                <span class="font-latin font-semibold">${esc(META.phone_display)}</span>
               </a>
             </li>
             <li>
-              <a href="${esc(safeUrl(META.whatsapp_href))}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center gap-2 text-emerald-300 font-semibold">
-                <svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                  <circle cx="16" cy="16" r="15" fill="#25D366"/>
-                  <path d="M22.3 19.1c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z" fill="#FFFFFF"/>
-                </svg>
+              <a href="${esc(safeUrl(META.whatsapp_href))}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center gap-2.5 text-emerald-300 font-semibold" data-tooltip="${esc(t("tip_wa_footer"))}">
+                <span class="w-8 h-8 rounded-full bg-[#25D366] inline-flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M22.3 19.1c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z" fill="#FFFFFF"/>
+                  </svg>
+                </span>
                 <span>${esc(waLabel)}</span>
               </a>
             </li>
             <li>
-              <a href="mailto:${esc(META.email || "")}" class="font-latin hover:text-white transition-colors inline-flex items-center gap-2">
-                <svg class="w-4 h-4 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                <span>${esc(META.email)}</span>
+              <a href="mailto:${esc(META.email || "")}" class="hover:text-white transition-colors inline-flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-white/10 border border-white/20 text-slate-200 inline-flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </span>
+                <span class="font-latin text-xs">${esc(META.email)}</span>
               </a>
             </li>
-            <li class="text-xs text-slate-300 leading-relaxed">${esc(META.address)}</li>
+            <li class="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed pt-0.5">
+              <span class="w-8 h-8 rounded-full bg-[#0F766E]/30 border border-[#14B8A6]/40 text-teal-200 inline-flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </span>
+              <span>${esc(META.address)}</span>
+            </li>
           </ul>
         </div>
         <div>
           <h3 class="text-white font-bold text-sm mb-4">${esc(t("footer_safety"))}</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mb-3">${esc(t("footer_safety_desc"))}</p>
-          <a href="${esc(safeUrl(META.adr_url))}" target="_blank" rel="noopener noreferrer" class="btn-safety inline-flex items-center gap-2 px-4 py-2 text-xs">
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">${esc(t("footer_safety_desc"))}</p>
+          <a href="#/page/adr" class="btn-safety inline-flex items-center gap-2 px-4 py-2.5 text-xs tooltip-top" data-tooltip="${esc(t("top_adr_tooltip"))}">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
             <span>${esc(t("top_adr"))}</span>
           </a>
         </div>
@@ -877,7 +1113,144 @@
     }
   }
 
-  /* About Section */
+  /* Department Icon & Tint Helper */
+  function getDepartmentVisual(dept, idx) {
+    if (dept.needs_management_review) {
+      return {
+        color: "#C2410C",
+        soft: "rgba(194,65,12,0.10)",
+        bg: "#FFF7ED",
+        tag: "بازبینی محتوا",
+        svg: `<path d="M16 5l10 4v7c0 5.5-4 9.8-10 11.5C10 25.8 6 21.5 6 16V9l10-4z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 11.5v5.5M16 20.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>`
+      };
+    }
+    const n = String(dept.name || "");
+    if (n.includes("تحقیق")) {
+      return {
+        color: "#0F766E",
+        soft: "rgba(15,118,110,0.11)",
+        bg: "#E6F7F5",
+        tag: "علم و نوآوری",
+        svg: `<circle cx="16" cy="9" r="3.5" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2"/><path d="M12.5 12.5L7 23a2 2 0 001.8 3h14.4a2 2 0 001.8-3l-5.5-10.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.5 21h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`
+      };
+    }
+    if (n.includes("فناوری")) {
+      return {
+        color: "#0052CC",
+        soft: "rgba(0,82,204,0.10)",
+        bg: "#E6F0FF",
+        tag: "زیرساخت دیجیتال",
+        svg: `<rect x="6" y="7" width="20" height="7" rx="2" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2"/><rect x="6" y="18" width="20" height="7" rx="2" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2"/><circle cx="10.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="10.5" cy="21.5" r="1.3" fill="currentColor"/><path d="M15 10.5h7M15 21.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`
+      };
+    }
+    if (n.includes("بازاریابی") || n.includes("فروش")) {
+      return {
+        color: "#4338CA",
+        soft: "rgba(67,56,202,0.10)",
+        bg: "#EEF2FF",
+        tag: "شبکه پخش و علمی",
+        svg: `<path d="M6 25h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="8" y="16" width="4" height="9" rx="1" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="11" width="4" height="14" rx="1" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><rect x="20" y="7" width="4" height="18" rx="1" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.8"/>`
+      };
+    }
+    return {
+      color: "#0A2540",
+      soft: "rgba(10,37,64,0.10)",
+      bg: "#F1F5F9",
+      tag: `واحد ${toFaDigits(idx + 1)}`,
+      svg: `<rect x="7" y="7" width="18" height="18" rx="4" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/><path d="M12 16h8M16 12v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`
+    };
+  }
+
+  function openDepartmentReader(idx) {
+    const about = STATIC.about || {};
+    const dept = (about.departments || [])[idx];
+    if (!dept) return;
+    const vis = getDepartmentVisual(dept, idx);
+    openReader({
+      badges: `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:${vis.bg};color:${vis.color};">${esc(t("about_depts_t"))}</span>` +
+        (dept.needs_management_review ? mgmtBadge(dept.review_note) : "") + faContentTag(),
+      title: dept.name,
+      bodyHtml: `
+        <div class="flex items-center gap-4 p-4 rounded-xl border border-[#E2E8F0]" style="background:${vis.bg};">
+          <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center shrink-0" style="color:${vis.color};">
+            <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">${vis.svg}</svg>
+          </div>
+          <div>
+            <div class="text-xs font-bold" style="color:${vis.color};">${esc(vis.tag)}</div>
+            <div class="text-sm font-extrabold text-[#0A2540] mt-0.5">${esc(dept.name)}</div>
+          </div>
+        </div>
+        ${dept.needs_management_review ? `<div class="p-3.5 rounded-lg bg-[#FFF7ED] border border-[#FDBA74] text-xs text-[#9A3412] leading-relaxed"><strong>${esc(MGMT_REVIEW_LABEL)}:</strong> ${esc(dept.review_note)}</div>` : ""}
+        <div class="space-y-3">${String(dept.description || "").split("\n").filter(Boolean).map((p) => `<p class="text-sm leading-8 text-[#1E293B]">${esc(p)}</p>`).join("")}</div>`,
+      footerHtml: `<a href="#/page/about" class="text-xs font-semibold text-[#0052CC] hover:underline">${esc(t("about_full_btn"))}</a>`
+    });
+  }
+
+  function openRdTopicReader(topicKey) {
+    const topic = RD_TOPICS[topicKey];
+    if (!topic) return;
+    if (topic.ctaAdr) {
+      history.pushState({ modal: "adr" }, "", "#/page/adr");
+      openAdrWizard("");
+      return;
+    }
+    const matching = PRODUCTS.filter(topic.filterFn).slice(0, 6);
+    const title = currentLang === "fa" ? topic.title : topic.title_en;
+
+    openReader({
+      badges: `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:${topic.soft};color:${topic.color};">${esc(topic.badge)}</span><span class="font-latin text-xs font-bold px-2 py-0.5 rounded-full bg-[#0A2540] text-white">${esc(topic.code)}</span>`,
+      title,
+      bodyHtml: `
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5 rounded-xl border border-[#E2E8F0]" style="background:${topic.soft};">
+          <div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center shrink-0" style="color:${topic.color};">
+            <svg class="w-9 h-9" viewBox="0 0 32 32" fill="none">${topic.icon}</svg>
+          </div>
+          <p class="text-sm leading-7 text-[#1E293B]">${esc(topic.desc)}</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm text-[#0A2540] mb-3">${esc(currentLang === "fa" ? "اصول و استانداردهای کلیدی" : "Key Technical Standards")}</h3>
+          <ul class="space-y-2">
+            ${topic.standards.map((st) => `
+              <li class="flex items-start gap-2.5 text-sm text-[#334155] p-3 rounded-lg bg-[#F4F7FA] border border-[#E2E8F0]">
+                <svg class="w-4 h-4 shrink-0 mt-0.5" style="color:${topic.color};" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>${esc(st)}</span>
+              </li>`).join("")}
+          </ul>
+        </div>
+        ${matching.length ? `
+        <div>
+          <h3 class="font-bold text-sm text-[#0A2540] mb-2.5">${esc(currentLang === "fa" ? "نمونه محصولات مرتبط در سبد DDP" : "Sample Products in DDP Portfolio")}</h3>
+          <div class="flex flex-wrap gap-2">
+            ${matching.map((p) => `<button type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold border border-[#E2E8F0] bg-white text-[#0A2540] hover:border-[#0052CC] hover:text-[#0052CC] transition-colors" data-rd-product-slug="${esc(p.slug)}">${esc(p.name)} <span class="text-[#475569] font-normal">(${esc(p.acf_fields.dosage_form)})</span></button>`).join("")}
+          </div>
+        </div>` : ""}`,
+      footerHtml: `<a href="#products-archive" class="nav-anchor text-xs font-semibold text-[#0052CC] hover:underline" data-close-reader-jump="1">${esc(t("featured_all"))}</a>`
+    });
+
+    const rb = document.getElementById("readerBody");
+    rb.querySelectorAll("[data-rd-product-slug]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const slug = btn.getAttribute("data-rd-product-slug");
+        const prod = PRODUCTS.find((p) => p.slug === slug);
+        if (prod) {
+          closeReaderModal(false);
+          const targetHash = `#/products/${encodeURIComponent(prod.slug)}`;
+          history.pushState({ modal: "product", slug: prod.slug }, "", targetHash);
+          openProductModal(prod);
+        }
+      });
+    });
+    const jump = document.getElementById("readerFooter").querySelector("[data-close-reader-jump]");
+    if (jump) {
+      jump.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeReaderModal(true);
+        document.getElementById("products-archive").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
+
+  /* About Section — Modern Alternating Graphical Timeline & Interactive Departments */
   function renderAboutSection() {
     const about = STATIC.about || {};
     document.getElementById("aboutSectionHeading").textContent = about.title || t("nav_about");
@@ -885,95 +1258,149 @@
     const intro = (about.intro_paragraphs || []).map((p) => `<p class="text-sm leading-7 text-[#334155]">${esc(p)}</p>`).join("");
     const fb = fallbackSvg("DDP");
     const aboutImgs = (about.images || []).slice(0, 2).map((im) => `
-      <div class="rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F4F7FA] aspect-[16/10]">
+      <div class="rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F4F7FA] aspect-[16/10] shadow-sm">
         <img src="${esc(safeImgSrc(im.src, fb))}" alt="${esc(im.alt)}" loading="lazy" class="w-full h-full object-cover" data-fallback="${esc(fb)}" />
       </div>`).join("");
 
-    const timelineHtml = (about.timeline || []).map((item) => `
-      <div class="timeline-item pb-5">
-        <span class="timeline-dot ${item.needs_management_review ? "timeline-dot-review" : ""}"></span>
-        <div class="flex flex-wrap items-center gap-2 mb-1">
-          <span class="font-bold text-sm text-[#0A2540]">${esc(item.year)}</span>
-          ${item.needs_management_review ? mgmtBadge(item.review_note) : ""}
+    const timelineHtml = (about.timeline || []).map((item, idx) => `
+      <div class="timeline-modern-row reveal-on-scroll ${idx % 2 === 1 ? "reveal-delay-1" : ""}">
+        <span class="timeline-modern-node ${item.needs_management_review ? "is-review" : ""}" aria-hidden="true"></span>
+        <div class="timeline-modern-card ${item.needs_management_review ? "is-review" : ""}">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="timeline-year-pill ${item.needs_management_review ? "is-review" : ""}">${esc(item.year)}</span>
+            ${item.needs_management_review ? mgmtBadge(item.review_note) : `<span class="text-[11px] font-semibold text-[#0F766E]">${esc(currentLang === "fa" ? "نقطه عطف" : "Milestone")}</span>`}
+          </div>
+          <p class="text-xs sm:text-sm leading-7 ${item.needs_management_review ? "text-[#7C2D12]" : "text-[#334155]"}">${esc(item.text)}</p>
+          ${item.needs_management_review && item.review_note ? `<div class="mt-2.5 pt-2 border-t border-[#FED7AA] text-[11px] font-semibold text-[#9A3412]">${esc(item.review_note)}</div>` : ""}
         </div>
-        <p class="text-xs sm:text-sm leading-6 ${item.needs_management_review ? "text-[#9A3412] bg-[#FFF7ED] border border-[#FED7AA] p-2.5 rounded-lg" : "text-[#475569]"}">${esc(item.text)}</p>
-        ${item.needs_management_review && item.review_note ? `<p class="text-[11px] text-[#9A3412] mt-1 font-medium">${esc(item.review_note)}</p>` : ""}
       </div>`).join("");
 
-    const deptsHtml = (about.departments || []).map((d) => `
-      <div class="ddp-card p-5 ${d.needs_management_review ? "border-[#FDBA74] bg-[#FFF7ED]/50" : "bg-[#F4F7FA]"}">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <h3 class="font-bold text-sm text-[#0A2540]">${esc(d.name)}</h3>
-          ${d.needs_management_review ? mgmtBadge(d.review_note) : ""}
+    const deptsHtml = (about.departments || []).map((d, idx) => {
+      const vis = getDepartmentVisual(d, idx);
+      return `
+      <button type="button" class="dept-card p-5 reveal-on-scroll ${idx % 2 === 1 ? "reveal-delay-1" : ""}" style="--dept-color:${vis.color};--dept-soft:${vis.soft};" data-dept-idx="${idx}">
+        <div class="flex items-start justify-between gap-2 mb-3 w-full">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-sm" style="background-color:${vis.bg};color:${vis.color};">
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">${vis.svg}</svg>
+          </div>
+          ${d.needs_management_review ? mgmtBadge(d.review_note) : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:${vis.bg};color:${vis.color};">${esc(vis.tag)}</span>`}
         </div>
-        <p class="text-xs leading-6 text-[#475569] line-clamp-3">${esc(d.description)}</p>
-        ${d.needs_management_review && d.review_note ? `<p class="text-[11px] font-medium text-[#9A3412] mt-2">${esc(d.review_note)}</p>` : ""}
-      </div>`).join("");
+        <h3 class="font-bold text-sm text-[#0A2540] mb-1.5">${esc(d.name)}</h3>
+        <p class="text-xs leading-6 text-[#475569] line-clamp-3 flex-1">${esc(d.description)}</p>
+        ${d.needs_management_review && d.review_note ? `<p class="text-[11px] font-medium text-[#9A3412] mt-2 line-clamp-2">${esc(d.review_note)}</p>` : ""}
+        <div class="mt-3 pt-2.5 border-t border-[#E2E8F0] w-full flex items-center justify-between text-xs font-bold" style="color:${vis.color};">
+          <span>${esc(t("open_sci_details"))}</span>
+        </div>
+      </button>`;
+    }).join("");
 
     const mount = document.getElementById("aboutContentMount");
     mount.innerHTML = `
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="grid lg:grid-cols-12 gap-8 items-center reveal-on-scroll">
         <div class="lg:col-span-6 space-y-4">
           <div class="flex items-center gap-2">${faContentTag()}</div>
           ${intro}
-          <div class="grid sm:grid-cols-2 gap-3 pt-2">${aboutImgs}</div>
         </div>
-        <div id="about-timeline" class="lg:col-span-6">
-          <h3 class="font-bold text-base text-[#0A2540] mb-4">${esc(t("about_timeline_t"))}</h3>
-          <div>${timelineHtml}</div>
-        </div>
+        <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">${aboutImgs}</div>
       </div>
+
+      <div id="about-timeline" class="pt-4">
+        <div class="text-center max-w-2xl mx-auto mb-8 reveal-on-scroll">
+          <span class="text-xs font-bold text-[#0F766E]">${esc(currentLang === "fa" ? "مسیر رشد از آغاز تا امروز" : "OUR JOURNEY")}</span>
+          <h3 class="font-extrabold text-xl sm:text-2xl text-[#0A2540] mt-1">${esc(t("about_timeline_t"))}</h3>
+        </div>
+        <div class="ddp-timeline-modern max-w-5xl mx-auto">${timelineHtml}</div>
+      </div>
+
       <div class="pt-4">
-        <h3 class="font-bold text-base text-[#0A2540] mb-4">${esc(t("about_depts_t"))}</h3>
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-5 reveal-on-scroll">
+          <h3 class="font-extrabold text-lg sm:text-xl text-[#0A2540]">${esc(t("about_depts_t"))}</h3>
+          <span class="text-xs text-[#475569]">${esc(currentLang === "fa" ? "برای مطالعه شرح کامل هر واحد کلیک کنید" : "Click any department card for full details")}</span>
+        </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${deptsHtml}</div>
       </div>`;
+
     attachFallbacks(mount);
+    mount.querySelectorAll("[data-dept-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => openDepartmentReader(Number(btn.getAttribute("data-dept-idx"))));
+    });
   }
 
   function renderQualityAndPartnership() {
     document.getElementById("qualityRdMount").innerHTML = `
       <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div class="lg:col-span-6 space-y-5">
-          <span class="inline-flex items-center gap-2 text-xs font-bold px-3 py-1 rounded-full badge-teal font-latin">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span>QUALITY &amp; R&amp;D
+        <div class="lg:col-span-6 space-y-5 reveal-on-scroll">
+          <span class="inline-flex items-center gap-2 text-xs font-bold px-3 py-1 rounded-full badge-teal">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span>${esc(t("kicker_quality"))}
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">${esc(t("rd_title"))}</h2>
           <p class="text-sm sm:text-base text-[#475569] leading-relaxed">${esc(t("rd_desc"))}</p>
-          <div class="grid sm:grid-cols-2 gap-3 pt-1">
-            <div class="p-4 rounded-xl bg-white border border-[#E2E8F0] shadow-sm">
-              <div class="font-bold text-sm text-[#0F766E]">${esc(t("rd_box1_t"))}</div>
-              <p class="text-xs text-[#475569] mt-1.5 leading-relaxed">${esc(t("rd_box1_d"))}</p>
-            </div>
-            <div class="p-4 rounded-xl bg-white border border-[#E2E8F0] shadow-sm">
-              <div class="font-bold text-sm text-[#0F766E]">${esc(t("rd_box2_t"))}</div>
-              <p class="text-xs text-[#475569] mt-1.5 leading-relaxed">${esc(t("rd_box2_d"))}</p>
-            </div>
+          <div class="grid sm:grid-cols-2 gap-3.5 pt-1">
+            <button type="button" class="rd-interactive-card p-4 sm:p-5 flex flex-col justify-between group" data-rd-topic="formulation" data-tooltip="${esc(t("tip_rd_more"))}">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-[#E6F7F5] text-[#0F766E] flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none">${RD_TOPICS.formulation.icon}</svg>
+                </div>
+                <div class="font-bold text-sm text-[#0A2540] group-hover:text-[#0F766E] transition-colors">${esc(t("rd_box1_t"))}</div>
+                <p class="text-xs text-[#475569] mt-1.5 leading-relaxed">${esc(t("rd_box1_d"))}</p>
+              </div>
+              <span class="text-xs font-bold text-[#0F766E] mt-3 inline-flex items-center gap-1">${esc(t("open_sci_details"))}</span>
+            </button>
+            <button type="button" class="rd-interactive-card p-4 sm:p-5 flex flex-col justify-between group" style="border-top-color:#0052CC;" data-rd-topic="qc_docs" data-tooltip="${esc(t("tip_rd_more"))}">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-[#E6F0FF] text-[#0052CC] flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none">${RD_TOPICS.qc_docs.icon}</svg>
+                </div>
+                <div class="font-bold text-sm text-[#0A2540] group-hover:text-[#0052CC] transition-colors">${esc(t("rd_box2_t"))}</div>
+                <p class="text-xs text-[#475569] mt-1.5 leading-relaxed">${esc(t("rd_box2_d"))}</p>
+              </div>
+              <span class="text-xs font-bold text-[#0052CC] mt-3 inline-flex items-center gap-1">${esc(t("open_sci_details"))}</span>
+            </button>
           </div>
           <div class="flex flex-wrap gap-2 pt-1">
             <span class="font-latin text-xs font-semibold px-3 py-1 rounded-full bg-[#0A2540] text-white">QA / QC</span>
-            <span class="font-latin text-xs font-semibold px-3 py-1 rounded-full bg-[#E6F0FF] text-[#0052CC]">GMP Standards</span>
-            <span class="font-latin text-xs font-semibold px-3 py-1 rounded-full bg-[#E6F7F5] text-[#0F766E]">Formulation R&amp;D</span>
-            <span class="font-latin text-xs font-semibold px-3 py-1 rounded-full bg-[#FEF2F2] text-[#B91C1C]">Pharmacovigilance</span>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#E6F0FF] text-[#0052CC]">${esc(currentLang === "fa" ? "استانداردهای GMP" : "GMP Standards")}</span>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#E6F7F5] text-[#0F766E]">${esc(currentLang === "fa" ? "تحقیق و توسعه فرمولاسیون" : "Formulation R&D")}</span>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#FEF2F2] text-[#B91C1C]">${esc(currentLang === "fa" ? "فارماکوویژیلنس (PV)" : "Pharmacovigilance")}</span>
           </div>
         </div>
-        <div class="lg:col-span-6 space-y-4">
+        <div class="lg:col-span-6 space-y-4 reveal-on-scroll reveal-delay-1">
           <div class="rd-art-frame">
             <img src="assets/img/rd-scientific-art.jpg" alt="تصویرسازی علمی آزمایشگاه تحقیق و توسعه و کنترل کیفیت دارو درمان پارس" class="w-full h-auto block object-cover aspect-[16/9]" />
           </div>
-          <div class="rounded-xl bg-[#0A2540] text-white p-5 sm:p-6 grid sm:grid-cols-2 gap-3 text-xs">
-            <div class="flex items-center justify-between gap-2 bg-white/5 rounded-lg px-3 py-2.5 border border-white/10"><span>${esc(t("rd_step1"))}</span><span class="font-latin text-[#99F6E4] font-semibold shrink-0">FC / Bilayer</span></div>
-            <div class="flex items-center justify-between gap-2 bg-white/5 rounded-lg px-3 py-2.5 border border-white/10"><span>${esc(t("rd_step2"))}</span><span class="font-latin text-[#99F6E4] font-semibold shrink-0">SR / ODT</span></div>
-            <div class="flex items-center justify-between gap-2 bg-white/5 rounded-lg px-3 py-2.5 border border-white/10"><span>${esc(t("rd_step3"))}</span><span class="font-latin text-[#99F6E4] font-semibold shrink-0">Susp / Herbal</span></div>
-            <div class="flex items-center justify-between gap-2 bg-white/5 rounded-lg px-3 py-2.5 border border-white/10"><span>${esc(t("rd_step4"))}</span><span class="font-latin text-red-200 font-semibold shrink-0">PV</span></div>
+          <div class="rounded-xl bg-[#0A2540] text-white p-4 sm:p-5 space-y-2.5 shadow-lg">
+            <div class="text-[11px] font-semibold text-slate-300 px-1">${esc(currentLang === "fa" ? "برای مشاهده جزئیات فنی، روی هر فناوری کلیک کنید:" : "Click any technology pill for technical details:")}</div>
+            <div class="grid sm:grid-cols-2 gap-2.5 text-xs">
+              <button type="button" class="rd-pill-btn tooltip-top tooltip-center" data-rd-topic="fc_bilayer" data-tooltip="${esc(t("tip_rd_more"))}">
+                <span class="font-medium">${esc(t("rd_step1"))}</span>
+                <span class="font-latin text-[#5EEAD4] font-bold shrink-0 px-2 py-0.5 rounded bg-white/10">FC / Bilayer</span>
+              </button>
+              <button type="button" class="rd-pill-btn tooltip-top tooltip-center" data-rd-topic="sr_odt" data-tooltip="${esc(t("tip_rd_more"))}">
+                <span class="font-medium">${esc(t("rd_step2"))}</span>
+                <span class="font-latin text-[#93C5FD] font-bold shrink-0 px-2 py-0.5 rounded bg-white/10">SR / ODT</span>
+              </button>
+              <button type="button" class="rd-pill-btn tooltip-top tooltip-center" data-rd-topic="susp_herbal" data-tooltip="${esc(t("tip_rd_more"))}">
+                <span class="font-medium">${esc(t("rd_step3"))}</span>
+                <span class="font-latin text-[#86EFAC] font-bold shrink-0 px-2 py-0.5 rounded bg-white/10">Susp / Herbal</span>
+              </button>
+              <button type="button" class="rd-pill-btn rd-pill-safety tooltip-top tooltip-center" data-rd-topic="pv" data-tooltip="${esc(t("top_adr_tooltip"))}">
+                <span class="font-medium">${esc(t("rd_step4"))}</span>
+                <span class="font-latin text-red-200 font-bold shrink-0 px-2 py-0.5 rounded bg-red-500/25">PV</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>`;
+
+    document.getElementById("qualityRdMount").querySelectorAll("[data-rd-topic]").forEach((btn) => {
+      btn.addEventListener("click", () => openRdTopicReader(btn.getAttribute("data-rd-topic")));
+    });
 
     document.getElementById("partnershipGrid").innerHTML = [1, 2, 3].map((i) => {
       const colors = ["#0052CC", "#0F766E", "#0A2540"];
       const c = colors[i - 1];
       return `
-      <div class="audience-card p-6" style="--accent-color:${c};--accent-soft:rgba(0,82,204,0.08);">
+      <div class="audience-card p-6 reveal-on-scroll ${i === 2 ? "reveal-delay-1" : i === 3 ? "reveal-delay-2" : ""}" style="--accent-color:${c};--accent-soft:rgba(0,82,204,0.08);">
         <div class="font-latin text-xs font-extrabold mb-2" style="color:${c};">0${i}</div>
         <h3 class="font-bold text-[#0A2540]">${esc(t(`part_${i}_t`))}</h3>
         <p class="text-sm text-[#475569] mt-2 leading-relaxed">${esc(t(`part_${i}_d`))}</p>
@@ -981,6 +1408,7 @@
     }).join("");
   }
 
+  /* Medical Resources — 3 Balanced Cards with Rich Graphical Headers */
   function renderMedicalResources() {
     const adr = STATIC.adr || {};
     const articleCards = ARTICLES.map((a) => {
@@ -1003,23 +1431,43 @@
     }).join("");
 
     const dbCard = `
-      <a href="#products-archive" class="nav-anchor ddp-card p-6 flex flex-col justify-between group bg-[#F4F7FA]">
-        <div>
-          <span class="inline-block text-xs font-bold text-[#0F766E] mb-2">${esc(currentLang === "fa" ? "بانک اطلاعات دارو" : "Product Database")}</span>
-          <h3 class="font-bold text-lg text-[#0A2540] group-hover:text-[#0F766E]">${esc(currentLang === "fa" ? `مشخصات علمی ${PRODUCTS.length} محصول` : `${PRODUCTS.length} Product Specifications`)}</h3>
-          <p class="text-sm text-[#475569] mt-2 leading-relaxed">${esc(currentLang === "fa" ? "جست‌وجو و فیلتر بر اساس نام ژنریک، ماده مؤثره، شکل دارویی و دوز." : "Filter by generic name, active ingredient, dosage form, and strength.")}</p>
+      <a href="#products-archive" class="nav-anchor ddp-card overflow-hidden flex flex-col group">
+        <div class="resource-visual-header resource-header-db text-white">
+          <div class="w-16 h-16 rounded-2xl bg-white/12 border border-white/25 backdrop-blur-sm flex items-center justify-center mb-3 shadow-lg">
+            <svg class="w-9 h-9 text-[#5EEAD4]" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <ellipse cx="18" cy="9" rx="11" ry="4.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2"/>
+              <path d="M7 9v9c0 2.5 4.9 4.5 11 4.5s11-2 11-4.5V9" stroke="currentColor" stroke-width="2"/>
+              <path d="M7 18v9c0 2.5 4.9 4.5 11 4.5s11-2 11-4.5v-9" stroke="currentColor" stroke-width="2"/>
+              <circle cx="26" cy="24" r="4" fill="#0A2540" stroke="#93C5FD" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white">${esc(currentLang === "fa" ? `${toFaDigits(PRODUCTS.length)} محصول تخصصی` : `${PRODUCTS.length} Active Products`)}</span>
         </div>
-        <span class="text-xs font-semibold text-[#0F766E] mt-4">${esc(t("featured_all"))}</span>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="text-xs font-bold text-[#0F766E] mb-2">${esc(currentLang === "fa" ? "بانک اطلاعات دارو" : "Product Database")}</div>
+          <h3 class="font-bold text-[#0A2540] group-hover:text-[#0F766E] leading-snug">${esc(currentLang === "fa" ? `مشخصات علمی ${toFaDigits(PRODUCTS.length)} محصول` : `${PRODUCTS.length} Product Specifications`)}</h3>
+          <p class="text-xs text-[#475569] mt-2 leading-relaxed flex-1">${esc(currentLang === "fa" ? "جست‌وجو و فیلتر زنده بر اساس نام ژنریک، ماده مؤثره، حوزه درمانی، شکل دارویی و دوز." : "Filter by generic name, active ingredient, dosage form, and strength.")}</p>
+          <span class="text-xs font-semibold text-[#0F766E] mt-4">${esc(t("featured_all"))}</span>
+        </div>
       </a>`;
 
     const adrCard = `
-      <a href="${esc(safeUrl(adr.hash_route || "#/page/adr"))}" class="ddp-card p-6 border-[#FECACA] bg-[#FEF2F2]/60 flex flex-col justify-between group">
-        <div>
-          <span class="inline-block text-xs font-bold text-[#B91C1C] mb-2">${esc(currentLang === "fa" ? "ایمنی دارو / PV" : "Drug Safety / PV")}</span>
-          <h3 class="font-bold text-lg text-[#B91C1C]">${esc(adr.title || t("top_adr"))}</h3>
-          <p class="text-sm text-[#7F1D1D] mt-2 leading-relaxed">${esc(adr.meta_description || t("footer_safety_desc"))}</p>
+      <a href="#/page/adr" class="ddp-card overflow-hidden flex flex-col group border-[#FECACA]">
+        <div class="resource-visual-header resource-header-adr text-white">
+          <div class="w-16 h-16 rounded-2xl bg-white/12 border border-white/25 backdrop-blur-sm flex items-center justify-center mb-3 shadow-lg">
+            <svg class="w-9 h-9 text-white" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M18 4l12 4.5v8.5c0 6.8-5 12-12 14.5C11 29 6 23.8 6 17V8.5L18 4z" fill="#FFFFFF" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M11 18.5h4l2-4.5 3 9 2-4.5h3" stroke="#FEE2E2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/15 border border-white/30 text-white">${esc(currentLang === "fa" ? "فرم ۴ مرحله‌ای محرمانه" : "Confidential 4-Step Form")}</span>
         </div>
-        <span class="text-xs font-bold text-[#B91C1C] mt-4">${esc(t("read_full"))}</span>
+        <div class="p-5 flex flex-col flex-1 bg-[#FEF2F2]/35">
+          <div class="text-xs font-bold text-[#B91C1C] mb-2">${esc(currentLang === "fa" ? "ایمنی دارو و فارماکوویژیلنس" : "Drug Safety / PV")}</div>
+          <h3 class="font-bold text-[#B91C1C] leading-snug">${esc(adr.title || t("top_adr"))}</h3>
+          <p class="text-xs text-[#7F1D1D] mt-2 leading-relaxed flex-1">${esc(adr.meta_description || t("footer_safety_desc"))}</p>
+          <span class="text-xs font-bold text-[#B91C1C] mt-4">${esc(currentLang === "fa" ? "شروع گزارش عوارض ←" : "Start ADR Report →")}</span>
+        </div>
       </a>`;
 
     const grid = document.getElementById("medicalResourcesGrid");
@@ -1077,25 +1525,52 @@
     document.getElementById("contactSectionHeading").textContent = c.title || t("nav_contact");
     document.getElementById("contactContentMount").innerHTML = `
       <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
-        <div class="ddp-card p-5">
-          <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_phone"))}</div>
-          <a href="${esc(safeUrl(c.phone_href))}" class="font-latin text-lg font-extrabold text-[#0A2540] hover:text-[#0052CC] block mt-1">${esc(c.phone_display)}</a>
+        <div class="ddp-card p-5 flex items-start gap-3.5">
+          <span class="contact-icon-circle bg-[#0052CC] text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_phone"))}</div>
+            <a href="${esc(safeUrl(c.phone_href))}" class="font-latin text-lg font-extrabold text-[#0A2540] hover:text-[#0052CC] block mt-0.5">${esc(c.phone_display)}</a>
+          </div>
         </div>
-        <div class="ddp-card p-5">
-          <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_wa"))}</div>
-          <a href="${esc(safeUrl(c.whatsapp_href))}" target="_blank" rel="noopener noreferrer" class="font-latin text-base font-bold text-[#0F766E] hover:underline block mt-1">${esc(c.whatsapp_display || "09042804953")}</a>
+        <div class="ddp-card p-5 flex items-start gap-3.5">
+          <span class="contact-icon-circle bg-[#25D366] text-white">
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M22.3 19.1c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_wa"))}</div>
+            <a href="${esc(safeUrl(c.whatsapp_href))}" target="_blank" rel="noopener noreferrer" class="font-latin text-base font-bold text-[#0F766E] hover:underline block mt-0.5">${esc(c.whatsapp_display || "09042804953")}</a>
+          </div>
         </div>
-        <div class="ddp-card p-5">
-          <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_email"))}</div>
-          <a href="mailto:${esc(c.email || "")}" class="font-latin text-sm font-bold text-[#0052CC] hover:underline block mt-1 break-all">${esc(c.email)}</a>
+        <div class="ddp-card p-5 flex items-start gap-3.5">
+          <span class="contact-icon-circle bg-[#0A2540] text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_email"))}</div>
+            <a href="mailto:${esc(c.email || "")}" class="font-latin text-sm font-bold text-[#0052CC] hover:underline block mt-0.5 break-all">${esc(c.email)}</a>
+          </div>
         </div>
-        <div class="ddp-card p-5">
-          <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_hours"))}</div>
-          <div class="text-sm font-bold text-[#0A2540] mt-1">${esc(c.working_hours)}</div>
+        <div class="ddp-card p-5 flex items-start gap-3.5">
+          <span class="contact-icon-circle bg-[#0F766E] text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_hours"))}</div>
+            <div class="text-sm font-bold text-[#0A2540] mt-0.5">${esc(c.working_hours)}</div>
+          </div>
         </div>
-        <div class="ddp-card p-5 sm:col-span-2">
-          <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_address"))}</div>
-          <div class="text-sm font-bold text-[#0A2540] mt-1 leading-relaxed">${esc(c.address)}</div>
+        <div class="ddp-card p-5 sm:col-span-2 flex items-start gap-3.5 bg-[#F8FAFC]">
+          <span class="contact-icon-circle bg-[#4338CA] text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_address"))}</div>
+            <div class="text-sm font-bold text-[#0A2540] mt-0.5 leading-relaxed">${esc(c.address)}</div>
+          </div>
         </div>
       </div>
       <div class="lg:col-span-6 ddp-card p-6 bg-[#F4F7FA]">
@@ -1152,13 +1627,14 @@
     const gallery = STATIC.gallery || {};
     setMetaDescription(gallery.meta_description || META.home_meta_description);
 
-    const itemsHtml = (gallery.items || []).map((im) => {
+    const itemsHtml = (gallery.items || []).map((im, idx) => {
       const fb = fallbackSvg(im.title);
       const headingTag = im.heading_level === "h2" ? "h2" : "h3";
+      const lazyAttr = idx < 4 ? "" : ` loading="lazy"`;
       return `
         <article class="ddp-card overflow-hidden">
           <div class="media-cover">
-            <img src="${esc(safeImgSrc(im.src, fb))}" alt="${esc(im.alt)}" loading="lazy" data-fallback="${esc(fb)}" />
+            <img src="${esc(safeImgSrc(im.src, fb))}" alt="${esc(im.alt)}"${lazyAttr} data-fallback="${esc(fb)}" />
           </div>
           <div class="p-4">
             <div class="text-xs font-semibold text-[#0052CC] mb-1">${esc(im.category)}</div>
@@ -1279,24 +1755,299 @@
     });
   }
 
-  function openAdrReader() {
+  /* Interactive 4-Step ADR Wizard (100% Persian UI in FA Mode) */
+  function openAdrWizard(preselectProduct) {
+    if (typeof preselectProduct === "string" && preselectProduct) {
+      adrWizardState = createInitialAdrState(preselectProduct);
+    }
     const adr = STATIC.adr || {};
     openReader({
-      badges: `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-safety">Pharmacovigilance</span>`,
-      title: adr.title,
+      badges: `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full badge-safety">${esc(t("adr_badge_label"))}</span>`,
+      title: adr.title || t("top_adr"),
       metaDescription: adr.meta_description,
-      bodyHtml: `
-        <div class="safety-bar p-4 text-sm text-[#7F1D1D] leading-7">${esc(t("safety_body"))}</div>
-        <div class="grid sm:grid-cols-2 gap-4">
-          ${(adr.steps || []).map((s) => `
-            <div class="p-4 rounded-xl border border-[#E2E8F0] bg-[#F4F7FA]">
-              <div class="font-latin text-xs font-bold text-[#B91C1C]">STEP ${esc(s.step)} / 4</div>
-              <h3 class="font-bold text-sm text-[#0A2540] mt-1">${esc(s.title)}</h3>
-              <p class="text-xs text-[#475569] mt-1 leading-relaxed">${esc(s.desc)}</p>
-            </div>`).join("")}
-        </div>`,
-      footerHtml: `<a href="${esc(safeUrl(adr.source_url))}" target="_blank" rel="noopener noreferrer" class="btn-safety px-4 py-2 text-xs">${esc(t("top_adr"))}</a>`
+      bodyHtml: `<div id="adrWizardRoot" class="space-y-3.5"></div>`,
+      footerHtml: `<a href="${esc(safeUrl(adr.source_url || META.adr_url))}" target="_blank" rel="noopener noreferrer" class="btn-safety inline-flex items-center gap-1.5 px-4 py-2 text-xs">${esc(t("adr_official_link"))}</a>
+        <span class="text-[11px] font-semibold text-[#92400E]">${esc(currentLang === "fa" ? "پیش‌نمایش تعاملی بدون ارسال اطلاعات" : "Interactive preview — no server submission")}</span>`
     });
+    renderAdrWizardStep();
+  }
+
+  function renderAdrWizardStep() {
+    const root = document.getElementById("adrWizardRoot");
+    if (!root) return;
+    const adr = STATIC.adr || {};
+    const stepDefs = (adr.steps && adr.steps.length === 4) ? adr.steps : [
+      { step: 1, title: "اطلاعات گزارشگر" },
+      { step: 2, title: "اطلاعات بیمار" },
+      { step: 3, title: "داروی مشکوک" },
+      { step: 4, title: "شرح عارضه" }
+    ];
+    const s = adrWizardState.step;
+    const d = adrWizardState.data;
+    const pct = Math.round((s / 4) * 100);
+    const pctText = currentLang === "fa" ? `${toFaDigits(pct)}٪` : `${pct}%`;
+
+    const noticeHtml = `
+      <div class="safety-bar p-3.5 sm:p-4 flex items-start gap-3">
+        <svg class="w-5 h-5 text-[#B91C1C] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+        <div class="text-xs leading-6 text-[#7F1D1D]">
+          <strong class="block text-[#991B1B] mb-0.5">${esc(t("adr_demo_notice"))}</strong>
+          <span>${esc(currentLang === "fa" ? "برای ثبت واقعی گزارش عوارض دارویی، از دکمه قرمز پایین پنجره («ورود به سامانه رسمی») استفاده نمایید." : "Use the official portal button below for real submissions.")}</span>
+        </div>
+      </div>`;
+
+    if (adrWizardState.submitted) {
+      const drugLabel = d.drug_name === "__other__" ? (d.drug_other || "داروی خارج از سبد") : (d.drug_name || "انتخاب نشده");
+      root.innerHTML = `
+        ${noticeHtml}
+        <div class="adr-wizard-pane rounded-xl border border-[#99F6E4] bg-[#E6F7F5]/65 p-5 sm:p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-full bg-[#0F766E] text-white inline-flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <div>
+              <h3 class="font-extrabold text-base text-[#0A2540]">${esc(t("adr_done_title"))}</h3>
+              <p class="text-xs text-[#334155] mt-0.5">${esc(t("adr_done_sub"))}</p>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 text-xs bg-white rounded-xl border border-[#E2E8F0] p-4">
+            <div><span class="text-[#475569] block">گزارشگر:</span><strong class="text-[#0A2540]">${esc(`${d.reporter_first} ${d.reporter_last}`.trim() || "—")} (${esc(d.reporter_role)})</strong></div>
+            <div><span class="text-[#475569] block">تماس:</span><strong class="font-latin text-[#0A2540]">${esc(d.reporter_mobile || d.reporter_email || "—")}</strong></div>
+            <div><span class="text-[#475569] block">بیمار:</span><strong class="text-[#0A2540]">${esc(d.patient_age ? `${d.patient_age} ${d.patient_age_unit}` : "—")} · ${esc(d.patient_gender)}</strong></div>
+            <div><span class="text-[#475569] block">داروی مشکوک:</span><strong class="text-[#0A2540]">${esc(drugLabel)} ${d.drug_batch ? `(سری: ${esc(d.drug_batch)})` : ""}</strong></div>
+            <div class="sm:col-span-2"><span class="text-[#475569] block">شرح عارضه:</span><strong class="text-[#0A2540] leading-6">${esc(d.adr_desc || "—")}</strong></div>
+            <div><span class="text-[#475569] block">سرانجام عارضه:</span><strong class="text-[#0A2540]">${esc(d.adr_outcome)}</strong></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" id="adrResetBtn" class="btn-outline px-4 py-2 text-xs">${esc(t("adr_reset"))}</button>
+            <a href="${esc(safeUrl(adr.source_url || META.adr_url))}" target="_blank" rel="noopener noreferrer" class="btn-safety px-4 py-2 text-xs">${esc(t("adr_official_link"))}</a>
+          </div>
+        </div>`;
+      const rst = document.getElementById("adrResetBtn");
+      if (rst) rst.addEventListener("click", () => { adrWizardState = createInitialAdrState(""); renderAdrWizardStep(); });
+      return;
+    }
+
+    const shortTitles = currentLang === "fa"
+      ? ["اطلاعات گزارشگر", "اطلاعات بیمار", "داروی مشکوک", "شرح عارضه"]
+      : ["Reporter", "Patient", "Suspected Drug", "Reaction"];
+    const chipsHtml = stepDefs.map((sd, idx) => {
+      const n = idx + 1;
+      const cls = n === s ? "is-active" : (n < s ? "is-done" : "");
+      return `
+        <button type="button" class="adr-step-chip ${cls}" data-adr-jump="${n}" title="${esc(sd.title)}">
+          <span class="adr-step-num">${n < s ? "✓" : esc(currentLang === "fa" ? toFaDigits(n) : String(n))}</span>
+          <span class="truncate">${esc(shortTitles[idx] || sd.title)}</span>
+        </button>`;
+    }).join("");
+
+    let fieldsHtml = "";
+    if (s === 1) {
+      fieldsHtml = `
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="adrFirst" class="block text-xs font-semibold text-[#334155] mb-1">نام گزارشگر <span class="text-[#B91C1C]">*</span></label>
+            <input id="adrFirst" name="reporter_first" type="text" maxlength="80" value="${esc(d.reporter_first)}" class="ddp-input w-full px-3 py-2" placeholder="مثال: سارا" />
+          </div>
+          <div>
+            <label for="adrLast" class="block text-xs font-semibold text-[#334155] mb-1">نام خانوادگی <span class="text-[#B91C1C]">*</span></label>
+            <input id="adrLast" name="reporter_last" type="text" maxlength="80" value="${esc(d.reporter_last)}" class="ddp-input w-full px-3 py-2" placeholder="مثال: احمدی" />
+          </div>
+          <div>
+            <label for="adrRole" class="block text-xs font-semibold text-[#334155] mb-1">سمت گزارشگر</label>
+            <select id="adrRole" name="reporter_role" class="ddp-select w-full px-3 py-2">
+              ${["پزشک", "داروساز", "پرستار / کادر درمان", "بیمار یا همراه بیمار", "سایر"].map((r) => `<option value="${esc(r)}" ${d.reporter_role === r ? "selected" : ""}>${esc(r)}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label for="adrMobile" class="block text-xs font-semibold text-[#334155] mb-1">شماره تماس / موبایل <span class="text-[#B91C1C]">*</span></label>
+            <input id="adrMobile" name="reporter_mobile" type="tel" maxlength="20" value="${esc(d.reporter_mobile)}" class="ddp-input w-full px-3 py-2 font-latin" placeholder="09120000000" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="adrEmail" class="block text-xs font-semibold text-[#334155] mb-1">نشانی ایمیل (اختیاری)</label>
+            <input id="adrEmail" name="reporter_email" type="email" maxlength="120" value="${esc(d.reporter_email)}" class="ddp-input w-full px-3 py-2 font-latin" placeholder="name@example.com" />
+          </div>
+        </div>`;
+    } else if (s === 2) {
+      fieldsHtml = `
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="adrAge" class="block text-xs font-semibold text-[#334155] mb-1">سن بیمار <span class="text-[#B91C1C]">*</span></label>
+            <div class="flex gap-2">
+              <input id="adrAge" name="patient_age" type="number" min="0" max="125" value="${esc(d.patient_age)}" class="ddp-input w-full px-3 py-2 font-latin" placeholder="45" />
+              <select id="adrAgeUnit" name="patient_age_unit" class="ddp-select w-28 px-2 py-2" aria-label="واحد سن">
+                ${["سال", "ماه", "روز"].map((u) => `<option value="${esc(u)}" ${d.patient_age_unit === u ? "selected" : ""}>${esc(u)}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="adrGender" class="block text-xs font-semibold text-[#334155] mb-1">جنسیت</label>
+            <select id="adrGender" name="patient_gender" class="ddp-select w-full px-3 py-2">
+              ${["نامشخص", "زن", "مرد"].map((g) => `<option value="${esc(g)}" ${d.patient_gender === g ? "selected" : ""}>${esc(g)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="adrPreg" class="block text-xs font-semibold text-[#334155] mb-1">وضعیت بارداری / شیردهی</label>
+            <select id="adrPreg" name="patient_pregnancy" class="ddp-select w-full px-3 py-2">
+              ${["نامشخص / غیرمرتبط", "خیر", "باردار", "شیرده"].map((p) => `<option value="${esc(p)}" ${d.patient_pregnancy === p ? "selected" : ""}>${esc(p)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="adrHistory" class="block text-xs font-semibold text-[#334155] mb-1">سابقه بیماری یا حساسیت دارویی (اختیاری)</label>
+            <textarea id="adrHistory" name="patient_history" rows="2" maxlength="500" class="ddp-input w-full px-3 py-2" placeholder="بیماری زمینه‌ای، آلرژی یا سابقه قبلی">${esc(d.patient_history)}</textarea>
+          </div>
+        </div>`;
+    } else if (s === 3) {
+      const sortedNames = PRODUCTS.map((p) => p.name).sort((a, b) => a.localeCompare(b, "fa"));
+      fieldsHtml = `
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div class="sm:col-span-2">
+            <label for="adrDrug" class="block text-xs font-semibold text-[#334155] mb-1">نام داروی مشکوک از سبد DDP <span class="text-[#B91C1C]">*</span></label>
+            <select id="adrDrug" name="drug_name" class="ddp-select w-full px-3 py-2">
+              <option value="">— انتخاب محصول دارویی —</option>
+              ${sortedNames.map((nm) => `<option value="${esc(nm)}" ${d.drug_name === nm ? "selected" : ""}>${esc(nm)}</option>`).join("")}
+              <option value="__other__" ${d.drug_name === "__other__" ? "selected" : ""}>سایر / داروی خارج از فهرست</option>
+            </select>
+          </div>
+          <div id="adrDrugOtherWrap" class="${d.drug_name === "__other__" ? "" : "hidden"} sm:col-span-2">
+            <label for="adrDrugOther" class="block text-xs font-semibold text-[#334155] mb-1">نام داروی دیگر</label>
+            <input id="adrDrugOther" name="drug_other" type="text" maxlength="100" value="${esc(d.drug_other)}" class="ddp-input w-full px-3 py-2" placeholder="نام برند یا ژنریک دارو" />
+          </div>
+          <div>
+            <label for="adrBatch" class="block text-xs font-semibold text-[#334155] mb-1">شماره سری ساخت (اختیاری)</label>
+            <input id="adrBatch" name="drug_batch" type="text" maxlength="40" value="${esc(d.drug_batch)}" class="ddp-input w-full px-3 py-2 font-latin" placeholder="مثلاً: 1405-B01" />
+          </div>
+          <div>
+            <label for="adrConcurrent" class="block text-xs font-semibold text-[#334155] mb-1">داروهای همزمان (اختیاری)</label>
+            <input id="adrConcurrent" name="drug_concurrent" type="text" maxlength="180" value="${esc(d.drug_concurrent)}" class="ddp-input w-full px-3 py-2" placeholder="سایر داروهای مصرفی بیمار" />
+          </div>
+          <div>
+            <label for="adrDrugStart" class="block text-xs font-semibold text-[#334155] mb-1">تاریخ شروع مصرف</label>
+            <input id="adrDrugStart" name="drug_start" type="text" maxlength="30" value="${esc(d.drug_start)}" class="ddp-input w-full px-3 py-2" placeholder="مثال: ۱۴۰۵/۰۹/۱۰" />
+          </div>
+          <div>
+            <label for="adrDrugStop" class="block text-xs font-semibold text-[#334155] mb-1">تاریخ قطع مصرف</label>
+            <input id="adrDrugStop" name="drug_stop" type="text" maxlength="30" value="${esc(d.drug_stop)}" class="ddp-input w-full px-3 py-2" placeholder="در حال مصرف یا تاریخ قطع" />
+          </div>
+        </div>`;
+    } else {
+      fieldsHtml = `
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="sm:col-span-2">
+            <label for="adrDesc" class="block text-xs font-semibold text-[#334155] mb-1">شرح کامل عارضه مشاهده‌شده <span class="text-[#B91C1C]">*</span></label>
+            <textarea id="adrDesc" name="adr_desc" rows="2" maxlength="1000" class="ddp-input w-full px-3 py-2" placeholder="علائم، شدت و سیر زمانی عارضه را شرح دهید...">${esc(d.adr_desc)}</textarea>
+          </div>
+          <div>
+            <label for="adrEventStart" class="block text-xs font-semibold text-[#334155] mb-1">تاریخ بروز عارضه</label>
+            <input id="adrEventStart" name="adr_start" type="text" maxlength="30" value="${esc(d.adr_start)}" class="ddp-input w-full px-3 py-2" placeholder="مثال: ۱۴۰۵/۰۹/۱۲" />
+          </div>
+          <div>
+            <label for="adrOutcome" class="block text-xs font-semibold text-[#334155] mb-1">سرانجام عارضه</label>
+            <select id="adrOutcome" name="adr_outcome" class="ddp-select w-full px-3 py-2">
+              ${["در حال بهبود", "بهبودی کامل", "نیازمند مراجعه/بستری", "بدون تغییر", "نامشخص"].map((o) => `<option value="${esc(o)}" ${d.adr_outcome === o ? "selected" : ""}>${esc(o)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="adrTreat" class="block text-xs font-semibold text-[#334155] mb-1">اقدام درمانی انجام‌شده (اختیاری)</label>
+            <textarea id="adrTreat" name="adr_treatment" rows="2" maxlength="500" class="ddp-input w-full px-3 py-2" placeholder="قطع دارو، داروی کمکی، مشاوره پزشک...">${esc(d.adr_treatment)}</textarea>
+          </div>
+        </div>`;
+    }
+
+    root.innerHTML = `
+      ${noticeHtml}
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between text-xs font-bold">
+          <span class="text-[#B91C1C]">${esc(I18N[currentLang].adr_step_of(s, 4))} — ${esc(stepDefs[s - 1].title)}</span>
+          <span class="text-[#475569]">${esc(pctText)}</span>
+        </div>
+        <div class="adr-progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+          <div class="adr-progress-fill" style="width:${pct}%;"></div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${chipsHtml}</div>
+      </div>
+
+      <form id="adrStepForm" class="adr-wizard-pane p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-3">
+        ${fieldsHtml}
+        ${adrWizardState.error ? `<div class="p-2.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-xs font-semibold text-[#991B1B]" role="alert">${esc(adrWizardState.error)}</div>` : ""}
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E2E8F0]">
+          <button type="button" id="adrPrevBtn" class="btn-outline px-4 py-2 text-xs ${s === 1 ? "invisible pointer-events-none" : ""}">${esc(t("adr_prev"))}</button>
+          <button type="submit" id="adrNextBtn" class="${s === 4 ? "btn-safety" : "btn-primary"} px-5 py-2 text-xs sm:text-sm">${esc(s === 4 ? t("adr_submit") : t("adr_next"))}</button>
+        </div>
+      </form>`;
+
+    const saveCurrentFields = () => {
+      const form = document.getElementById("adrStepForm");
+      if (!form) return;
+      const fd = new FormData(form);
+      fd.forEach((v, k) => { adrWizardState.data[k] = String(v).trim(); });
+    };
+
+    const drugSelect = document.getElementById("adrDrug");
+    if (drugSelect) {
+      drugSelect.addEventListener("change", () => {
+        const wrap = document.getElementById("adrDrugOtherWrap");
+        if (wrap) wrap.classList.toggle("hidden", drugSelect.value !== "__other__");
+      });
+    }
+
+    root.querySelectorAll("[data-adr-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        saveCurrentFields();
+        const target = Number(btn.getAttribute("data-adr-jump"));
+        adrWizardState.error = "";
+        adrWizardState.step = target;
+        renderAdrWizardStep();
+      });
+    });
+
+    const prevBtn = document.getElementById("adrPrevBtn");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        saveCurrentFields();
+        adrWizardState.error = "";
+        adrWizardState.step = Math.max(1, s - 1);
+        renderAdrWizardStep();
+      });
+    }
+
+    const form = document.getElementById("adrStepForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      saveCurrentFields();
+      const dd = adrWizardState.data;
+      if (s === 1 && (!dd.reporter_first || !dd.reporter_last || !dd.reporter_mobile)) {
+        adrWizardState.error = "لطفاً نام، نام خانوادگی و شماره تماس گزارشگر را تکمیل کنید.";
+        renderAdrWizardStep();
+        return;
+      }
+      if (s === 2 && !dd.patient_age) {
+        adrWizardState.error = "لطفاً سن بیمار را وارد نمایید.";
+        renderAdrWizardStep();
+        return;
+      }
+      if (s === 3 && (!dd.drug_name || (dd.drug_name === "__other__" && !dd.drug_other))) {
+        adrWizardState.error = "لطفاً نام داروی مشکوک را انتخاب یا وارد نمایید.";
+        renderAdrWizardStep();
+        return;
+      }
+      if (s === 4 && !dd.adr_desc) {
+        adrWizardState.error = "لطفاً شرح عارضه مشاهده‌شده را وارد کنید.";
+        renderAdrWizardStep();
+        return;
+      }
+      adrWizardState.error = "";
+      if (s < 4) {
+        adrWizardState.step = s + 1;
+      } else {
+        adrWizardState.submitted = true;
+      }
+      renderAdrWizardStep();
+    });
+  }
+
+  function openAdrReader() {
+    openAdrWizard("");
   }
 
   /* Product Modal */
@@ -1437,12 +2188,42 @@
     }
   }
 
+  function initScrollReveal() {
+    const elsToReveal = Array.from(document.querySelectorAll(".reveal-on-scroll"));
+    if (!elsToReveal.length) return;
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      elsToReveal.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    if (revealObserver) revealObserver.disconnect();
+    revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+    elsToReveal.forEach((el) => {
+      if (!el.classList.contains("is-visible")) revealObserver.observe(el);
+    });
+  }
+
   function applyLanguage(lang) {
     currentLang = lang === "en" ? "en" : "fa";
     document.documentElement.lang = currentLang;
     document.documentElement.dir = currentLang === "en" ? "ltr" : "rtl";
     document.title = t("page_title");
-    els.langToggle.textContent = currentLang === "fa" ? "EN (Preview)" : "FA";
+    els.langToggle.textContent = currentLang === "fa" ? "EN" : "فارسی";
+    els.langToggle.setAttribute("data-tooltip", t("tip_lang"));
+    els.headerSearchBtn.setAttribute("data-tooltip", t("tip_search"));
+    els.headerPartnerCta.setAttribute("data-tooltip", t("tip_partner"));
+    els.mobileMenuBtn.setAttribute("data-tooltip", t("tip_menu"));
+    els.resetBtn.setAttribute("data-tooltip", t("tip_reset"));
+    els.closeProductModal.setAttribute("data-tooltip", t("tip_close"));
+    els.closeReaderModal.setAttribute("data-tooltip", t("tip_close"));
+    els.closePartnerModal.setAttribute("data-tooltip", t("tip_close"));
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
@@ -1465,6 +2246,7 @@
     renderNewsAndEvents();
     renderGalleryPreview();
     renderContactAndCta();
+    initScrollReveal();
 
     document.querySelectorAll("#frontPageMain .open-partner-modal").forEach((btn) => {
       btn.addEventListener("click", openPartnerModal);
@@ -1566,7 +2348,21 @@
     els.partnerForm.reset();
   });
 
+  const modalSafetyBtn = document.getElementById("modalSafetyAdrLink");
+  const modalFooterBtn = document.getElementById("modalFooterAdrLink");
+  [modalSafetyBtn, modalFooterBtn].forEach((el) => {
+    if (!el) return;
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      const prodName = lastActiveProduct ? lastActiveProduct.name : "";
+      closeProductModal(false);
+      history.pushState({ modal: "adr" }, "", "#/page/adr");
+      openAdrWizard(prodName);
+    });
+  });
+
   bindAnchorLinks(document);
+  bindMobileMenuLinks();
   window.addEventListener("hashchange", handleHashRoute);
 
   setMetaDescription(META.home_meta_description || "");
