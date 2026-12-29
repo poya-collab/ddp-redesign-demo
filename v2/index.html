@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>شرکت داروسازی دارو درمان پارس (DDP)</title>
+  <meta id="metaDescriptionTag" name="description" content="" />
+
+  <!-- Official DDP Favicons -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-ddp-64.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-ddp-192.png" />
+  <link rel="apple-touch-icon" href="assets/img/favicon-ddp.png" />
+
+  <!-- Google Fonts: Vazirmatn (FA) + Inter (EN / Drug Codes / Dosages) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ddpAbyss: "#06182B",
+            ddpNavy: "#0A2540",
+            ddpBlue: "#0052CC",
+            ddpSurface: "#F4F7FA",
+            ddpBorder: "#E2E8F0",
+            ddpText: "#0F172A",
+            ddpTeal: "#0F766E",
+            ddpSafety: "#B91C1C"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "Inter", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-white text-[#0F172A]">
+
+  <!-- WP: header.php -->
+  <header class="ddp-header sticky top-0 z-50">
+    <!-- Top Safety & Direct Contact Strip (Pfizer-inspired instant trust access) -->
+    <div class="top-utility-bar text-white text-xs">
+      <div id="topUtilityBar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2"></div>
+    </div>
+
+    <!-- Main Navigation + Mega Menus -->
+    <div class="ddp-header-main max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3 relative">
+      <a href="#top" class="flex items-center gap-3 shrink-0 nav-anchor py-0.5" aria-label="دارو درمان پارس — صفحه اصلی">
+        <img src="assets/img/logo-ddp-header.png" alt="لوگوی رسمی شرکت داروسازی دارو درمان پارس (DDP)" class="ddp-logo-header" />
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-6" aria-label="منوی اصلی">
+        <div class="relative mega-container">
+          <button id="megaProductsBtn" type="button" class="ddp-nav-link inline-flex items-center gap-1 py-1.5" aria-expanded="false" aria-controls="megaProductsPanel">
+            <span data-i18n="nav_products"></span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="megaProductsPanel" class="mega-panel mega-panel-wide hidden" role="menu"></div>
+        </div>
+
+        <div class="relative mega-container">
+          <button id="megaCompanyBtn" type="button" class="ddp-nav-link inline-flex items-center gap-1 py-1.5" aria-expanded="false" aria-controls="megaCompanyPanel">
+            <span data-i18n="nav_company"></span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="megaCompanyPanel" class="mega-panel hidden" role="menu"></div>
+        </div>
+
+        <a href="#therapeutic-areas" class="ddp-nav-link nav-anchor" data-i18n="nav_areas"></a>
+        <a href="#quality-rd" class="ddp-nav-link nav-anchor" data-i18n="nav_quality"></a>
+        <a href="#medical-resources" class="ddp-nav-link nav-anchor" data-i18n="nav_resources"></a>
+        <a href="#news-events" class="ddp-nav-link nav-anchor" data-i18n="nav_news"></a>
+        <a href="#contact-us" class="ddp-nav-link nav-anchor" data-i18n="nav_contact"></a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Mobile-only compact ADR shortcut shown when top bar collapses on scroll -->
+        <a href="#/page/adr" class="mobile-adr-mini items-center justify-center p-2 rounded-lg bg-[#B91C1C] text-white shadow-sm" aria-label="گزارش عوارض جانبی" data-tooltip="گزارش عوارض جانبی">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+        </a>
+
+        <button id="headerSearchBtn" type="button" class="p-2 rounded-lg border border-[#E2E8F0] text-[#0A2540] hover:border-[#0052CC] hover:text-[#0052CC] transition-colors" aria-label="جست‌وجو در محصولات" data-tooltip="جست‌وجوی سریع در ۳۸ محصول و مواد مؤثره">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+        </button>
+
+        <button id="langToggle" type="button" class="font-latin px-2 sm:px-2.5 py-2 rounded-lg border border-[#E2E8F0] text-[11px] sm:text-xs font-bold text-[#0A2540] hover:border-[#0052CC] hover:text-[#0052CC] transition-colors whitespace-nowrap" aria-label="تغییر زبان" data-tooltip="تغییر زبان رابط کاربری به انگلیسی (پیش‌نمایش)">EN</button>
+
+        <button id="headerPartnerCta" type="button" class="btn-primary hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm" data-i18n="nav_cta" data-tooltip="ثبت درخواست همکاری پخش، تولید قراردادی یا صادرات"></button>
+
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg border border-[#E2E8F0] text-[#0A2540]" aria-label="باز کردن منوی ناوبری" aria-expanded="false" data-tooltip="باز کردن منوی ناوبری">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#E2E8F0] bg-white px-4 py-3 space-y-2 max-h-[75vh] overflow-y-auto">
+      <a href="#products-archive" class="block py-1.5 ddp-nav-link nav-anchor" data-i18n="nav_products"></a>
+      <a href="#therapeutic-areas" class="block py-1.5 ddp-nav-link nav-anchor" data-i18n="nav_areas"></a>
+      <a href="#quality-rd" class="block py-1.5 ddp-nav-link nav-anchor" data-i18n="nav_quality"></a>
+      <a href="#medical-resources" class="block py-1.5 ddp-nav-link nav-anchor" data-i18n="nav_resources"></a>
+      <a href="#news-events" class="block py-1.5 ddp-nav-link nav-anchor" data-i18n="nav_news"></a>
+      <a href="#/page/about" class="block py-1.5 ddp-nav-link" data-i18n="nav_about"></a>
+      <a href="#/page/gallery" class="block py-1.5 ddp-nav-link" data-i18n="nav_gallery"></a>
+      <a href="#contact-us" class="block py-1.5 ddp-nav-link nav-anchor" data-i18n="nav_contact"></a>
+      <button type="button" class="btn-primary w-full py-2.5 text-sm mt-2 open-partner-modal" data-i18n="nav_cta"></button>
+    </div>
+
+    <!-- Thin Gradient Reading Progress Bar -->
+    <div class="reading-progress-track" aria-hidden="true">
+      <div id="readingProgressBar" class="reading-progress-bar"></div>
+    </div>
+  </header>
+  <!-- /WP: header.php -->
+
+  <!-- WP: front-page.php -->
+  <main id="frontPageMain">
+
+    <!-- BAND 1 (DARK #06182B): Cinematic Lightweight Hero (AstraZeneca-inspired + Canvas) -->
+    <section id="top" class="hero-v2 text-white">
+      <canvas id="heroMolecularCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+        <div class="lg:col-span-7 space-y-6 min-w-0">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] sm:text-xs font-medium text-blue-50 backdrop-blur-sm max-w-full">
+            <span class="w-2 h-2 rounded-full bg-[#14B8A6] shrink-0"></span>
+            <span data-i18n="hero_badge"></span>
+          </div>
+
+          <h1 id="heroTitle" class="text-[1.28rem] sm:text-[2.15rem] lg:text-[2.55rem] font-extrabold leading-[1.55] sm:leading-[1.5] lg:leading-[1.48] tracking-normal">
+            <span class="block" data-i18n="hero_title_1"></span>
+            <span class="block text-[#93C5FD]" data-i18n="hero_title_2"></span>
+          </h1>
+
+          <p class="text-sm sm:text-base lg:text-[1.06rem] text-slate-200 leading-[1.85] max-w-xl" data-i18n="hero_lead"></p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#products-archive" class="nav-anchor btn-primary inline-flex items-center gap-2 px-5 sm:px-6 py-3 text-sm sm:text-base">
+              <span data-i18n="hero_cta_primary"></span>
+              <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <button type="button" class="open-partner-modal px-5 sm:px-6 py-3 rounded-lg border border-white/35 text-white hover:bg-white/10 text-sm sm:text-base font-semibold transition-colors" data-i18n="hero_cta_secondary"></button>
+          </div>
+
+          <div id="heroTrustPoints" class="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-300"></div>
+        </div>
+
+        <!-- Replaceable Placeholder Visual: hero-scientific-art.jpg -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="hero-visual-glass w-full max-w-md lg:max-w-[490px]">
+            <img src="assets/img/hero-scientific-art.jpg" alt="تصویرسازی علمی ساختار مولکولی و مارپیچ DNA دارو درمان پارس" class="w-full h-auto block object-cover aspect-[4/3] ddp-placeholder-hero" />
+            <div class="absolute bottom-3 start-3 end-3 flex flex-wrap items-center justify-between gap-2 z-10 pointer-events-none">
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#06182B]/80 border border-white/20 text-[#99F6E4] backdrop-blur-sm" data-i18n="hero_chip_1"></span>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#06182B]/80 border border-white/20 text-blue-100 backdrop-blur-sm" data-i18n="hero_chip_2"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave Transition: Dark Hero → Light Audience & Stats Band -->
+    <div class="ddp-wave-divider bg-white" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path d="M0,0 L1440,0 L1440,14 C1180,46 860,2 540,28 C290,46 120,16 0,32 Z" fill="#0B3054"/></svg>
+    </div>
+
+    <!-- BAND 2 (LIGHT #FFFFFF): Quick Audience Paths (Novartis) + Animated Counter Strip -->
+    <section class="py-12 sm:py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div id="audiencePathsGrid" class="grid md:grid-cols-3 gap-5 reveal-on-scroll"></div>
+
+        <!-- Animated Stats Strip -->
+        <div id="statsCounterSection" class="rounded-2xl bg-[#F4F7FA] border border-[#E2E8F0] px-4 sm:px-8 py-6 sm:py-8 shadow-sm reveal-on-scroll">
+          <div id="animatedStatsGrid" class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-[#CBD5E1]/70"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 3 (SOFT #F4F7FA): Therapeutic Areas Bento Grid + Interactive Showcase Panel -->
+    <section id="therapeutic-areas" class="py-16 sm:py-20 ddp-bg-scientific border-y border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal-on-scroll">
+          <div>
+            <span class="text-xs font-bold text-[#0052CC]" data-i18n="kicker_areas"></span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="areas_title"></h2>
+            <p class="text-sm text-[#475569] mt-2 max-w-2xl" data-i18n="areas_subtitle"></p>
+          </div>
+          <a href="#products-archive" class="nav-anchor text-sm font-bold text-[#0052CC] hover:underline shrink-0" data-i18n="featured_all"></a>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div id="bentoAreasGrid" class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <div id="bentoShowcasePanel" class="bento-showcase-panel" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave Transition: Light Bento → Dark Roche Scrollytelling Band -->
+    <div class="ddp-wave-divider bg-[#F4F7FA]" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path d="M0,44 L1440,44 L1440,12 C1120,42 800,0 440,26 C210,42 80,18 0,14 Z" fill="#06182B"/></svg>
+    </div>
+
+    <!-- BAND 4 (DARK #06182B): Quality & R&D Scrollytelling (Roche Sticky Split-Screen) -->
+    <section id="quality-rd" class="ddp-band-dark py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="max-w-2xl space-y-2.5">
+            <span class="inline-flex items-center gap-2 text-xs font-bold px-3 py-1 rounded-full bg-[#14B8A6]/15 border border-[#14B8A6]/35 text-[#5EEAD4]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#14B8A6]"></span>
+              <span data-i18n="kicker_quality"></span>
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="rd_title"></h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="rd_desc"></p>
+          </div>
+          <div id="scrollyProgressDots" class="flex items-center gap-2 shrink-0 pb-1" aria-label="نشانگر مراحل کیفیت و تحقیق و توسعه"></div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Sticky Visual Showcase (Desktop) -->
+          <div class="lg:col-span-6 lg:sticky lg:top-28 space-y-4">
+            <div id="scrollyVisualStage" class="scrolly-stage"></div>
+            <div id="scrollyCaptionBar" class="rounded-xl border border-white/15 bg-white/5 px-4 py-3 flex items-center justify-between gap-3 text-xs text-slate-200 backdrop-blur-sm"></div>
+          </div>
+
+          <!-- Scrolling Narrative Phases -->
+          <div id="scrollyStepsList" class="lg:col-span-6 space-y-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave Transition: Dark R&D → Light Editorial Featured Band -->
+    <div class="ddp-wave-divider bg-white" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none"><path d="M0,0 L1440,0 L1440,26 C1140,4 820,42 460,18 C220,2 80,28 0,18 Z" fill="#06182B"/></svg>
+    </div>
+
+    <!-- BAND 5 (LIGHT #FFFFFF): Editorial Featured Products (Real Packaging Only) + Compact Archive -->
+    <section id="featured-products" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal-on-scroll">
+          <div>
+            <span class="text-xs font-bold text-[#0052CC]" data-i18n="kicker_featured"></span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="featured_title"></h2>
+          </div>
+          <a href="#products-archive" class="nav-anchor text-sm font-bold text-[#0052CC] hover:underline" data-i18n="featured_all"></a>
+        </div>
+        <div id="editorialFeaturedGrid" class="grid lg:grid-cols-12 gap-5 reveal-on-scroll"></div>
+      </div>
+    </section>
+
+    <hr class="ddp-divider-gradient" />
+
+    <!-- WP: archive-product.php -->
+    <section id="products-archive" class="py-16 sm:py-20 ddp-bg-scientific border-b border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-6 gap-4">
+          <div>
+            <span class="text-xs font-bold text-[#0052CC]" data-i18n="kicker_archive"></span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="archive_title"></h2>
+            <p class="text-sm text-[#475569] mt-1" data-i18n="archive_subtitle"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg border border-[#F59E0B] bg-[#FFFBEB] text-[#92400E] cursor-pointer select-none">
+              <input id="filterReviewOnly" type="checkbox" class="accent-[#92400E] rounded" />
+              <span data-i18n="filter_review_only"></span>
+            </label>
+            <button id="resetFiltersBtn" type="button" class="btn-outline px-3 py-2 text-xs" data-i18n="filter_reset" data-tooltip="حذف تمام فیلترها و نمایش کل سبد محصولات"></button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-white border border-[#E2E8F0] shadow-sm mb-6 space-y-4">
+          <div class="relative">
+            <label for="productSearch" class="sr-only" data-i18n="search_label"></label>
+            <svg class="w-4 h-4 text-[#475569] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+            <input id="productSearch" name="q" type="search" maxlength="100" class="ddp-input w-full ps-10 pe-4 py-2.5" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label for="filterArea" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="filter_area"></label>
+              <select id="filterArea" name="area" class="ddp-select w-full px-3 py-2"></select>
+            </div>
+            <div>
+              <label for="filterActive" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="filter_active"></label>
+              <select id="filterActive" name="active" class="ddp-select w-full px-3 py-2"></select>
+            </div>
+            <div>
+              <label for="filterForm" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="filter_form"></label>
+              <select id="filterForm" name="form" class="ddp-select w-full px-3 py-2"></select>
+            </div>
+            <div>
+              <label for="filterDose" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="filter_dose"></label>
+              <select id="filterDose" name="dose" class="ddp-select w-full px-3 py-2"></select>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[#475569]">
+            <span id="resultsCount" class="font-semibold text-[#0A2540]"></span>
+            <span data-i18n="archive_rx_note"></span>
+          </div>
+        </div>
+
+        <div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        <div id="loadMoreWrap" class="hidden mt-8 text-center">
+          <button id="loadMoreBtn" type="button" class="btn-outline px-6 py-2.5 text-sm"></button>
+        </div>
+        <div id="emptyState" class="hidden text-center py-14 px-4 rounded-xl border border-dashed border-[#CBD5E1] bg-white">
+          <p class="font-semibold text-[#0A2540]" data-i18n="empty_title"></p>
+          <p class="text-sm text-[#475569] mt-1" data-i18n="empty_sub"></p>
+        </div>
+      </div>
+    </section>
+    <!-- /WP: archive-product.php -->
+
+    <!-- BAND 6 (LIGHT #FFFFFF): Editorial Medical Resources (Public vs Professional Separation) -->
+    <section id="medical-resources" class="py-16 sm:py-20 bg-white border-b border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 reveal-on-scroll">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-[#0052CC]" data-i18n="kicker_resources"></span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="res_title"></h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-[#E6F7F5] text-[#0F766E] font-bold border border-[#99F6E4]" data-i18n="res_legend_public"></span>
+            <span class="px-2.5 py-1 rounded-full bg-[#E6F0FF] text-[#0052CC] font-bold border border-[#BFDBFE]" data-i18n="res_legend_pro"></span>
+          </div>
+        </div>
+        <div id="medicalResourcesGrid" class="grid md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- BAND 7 (SOFT #F4F7FA): Minimal Company Gateway (Deep Content in Modals) + Featured Event -->
+    <section id="news-events" class="py-16 sm:py-20 ddp-bg-scientific border-b border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        <!-- Minimal Company Gateway -->
+        <div id="about-ddp" class="rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-8 shadow-sm reveal-on-scroll">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <span class="text-xs font-bold text-[#0052CC]" data-i18n="kicker_about"></span>
+              <h2 id="aboutSectionHeading" class="text-xl sm:text-2xl font-extrabold text-[#0A2540]"></h2>
+              <p class="text-sm text-[#475569] leading-7" data-i18n="about_compact_lead"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a href="#/page/about" class="btn-navy px-4 py-2.5 text-xs sm:text-sm" data-i18n="about_full_btn"></a>
+              <button id="openHistoryModalBtn" type="button" class="btn-outline px-4 py-2.5 text-xs sm:text-sm" data-i18n="about_timeline_btn"></button>
+              <a href="#/page/gallery" class="btn-outline px-4 py-2.5 text-xs sm:text-sm" data-i18n="nav_gallery"></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Real Event Only -->
+        <div class="space-y-6 reveal-on-scroll">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold text-[#0052CC]" data-i18n="kicker_news"></span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="news_title"></h2>
+            </div>
+            <a href="#/page/gallery" class="text-sm font-bold text-[#0052CC] hover:underline" data-i18n="gallery_open_full"></a>
+          </div>
+          <div id="newsEventsGrid" class="space-y-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 8 (LIGHT #FFFFFF): Partnership Opportunities + Direct Contact -->
+    <section id="partnership" class="py-16 sm:py-20 bg-white border-b border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <div class="reveal-on-scroll">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+              <span class="text-xs font-bold text-[#0052CC]" data-i18n="kicker_part"></span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="part_title"></h2>
+            </div>
+            <button type="button" class="open-partner-modal btn-navy px-5 py-2.5 text-sm" data-i18n="part_btn"></button>
+          </div>
+          <div id="partnershipGrid" class="grid md:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- WP: page-contact.php -->
+        <div id="contact-us" class="pt-4 reveal-on-scroll">
+          <div class="mb-8">
+            <span class="text-xs font-bold text-[#0052CC]" data-i18n="kicker_contact"></span>
+            <h2 id="contactSectionHeading" class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1"></h2>
+          </div>
+          <div id="contactContentMount" class="grid lg:grid-cols-12 gap-8 items-start"></div>
+        </div>
+        <!-- /WP: page-contact.php -->
+      </div>
+    </section>
+
+    <!-- Wave Transition: Light → Deep Navy Trust CTA -->
+    <div class="ddp-wave-divider bg-white" aria-hidden="true">
+      <svg viewBox="0 0 1440 42" preserveAspectRatio="none"><path d="M0,42 L1440,42 L1440,12 C1100,40 780,2 400,26 C200,38 80,20 0,16 Z" fill="#06182B"/></svg>
+    </div>
+
+    <!-- BAND 9 (DARK #06182B): Final Trust & Access CTA -->
+    <section class="py-14 bg-[#06182B] text-white">
+      <div id="finalCtaMount" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"></div>
+    </section>
+
+  </main>
+  <!-- /WP: front-page.php -->
+
+  <!-- WP: page-gallery.php (Dedicated Full-Page Route #/page/gallery — strictly 1 H1 + H2/H3) -->
+  <section id="galleryRouteView" class="hidden min-h-screen bg-[#F4F7FA] py-10 sm:py-14">
+    <div id="galleryRouteMount" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8"></div>
+  </section>
+  <!-- /WP: page-gallery.php -->
+
+  <!-- WP: footer.php -->
+  <footer class="ddp-footer-textured text-slate-300 pt-14 pb-8 border-t border-white/10">
+    <div id="footerMount" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"></div>
+  </footer>
+  <!-- /WP: footer.php -->
+
+  <!-- WP: single.php (Hash-based Reader Modal: Articles / News / About / History / ADR / R&D) -->
+  <div id="readerModal" class="hidden fixed inset-0 z-[10050] ddp-modal-backdrop flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="ddp-modal-panel w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#E2E8F0] bg-[#F4F7FA]">
+        <div class="min-w-0">
+          <div id="readerMetaBadges" class="flex flex-wrap items-center gap-2 mb-1.5"></div>
+          <h2 id="readerTitle" class="text-lg sm:text-2xl font-extrabold text-[#0A2540]"></h2>
+        </div>
+        <button id="closeReaderModal" type="button" class="p-2 rounded-lg border border-[#E2E8F0] bg-white text-[#475569] hover:text-[#0A2540] shrink-0" aria-label="بستن پنجره" data-tooltip="بستن پنجره">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="readerBody" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5"></div>
+      <div id="readerFooter" class="px-5 sm:px-6 py-3 border-t border-[#E2E8F0] bg-[#F4F7FA] flex flex-wrap items-center justify-between gap-3 text-xs"></div>
+    </div>
+  </div>
+  <!-- /WP: single.php -->
+
+  <!-- WP: single-product.php (Product Detail Modal — Wrapped Tabs on Mobile 375px) -->
+  <div id="productModal" class="hidden fixed inset-0 z-[10050] ddp-modal-backdrop flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+    <div class="ddp-modal-panel w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#E2E8F0] bg-[#F4F7FA]">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="modalCategoryBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-blue"></span>
+            <span id="modalReviewBadge" class="hidden badge-review"></span>
+          </div>
+          <h2 id="modalProductName" class="text-xl sm:text-2xl font-extrabold text-[#0A2540]"></h2>
+          <p id="modalGenericSubtitle" class="text-sm text-[#475569] mt-0.5"></p>
+        </div>
+        <button id="closeProductModal" type="button" class="p-2 rounded-lg border border-[#E2E8F0] bg-white text-[#475569] hover:text-[#0A2540] shrink-0" aria-label="بستن پنجره" data-tooltip="بستن پنجره">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-1 gap-y-0.5 px-3 sm:px-6 border-b border-[#E2E8F0] bg-white" role="tablist">
+        <button type="button" class="ddp-tab active" data-tab="overview" data-i18n="tab_overview" role="tab"></button>
+        <button type="button" class="ddp-tab" data-tab="specs" data-i18n="tab_specs" role="tab"></button>
+        <button type="button" class="ddp-tab" data-tab="clinical" data-i18n="tab_clinical" role="tab"></button>
+        <button type="button" class="ddp-tab tab-safety" data-tab="safety" data-i18n="tab_safety" role="tab"></button>
+        <button type="button" class="ddp-tab" data-tab="downloads" data-i18n="tab_downloads" role="tab"></button>
+        <button type="button" class="ddp-tab" data-tab="inquiry" data-i18n="tab_inquiry" role="tab"></button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5">
+        <div id="tab-overview" class="tab-panel grid md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-4 rounded-xl border border-[#E2E8F0] bg-[#F4F7FA] p-4 flex items-center justify-center aspect-square">
+            <img id="modalImage" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20320%20220'%3E%3Crect%20width%3D'320'%20height%3D'220'%20fill%3D'%23F4F7FA'%2F%3E%3C%2Fsvg%3E" alt="پیش‌نمایش تصویر محصول شرکت داروسازی دارو درمان پارس (DDP)" class="max-h-full max-w-full object-contain" />
+          </div>
+          <div class="md:col-span-8 space-y-4">
+            <p id="modalSummary" class="text-sm leading-7 text-[#0F172A]"></p>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-[#F4F7FA] border border-[#E2E8F0]">
+                <div class="text-[#475569]" data-i18n="lbl_form"></div>
+                <div id="modalQuickForm" class="font-bold text-[#0A2540] mt-1"></div>
+              </div>
+              <div class="p-3 rounded-lg bg-[#F4F7FA] border border-[#E2E8F0]">
+                <div class="text-[#475569]" data-i18n="lbl_dose"></div>
+                <div id="modalQuickDose" class="font-bold text-[#0A2540] mt-1 font-latin"></div>
+              </div>
+            </div>
+            <div id="modalReviewNote" class="hidden p-3.5 rounded-lg bg-[#FFFBEB] border border-[#F59E0B] text-xs text-[#92400E] leading-relaxed"></div>
+          </div>
+        </div>
+        <div id="tab-specs" class="tab-panel hidden">
+          <div class="border border-[#E2E8F0] rounded-xl overflow-x-auto">
+            <table class="w-full text-sm"><tbody id="modalSpecsTable" class="divide-y divide-[#E2E8F0]"></tbody></table>
+          </div>
+        </div>
+        <div id="tab-clinical" class="tab-panel hidden space-y-4">
+          <div class="p-4 rounded-xl bg-[#F4F7FA] border border-[#E2E8F0]">
+            <h3 class="font-bold text-sm text-[#0A2540] mb-2" data-i18n="clinical_heading"></h3>
+            <p id="modalClinicalText" class="text-sm leading-7 text-[#334155]"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#E6F0FF] border border-[#BFDBFE] text-xs text-[#1E3A8A] leading-relaxed" data-i18n="clinical_disclaimer"></div>
+        </div>
+        <div id="tab-safety" class="tab-panel hidden space-y-4">
+          <div class="safety-bar p-4 sm:p-5">
+            <div class="flex items-center gap-2 text-[#B91C1C] font-bold text-sm mb-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+              <span data-i18n="safety_heading"></span>
+            </div>
+            <p class="text-sm text-[#7F1D1D] leading-7" data-i18n="safety_body"></p>
+            <div class="mt-4">
+              <a id="modalSafetyAdrLink" href="#/page/adr" class="btn-safety inline-flex items-center gap-2 px-4 py-2 text-xs" data-i18n="safety_btn"></a>
+            </div>
+          </div>
+        </div>
+        <div id="tab-downloads" class="tab-panel hidden space-y-3">
+          <a id="modalLiveUrl" href="#" target="_blank" rel="noopener noreferrer" class="ddp-card p-4 flex items-center justify-between gap-4 hover:border-[#0052CC]">
+            <div>
+              <div class="font-bold text-sm text-[#0A2540]" data-i18n="dl_live_t"></div>
+              <div class="text-xs text-[#475569] mt-0.5" data-i18n="dl_live_d"></div>
+            </div>
+            <span class="text-xs font-semibold text-[#0052CC] shrink-0" data-i18n="dl_open"></span>
+          </a>
+          <div class="p-4 rounded-xl border border-dashed border-[#CBD5E1] bg-[#F4F7FA] flex items-center justify-between gap-4">
+            <div>
+              <div class="font-semibold text-sm text-[#334155]" data-i18n="dl_leaflet_t"></div>
+              <div id="modalLeafletStatus" class="text-xs text-[#475569] mt-0.5" data-i18n="dl_leaflet_d"></div>
+            </div>
+          </div>
+        </div>
+        <div id="tab-inquiry" class="tab-panel hidden">
+          <form id="scientificInquiryForm" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inqName" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_name"></label>
+                <input id="inqName" name="full_name" type="text" required maxlength="100" class="ddp-input w-full px-3 py-2" />
+              </div>
+              <div>
+                <label for="inqRole" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_role"></label>
+                <select id="inqRole" name="role" class="ddp-select w-full px-3 py-2">
+                  <option value="physician" data-i18n="role_physician"></option>
+                  <option value="pharmacist" data-i18n="role_pharmacist"></option>
+                  <option value="researcher" data-i18n="role_researcher"></option>
+                  <option value="partner" data-i18n="role_partner"></option>
+                </select>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inqEmail" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_email"></label>
+                <input id="inqEmail" name="email" type="email" required maxlength="120" class="ddp-input w-full px-3 py-2 font-latin" />
+              </div>
+              <div>
+                <label for="inqPhone" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_phone"></label>
+                <input id="inqPhone" name="phone" type="tel" maxlength="20" class="ddp-input w-full px-3 py-2 font-latin" />
+              </div>
+            </div>
+            <div>
+              <label for="inquiryProductField" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_product"></label>
+              <input id="inquiryProductField" name="product" type="text" readonly maxlength="120" class="ddp-input w-full px-3 py-2 bg-[#F4F7FA]" />
+            </div>
+            <div>
+              <label for="inqMsg" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_message"></label>
+              <textarea id="inqMsg" name="message" rows="3" required maxlength="1000" class="ddp-input w-full px-3 py-2"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="submit" class="btn-primary px-5 py-2.5 text-sm" data-i18n="form_submit"></button>
+              <span id="inquiryFeedback" class="text-xs font-semibold text-[#0F766E]" role="status"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="px-5 sm:px-6 py-3.5 border-t border-[#E2E8F0] bg-[#F4F7FA] flex flex-wrap items-center justify-between gap-3">
+        <a id="modalFooterAdrLink" href="#/page/adr" class="text-xs font-bold text-[#B91C1C] hover:underline inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#B91C1C]"></span>
+          <span data-i18n="modal_footer_adr"></span>
+        </a>
+        <button id="modalJumpInquiry" type="button" class="btn-outline px-4 py-1.5 text-xs" data-i18n="modal_footer_inquiry"></button>
+      </div>
+    </div>
+  </div>
+  <!-- /WP: single-product.php -->
+
+  <!-- Partner Inquiry Modal -->
+  <div id="partnerModal" class="hidden fixed inset-0 z-[10050] ddp-modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle">
+    <div class="ddp-modal-panel w-full max-w-lg overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#E2E8F0] bg-[#F4F7FA]">
+        <h2 id="partnerModalTitle" class="font-extrabold text-[#0A2540]" data-i18n="part_modal_title"></h2>
+        <button id="closePartnerModal" type="button" class="p-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[#475569]" aria-label="بستن پنجره" data-tooltip="بستن پنجره">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="partnerForm" class="p-5 space-y-4">
+        <div>
+          <label for="partOrg" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="part_org"></label>
+          <input id="partOrg" name="organization" type="text" required maxlength="120" class="ddp-input w-full px-3 py-2" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="partName" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_name"></label>
+            <input id="partName" name="full_name" type="text" required maxlength="100" class="ddp-input w-full px-3 py-2" />
+          </div>
+          <div>
+            <label for="partPhone" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_phone"></label>
+            <input id="partPhone" name="phone" type="tel" required maxlength="20" class="ddp-input w-full px-3 py-2 font-latin" />
+          </div>
+        </div>
+        <div>
+          <label for="partEmail" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_email"></label>
+          <input id="partEmail" name="email" type="email" required maxlength="120" class="ddp-input w-full px-3 py-2 font-latin" />
+        </div>
+        <div>
+          <label for="partType" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="part_type"></label>
+          <select id="partType" name="collaboration_type" class="ddp-select w-full px-3 py-2">
+            <option value="distribution" data-i18n="part_1_t"></option>
+            <option value="cmo" data-i18n="part_2_t"></option>
+            <option value="export" data-i18n="part_3_t"></option>
+          </select>
+        </div>
+        <div>
+          <label for="partMsg" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="part_msg"></label>
+          <textarea id="partMsg" name="message" rows="3" required maxlength="1000" class="ddp-input w-full px-3 py-2"></textarea>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button type="submit" class="btn-primary px-5 py-2.5 text-sm" data-i18n="form_submit"></button>
+          <span id="partnerFeedback" class="text-xs font-semibold text-[#0F766E]" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/site_content.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
