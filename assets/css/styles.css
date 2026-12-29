@@ -632,8 +632,20 @@ html[dir="ltr"] .mega-panel {
   }
 }
 
-/* Ensure header top bar allows tooltips to escape vertically */
+/* Ensure header top bar stacks ABOVE main nav so ADR tooltip is never covered */
+.ddp-header {
+  overflow: visible;
+}
+
 .top-utility-bar {
+  position: relative;
+  z-index: 70;
+  overflow: visible;
+}
+
+.ddp-header-main {
+  position: relative;
+  z-index: 40;
   overflow: visible;
 }
 
@@ -643,9 +655,19 @@ html[dir="ltr"] .mega-panel {
   }
 }
 
-/* Clean Accessible Persian Tooltips */
+/* Clean Accessible Persian Tooltips (always above sticky nav & siblings) */
 [data-tooltip] {
   position: relative;
+}
+
+[data-tooltip]:hover,
+[data-tooltip]:focus-visible {
+  z-index: 65;
+}
+
+.top-utility-bar [data-tooltip]:hover,
+.top-utility-bar [data-tooltip]:focus-visible {
+  z-index: 9990;
 }
 
 [data-tooltip]::after,
@@ -655,7 +677,7 @@ html[dir="ltr"] .mega-panel {
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
-  z-index: 80;
+  z-index: 9999;
 }
 
 [data-tooltip]::after {
@@ -668,13 +690,13 @@ html[dir="ltr"] .mega-panel {
   font-size: 0.74rem;
   font-weight: 500;
   line-height: 1.5;
-  padding: 0.42rem 0.72rem;
+  padding: 0.44rem 0.75rem;
   border-radius: 0.5rem;
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  box-shadow: 0 10px 26px rgba(6, 24, 42, 0.26);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow: 0 12px 30px rgba(6, 24, 42, 0.32);
   white-space: normal;
   width: max-content;
-  max-width: 240px;
+  max-width: min(248px, calc(100vw - 24px));
   text-align: start;
   transform: translateY(-4px);
 }
@@ -759,8 +781,48 @@ html[dir="ltr"] [data-tooltip].tooltip-center:focus-visible::before {
 
 @media (max-width: 639px) {
   [data-tooltip]::after {
-    max-width: 190px;
+    max-width: min(200px, calc(100vw - 24px));
     font-size: 0.7rem;
+  }
+
+  [data-tooltip].tooltip-mobile-start::after {
+    inset-inline-start: 0 !important;
+    inset-inline-end: auto !important;
+    transform: translateY(4px);
+    text-align: start;
+  }
+
+  [data-tooltip].tooltip-mobile-start::before {
+    inset-inline-start: 14px !important;
+    inset-inline-end: auto !important;
+    transform: translateY(4px);
+  }
+
+  [data-tooltip].tooltip-mobile-start:hover::after,
+  [data-tooltip].tooltip-mobile-start:focus-visible::after,
+  [data-tooltip].tooltip-mobile-start:hover::before,
+  [data-tooltip].tooltip-mobile-start:focus-visible::before {
+    transform: translateY(0) !important;
+  }
+
+  [data-tooltip].tooltip-mobile-end::after {
+    inset-inline-start: auto !important;
+    inset-inline-end: 0 !important;
+    transform: translateY(4px);
+    text-align: start;
+  }
+
+  [data-tooltip].tooltip-mobile-end::before {
+    inset-inline-start: auto !important;
+    inset-inline-end: 14px !important;
+    transform: translateY(4px);
+  }
+
+  [data-tooltip].tooltip-mobile-end:hover::after,
+  [data-tooltip].tooltip-mobile-end:focus-visible::after,
+  [data-tooltip].tooltip-mobile-end:hover::before,
+  [data-tooltip].tooltip-mobile-end:focus-visible::before {
+    transform: translateY(0) !important;
   }
 }
 
@@ -796,17 +858,18 @@ html[dir="ltr"] [data-tooltip].tooltip-center:focus-visible::before {
 
 .reveal-on-scroll.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+  will-change: auto;
 }
 
 .reveal-delay-1 { transition-delay: 0.08s; }
 .reveal-delay-2 { transition-delay: 0.16s; }
 .reveal-delay-3 { transition-delay: 0.24s; }
 
-/* Interactive Quality & R&D Cards + 4 Clickable Formulation Pills */
+/* Interactive Quality & R&D Cards + 4 Clickable Formulation Pills + 4 Interactive Tag Buttons */
 .rd-interactive-card {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   text-align: start;
   width: 100%;
   background-color: #ffffff;
@@ -819,6 +882,150 @@ html[dir="ltr"] [data-tooltip].tooltip-center:focus-visible::before {
   box-shadow: var(--shadow-sm);
   transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
   cursor: pointer;
+}
+
+.rd-tag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.rd-tag-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(10, 37, 64, 0.14);
+}
+
+/* Timeline Accordion Smooth Collapse */
+.timeline-acc-trigger {
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.timeline-acc-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #0a2540;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.22s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.timeline-acc-trigger[aria-expanded="true"] .timeline-acc-icon {
+  background: #0052cc;
+  border-color: #0052cc;
+  color: #ffffff;
+}
+
+.timeline-acc-trigger[aria-expanded="true"].is-review .timeline-acc-icon {
+  background: #c2410c;
+  border-color: #c2410c;
+  color: #ffffff;
+}
+
+.timeline-acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  opacity: 0;
+}
+
+.timeline-acc-body.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.timeline-acc-inner {
+  overflow: hidden;
+}
+
+/* Partnership Graphic Cards */
+.partner-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--ddp-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--partner-color, #0052cc);
+  box-shadow: 0 16px 34px rgba(10, 37, 64, 0.13);
+}
+
+.partner-card-header {
+  position: relative;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--partner-soft, #e6f0ff);
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.65) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='56' viewBox='0 0 64 56'%3E%3Cpolygon points='16,2 30,10 30,26 16,34 2,26 2,10' fill='none' stroke='%230A2540' stroke-opacity='0.06' stroke-width='0.9'/%3E%3C/svg%3E");
+  border-bottom: 1px solid var(--ddp-border);
+}
+
+.partner-icon-box {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.9rem;
+  background: #ffffff;
+  border: 1px solid rgba(10, 37, 64, 0.08);
+  box-shadow: 0 6px 16px rgba(10, 37, 64, 0.09);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.24s ease;
+}
+
+.partner-card:hover .partner-icon-box {
+  transform: scale(1.06);
+}
+
+/* Featured Wide Event Card */
+.featured-event-card {
+  background: #ffffff;
+  border: 1px solid var(--ddp-border);
+  border-radius: 1.15rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.featured-event-card:hover {
+  transform: translateY(-3px);
+  border-color: #93c5fd;
+  box-shadow: 0 18px 40px rgba(10, 37, 64, 0.14);
 }
 
 .rd-interactive-card:hover {
@@ -1150,6 +1357,12 @@ html[dir="ltr"] [data-tooltip].tooltip-center:focus-visible::before {
   }
   .rd-interactive-card,
   .rd-pill-btn,
+  .rd-tag-btn,
+  .partner-card,
+  .partner-icon-box,
+  .featured-event-card,
+  .timeline-acc-body,
+  .timeline-acc-icon,
   .dept-card,
   .timeline-modern-card,
   .adr-top-btn,

@@ -519,8 +519,43 @@
       filterFn: () => false,
       ctaAdr: true,
       icon: `<path d="M16 4l10 4v7.5c0 6-4.2 10.6-10 12.5-5.8-1.9-10-6.5-10-12.5V8l10-4z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.5 16h3l1.5-3.5 2.5 7 1.5-3.5h2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
+    },
+    gmp: {
+      badge: "اصول تولید مطلوب",
+      code: "GMP",
+      color: "#0052CC",
+      soft: "#E6F0FF",
+      title: "استانداردهای GMP (تولید مطلوب دارویی) چیست؟",
+      title_en: "What Is Good Manufacturing Practice (GMP)?",
+      desc: "تولید مطلوب دارویی (Good Manufacturing Practice) مجموعه‌ای از اصول و الزامات علمی است که تضمین می‌کند هر دارو به‌صورت یکنواخت، ایمن، خالص و مطابق با استانداردهای کیفیت تعریف‌شده تولید، آزمایش و بسته‌بندی می‌شود.",
+      standards: [
+        "کنترل دقیق محیط تولید، تهویه، نظافت و جلوگیری از آلودگی متقاطع میان داروها",
+        "استفاده از مواد اولیه دارویی تأییدشده و تجهیزات کالیبره‌شده و صحه‌گذاری‌شده",
+        "ثبت دقیق تمام مراحل ساخت و کنترل کیفیت برای ردیابی کامل هر سری ساخت (Batch)",
+        "آموزش مستمر تیم‌های فنی و تضمین کیفیت برای پیشگیری از خطا پیش از بروز آن"
+      ],
+      filterFn: () => false,
+      note: "انتشار عمومی نام و شماره گواهی‌های رسمی GMP پس از تأیید نهایی واحد تضمین کیفیت شرکت انجام خواهد شد.",
+      icon: `<circle cx="16" cy="16" r="10" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2"/><path d="M11.5 16.5l3 3 6-6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
     }
   };
+
+  /* Concise 1-line Accordion Titles for Timeline Milestones */
+  const TIMELINE_TITLES = {
+    "۱۳۸۳": "آغاز فعالیت در بازار دارویی ایران (نیازمند تطبیق با ۱۳۸۱)",
+    "۱۳۸۴": "اخذ نخستین مجوز تولید قراردادی در کشور",
+    "۱۳۸۷": "تأسیس و تجهیز آزمایشگاه کنترل کیفیت (QC)",
+    "۱۳۸۹": "راه‌اندازی آزمایشگاه تحقیق و توسعه (R&D)",
+    "۱۳۹۰": "ورود به حوزه تولید داروهای گیاهی",
+    "۱۳۹۸": "طراحی و احداث سایت تولیدی بهارستان",
+    "۱۳۹۹": "همکاری استراتژیک با نانو داروپژوهان پردیس",
+    "حالا": "توسعه سبد مکمل‌های دارویی و همکاری‌های جدید"
+  };
+
+  /* Helper: Only Real, Complete News/Events Shown in Main UI */
+  function getPublicNewsEvents() {
+    return NEWS_EVENTS.filter((ev) => !ev.needs_management_review && ev.featured_image && Array.isArray(ev.paragraphs) && ev.paragraphs.length > 0);
+  }
 
   const els = {
     metaDesc: document.getElementById("metaDescriptionTag"),
@@ -750,7 +785,7 @@
     document.getElementById("topUtilityBar").innerHTML = `
       <div class="flex items-center gap-3 sm:gap-4 min-w-0">
         <span class="hidden sm:inline opacity-90 truncate">${esc(groupText)}</span>
-        <a href="${esc(safeUrl(META.phone_href))}" class="font-latin hover:underline opacity-95 inline-flex items-center gap-1.5 whitespace-nowrap" data-tooltip="${esc(currentLang === "fa" ? "تماس مستقیم با دفتر مرکزی دارو درمان پارس" : "Call DDP Head Office")}" >
+        <a href="${esc(safeUrl(META.phone_href))}" class="font-latin hover:underline opacity-95 inline-flex items-center gap-1.5 whitespace-nowrap tooltip-start" data-tooltip="${esc(currentLang === "fa" ? "تماس مستقیم با دفتر مرکزی دارو درمان پارس" : "Call DDP Head Office")}" >
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
           <span>${esc(META.phone_display)}</span>
         </a>
@@ -827,7 +862,7 @@
         <div>
           <h3 class="text-white font-bold text-sm mb-4">${esc(t("footer_safety"))}</h3>
           <p class="text-xs text-slate-300 leading-relaxed mb-4">${esc(t("footer_safety_desc"))}</p>
-          <a href="#/page/adr" class="btn-safety inline-flex items-center gap-2 px-4 py-2.5 text-xs tooltip-top" data-tooltip="${esc(t("top_adr_tooltip"))}">
+          <a href="#/page/adr" class="btn-safety inline-flex items-center gap-2 px-4 py-2.5 text-xs tooltip-top tooltip-mobile-start" data-tooltip="${esc(t("top_adr_tooltip"))}">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
             <span>${esc(t("top_adr"))}</span>
           </a>
@@ -892,7 +927,7 @@
     PRODUCTS.forEach((p) => {
       String(p.acf_fields.dosage_form || "").split("/").map((s) => s.trim()).filter((s) => s && s !== MISSING_LABEL).forEach((f) => formSet.add(f));
     });
-    const contentCount = ARTICLES.length + NEWS_EVENTS.length;
+    const contentCount = ARTICLES.length + getPublicNewsEvents().length;
 
     document.getElementById("glanceStatsStrip").innerHTML = `
       <div class="py-4 px-4 sm:px-6 text-center">
@@ -1217,6 +1252,7 @@
               </li>`).join("")}
           </ul>
         </div>
+        ${topic.note ? `<div class="p-3.5 rounded-lg bg-[#FFFBEB] border border-[#F59E0B] text-xs text-[#92400E] leading-relaxed">${esc(topic.note)}</div>` : ""}
         ${matching.length ? `
         <div>
           <h3 class="font-bold text-sm text-[#0A2540] mb-2.5">${esc(currentLang === "fa" ? "نمونه محصولات مرتبط در سبد DDP" : "Sample Products in DDP Portfolio")}</h3>
@@ -1262,18 +1298,34 @@
         <img src="${esc(safeImgSrc(im.src, fb))}" alt="${esc(im.alt)}" loading="lazy" class="w-full h-full object-cover" data-fallback="${esc(fb)}" />
       </div>`).join("");
 
-    const timelineHtml = (about.timeline || []).map((item, idx) => `
+    const timelineHtml = (about.timeline || []).map((item, idx) => {
+      const isOpen = idx === 0;
+      const shortTitle = TIMELINE_TITLES[item.year] || (String(item.text || "").slice(0, 56) + "…");
+      return `
       <div class="timeline-modern-row reveal-on-scroll ${idx % 2 === 1 ? "reveal-delay-1" : ""}">
         <span class="timeline-modern-node ${item.needs_management_review ? "is-review" : ""}" aria-hidden="true"></span>
         <div class="timeline-modern-card ${item.needs_management_review ? "is-review" : ""}">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <span class="timeline-year-pill ${item.needs_management_review ? "is-review" : ""}">${esc(item.year)}</span>
-            ${item.needs_management_review ? mgmtBadge(item.review_note) : `<span class="text-[11px] font-semibold text-[#0F766E]">${esc(currentLang === "fa" ? "نقطه عطف" : "Milestone")}</span>`}
+          <button type="button" class="timeline-acc-trigger ${item.needs_management_review ? "is-review" : ""}" aria-expanded="${isOpen ? "true" : "false"}" aria-controls="tl-body-${idx}" data-tl-toggle="${idx}">
+            <div class="flex items-center justify-between gap-2 w-full">
+              <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <span class="timeline-year-pill ${item.needs_management_review ? "is-review" : ""}">${esc(item.year)}</span>
+                ${item.needs_management_review ? mgmtBadge(item.review_note) : `<span class="text-[11px] font-semibold text-[#0F766E]">${esc(currentLang === "fa" ? "نقطه عطف" : "Milestone")}</span>`}
+              </div>
+              <span class="timeline-acc-icon" aria-hidden="true">${isOpen ? "−" : "+"}</span>
+            </div>
+            <div class="text-sm font-bold text-[#0A2540] leading-snug pt-0.5">${esc(shortTitle)}</div>
+          </button>
+          <div id="tl-body-${idx}" class="timeline-acc-body ${isOpen ? "is-open" : ""}">
+            <div class="timeline-acc-inner">
+              <div class="pt-3 mt-3 border-t border-[#E2E8F0]">
+                <p class="text-xs sm:text-sm leading-7 ${item.needs_management_review ? "text-[#7C2D12]" : "text-[#334155]"}">${esc(item.text)}</p>
+                ${item.needs_management_review && item.review_note ? `<div class="mt-2.5 pt-2 border-t border-[#FED7AA] text-[11px] font-semibold text-[#9A3412]">${esc(item.review_note)}</div>` : ""}
+              </div>
+            </div>
           </div>
-          <p class="text-xs sm:text-sm leading-7 ${item.needs_management_review ? "text-[#7C2D12]" : "text-[#334155]"}">${esc(item.text)}</p>
-          ${item.needs_management_review && item.review_note ? `<div class="mt-2.5 pt-2 border-t border-[#FED7AA] text-[11px] font-semibold text-[#9A3412]">${esc(item.review_note)}</div>` : ""}
         </div>
-      </div>`).join("");
+      </div>`;
+    }).join("");
 
     const deptsHtml = (about.departments || []).map((d, idx) => {
       const vis = getDepartmentVisual(d, idx);
@@ -1324,6 +1376,18 @@
     mount.querySelectorAll("[data-dept-idx]").forEach((btn) => {
       btn.addEventListener("click", () => openDepartmentReader(Number(btn.getAttribute("data-dept-idx"))));
     });
+    mount.querySelectorAll("[data-tl-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = btn.getAttribute("data-tl-toggle");
+        const body = document.getElementById(`tl-body-${idx}`);
+        if (!body) return;
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!expanded));
+        body.classList.toggle("is-open", !expanded);
+        const icon = btn.querySelector(".timeline-acc-icon");
+        if (icon) icon.textContent = !expanded ? "−" : "+";
+      });
+    });
   }
 
   function renderQualityAndPartnership() {
@@ -1358,10 +1422,10 @@
             </button>
           </div>
           <div class="flex flex-wrap gap-2 pt-1">
-            <span class="font-latin text-xs font-semibold px-3 py-1 rounded-full bg-[#0A2540] text-white">QA / QC</span>
-            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#E6F0FF] text-[#0052CC]">${esc(currentLang === "fa" ? "استانداردهای GMP" : "GMP Standards")}</span>
-            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#E6F7F5] text-[#0F766E]">${esc(currentLang === "fa" ? "تحقیق و توسعه فرمولاسیون" : "Formulation R&D")}</span>
-            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#FEF2F2] text-[#B91C1C]">${esc(currentLang === "fa" ? "فارماکوویژیلنس (PV)" : "Pharmacovigilance")}</span>
+            <button type="button" class="rd-tag-btn font-latin bg-[#0A2540] text-white hover:bg-[#0052CC] tooltip-top tooltip-start" data-rd-topic="qc_docs" data-tooltip="${esc(currentLang === "fa" ? "مشاهده شرح کنترل کیفیت و مستندسازی علمی" : "View Quality Control details")}">QA / QC</button>
+            <button type="button" class="rd-tag-btn bg-[#E6F0FF] text-[#0052CC] border-[#BFDBFE] hover:bg-[#DBEAFE] tooltip-top tooltip-center" data-rd-topic="gmp" data-tooltip="${esc(currentLang === "fa" ? "توضیح ساده درباره اصول تولید مطلوب دارویی (GMP)" : "Learn what GMP means")}">${esc(currentLang === "fa" ? "استانداردهای GMP" : "GMP Standards")}</button>
+            <button type="button" class="rd-tag-btn bg-[#E6F7F5] text-[#0F766E] border-[#99F6E4] hover:bg-[#CCFBF1] tooltip-top tooltip-center tooltip-mobile-start" data-rd-topic="formulation" data-tooltip="${esc(currentLang === "fa" ? "مشاهده جزئیات فرمولاسیون تخصصی و R&D" : "View Formulation R&D details")}">${esc(currentLang === "fa" ? "تحقیق و توسعه فرمولاسیون" : "Formulation R&D")}</button>
+            <button type="button" class="rd-tag-btn bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA] hover:bg-[#FEE2E2] tooltip-top tooltip-center tooltip-mobile-end" data-rd-topic="pv" data-tooltip="${esc(t("top_adr_tooltip"))}">${esc(currentLang === "fa" ? "فارماکوویژیلنس (PV)" : "Pharmacovigilance (PV)")}</button>
           </div>
         </div>
         <div class="lg:col-span-6 space-y-4 reveal-on-scroll reveal-delay-1">
@@ -1371,19 +1435,19 @@
           <div class="rounded-xl bg-[#0A2540] text-white p-4 sm:p-5 space-y-2.5 shadow-lg">
             <div class="text-[11px] font-semibold text-slate-300 px-1">${esc(currentLang === "fa" ? "برای مشاهده جزئیات فنی، روی هر فناوری کلیک کنید:" : "Click any technology pill for technical details:")}</div>
             <div class="grid sm:grid-cols-2 gap-2.5 text-xs">
-              <button type="button" class="rd-pill-btn tooltip-top tooltip-center" data-rd-topic="fc_bilayer" data-tooltip="${esc(t("tip_rd_more"))}">
+              <button type="button" class="rd-pill-btn tooltip-top tooltip-start" data-rd-topic="fc_bilayer" data-tooltip="${esc(t("tip_rd_more"))}">
                 <span class="font-medium">${esc(t("rd_step1"))}</span>
                 <span class="font-latin text-[#5EEAD4] font-bold shrink-0 px-2 py-0.5 rounded bg-white/10">FC / Bilayer</span>
               </button>
-              <button type="button" class="rd-pill-btn tooltip-top tooltip-center" data-rd-topic="sr_odt" data-tooltip="${esc(t("tip_rd_more"))}">
+              <button type="button" class="rd-pill-btn tooltip-top" data-rd-topic="sr_odt" data-tooltip="${esc(t("tip_rd_more"))}">
                 <span class="font-medium">${esc(t("rd_step2"))}</span>
                 <span class="font-latin text-[#93C5FD] font-bold shrink-0 px-2 py-0.5 rounded bg-white/10">SR / ODT</span>
               </button>
-              <button type="button" class="rd-pill-btn tooltip-top tooltip-center" data-rd-topic="susp_herbal" data-tooltip="${esc(t("tip_rd_more"))}">
+              <button type="button" class="rd-pill-btn tooltip-top tooltip-start" data-rd-topic="susp_herbal" data-tooltip="${esc(t("tip_rd_more"))}">
                 <span class="font-medium">${esc(t("rd_step3"))}</span>
                 <span class="font-latin text-[#86EFAC] font-bold shrink-0 px-2 py-0.5 rounded bg-white/10">Susp / Herbal</span>
               </button>
-              <button type="button" class="rd-pill-btn rd-pill-safety tooltip-top tooltip-center" data-rd-topic="pv" data-tooltip="${esc(t("top_adr_tooltip"))}">
+              <button type="button" class="rd-pill-btn rd-pill-safety tooltip-top" data-rd-topic="pv" data-tooltip="${esc(t("top_adr_tooltip"))}">
                 <span class="font-medium">${esc(t("rd_step4"))}</span>
                 <span class="font-latin text-red-200 font-bold shrink-0 px-2 py-0.5 rounded bg-red-500/25">PV</span>
               </button>
@@ -1393,19 +1457,57 @@
       </div>`;
 
     document.getElementById("qualityRdMount").querySelectorAll("[data-rd-topic]").forEach((btn) => {
-      btn.addEventListener("click", () => openRdTopicReader(btn.getAttribute("data-rd-topic")));
+      btn.addEventListener("click", () => {
+        btn.blur();
+        openRdTopicReader(btn.getAttribute("data-rd-topic"));
+      });
     });
 
-    document.getElementById("partnershipGrid").innerHTML = [1, 2, 3].map((i) => {
-      const colors = ["#0052CC", "#0F766E", "#0A2540"];
-      const c = colors[i - 1];
-      return `
-      <div class="audience-card p-6 reveal-on-scroll ${i === 2 ? "reveal-delay-1" : i === 3 ? "reveal-delay-2" : ""}" style="--accent-color:${c};--accent-soft:rgba(0,82,204,0.08);">
-        <div class="font-latin text-xs font-extrabold mb-2" style="color:${c};">0${i}</div>
-        <h3 class="font-bold text-[#0A2540]">${esc(t(`part_${i}_t`))}</h3>
-        <p class="text-sm text-[#475569] mt-2 leading-relaxed">${esc(t(`part_${i}_d`))}</p>
-      </div>`;
-    }).join("");
+    const partnerConfigs = [
+      {
+        idx: 1,
+        type: "distribution",
+        color: "#0052CC",
+        soft: "#E6F0FF",
+        svg: `<circle cx="9" cy="10" r="3" fill="#0052CC" fill-opacity="0.2" stroke="#0052CC" stroke-width="2"/><circle cx="23" cy="10" r="3" fill="#0F766E" fill-opacity="0.2" stroke="#0F766E" stroke-width="2"/><circle cx="16" cy="23" r="3.5" fill="#0A2540" fill-opacity="0.16" stroke="#0A2540" stroke-width="2"/><path d="M12 10h8M10.5 12.7l4 7.3M21.5 12.7l-4 7.3" stroke="#0052CC" stroke-width="1.9" stroke-linecap="round"/>`
+      },
+      {
+        idx: 2,
+        type: "cmo",
+        color: "#0F766E",
+        soft: "#E6F7F5",
+        svg: `<rect x="6" y="13" width="20" height="12" rx="3" fill="#0F766E" fill-opacity="0.18" stroke="#0F766E" stroke-width="2"/><path d="M11 13V9a5 5 0 0110 0v4" stroke="#0A2540" stroke-width="2"/><path d="M16 16.5v5M13.5 19h5" stroke="#0F766E" stroke-width="2.1" stroke-linecap="round"/>`
+      },
+      {
+        idx: 3,
+        type: "export",
+        color: "#0A2540",
+        soft: "#E8EEF5",
+        svg: `<circle cx="16" cy="16" r="10.5" fill="#0A2540" fill-opacity="0.10" stroke="#0A2540" stroke-width="2"/><ellipse cx="16" cy="16" rx="5" ry="10.5" stroke="#0052CC" stroke-width="1.7"/><path d="M6 16h20M8 11h16M8 21h16" stroke="#0A2540" stroke-width="1.5"/>`
+      }
+    ];
+
+    const partGrid = document.getElementById("partnershipGrid");
+    partGrid.innerHTML = partnerConfigs.map((pc) => `
+      <button type="button" class="partner-card group reveal-on-scroll ${pc.idx === 2 ? "reveal-delay-1" : pc.idx === 3 ? "reveal-delay-2" : ""}" style="--partner-color:${pc.color};--partner-soft:${pc.soft};" data-partner-type="${pc.type}">
+        <div class="partner-card-header w-full">
+          <div class="partner-icon-box">
+            <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" aria-hidden="true">${pc.svg}</svg>
+          </div>
+          <span class="font-latin text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/90 border border-[#E2E8F0]" style="color:${pc.color};">0${pc.idx}</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1 w-full">
+          <h3 class="font-extrabold text-base text-[#0A2540] group-hover:text-[#0052CC] transition-colors">${esc(t(`part_${pc.idx}_t`))}</h3>
+          <p class="text-sm text-[#475569] mt-2 leading-relaxed flex-1">${esc(t(`part_${pc.idx}_d`))}</p>
+          <div class="mt-5 pt-3.5 border-t border-[#E2E8F0] w-full flex items-center justify-between text-xs font-bold" style="color:${pc.color};">
+            <span>${esc(currentLang === "fa" ? "ثبت درخواست همکاری ←" : "Submit Partnership Inquiry →")}</span>
+          </div>
+        </div>
+      </button>`).join("");
+
+    partGrid.querySelectorAll("[data-partner-type]").forEach((btn) => {
+      btn.addEventListener("click", () => openPartnerModal(btn.getAttribute("data-partner-type")));
+    });
   }
 
   /* Medical Resources — 3 Balanced Cards with Rich Graphical Headers */
@@ -1478,22 +1580,39 @@
 
   function renderNewsAndEvents() {
     const grid = document.getElementById("newsEventsGrid");
-    grid.innerHTML = NEWS_EVENTS.map((ev) => {
+    const realEvents = getPublicNewsEvents();
+    grid.innerHTML = realEvents.map((ev) => {
       const fb = fallbackSvg(ev.title);
       return `
-        <a href="${esc(safeUrl(ev.hash_route))}" class="ddp-card overflow-hidden flex flex-col group">
-          <div class="media-cover relative">
-            <img src="${esc(safeImgSrc(ev.featured_image, fb))}" alt="${esc(ev.featured_image_alt)}" loading="lazy" data-fallback="${esc(fb)}" />
-            ${ev.needs_management_review ? `<div class="absolute top-2.5 end-2.5">${mgmtBadge(ev.review_note)}</div>` : ""}
-          </div>
-          <div class="p-4 flex flex-col flex-1">
-            <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
-              <span class="font-semibold text-[#0052CC] truncate">${esc(ev.category)}</span>
-              ${ev.date ? `<span class="font-latin text-[#475569] shrink-0">${esc(ev.date)}</span>` : ""}
+        <a href="${esc(safeUrl(ev.hash_route))}" class="featured-event-card grid lg:grid-cols-12 items-stretch group">
+          <div class="lg:col-span-6 relative bg-[#0A2540] min-h-[240px] lg:min-h-[340px] overflow-hidden">
+            <img src="${esc(safeImgSrc(ev.featured_image, fb))}" alt="${esc(ev.featured_image_alt)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" data-fallback="${esc(fb)}" />
+            <div class="absolute top-3 start-3 flex flex-wrap gap-2">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#0A2540]/85 border border-white/25 text-white backdrop-blur-sm">${esc(currentLang === "fa" ? "رویداد شاخص" : "Featured Event")}</span>
             </div>
-            <h3 class="font-bold text-sm text-[#0A2540] group-hover:text-[#0052CC] leading-snug">${esc(ev.title)} ${faContentTag()}</h3>
-            <p class="text-xs text-[#475569] mt-2 leading-relaxed line-clamp-2 flex-1">${esc(ev.summary)}</p>
-            <span class="text-xs font-semibold text-[#0052CC] mt-3">${esc(t("read_full"))}</span>
+          </div>
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                <span class="font-bold px-2.5 py-0.5 rounded-full badge-blue">${esc(ev.category)}</span>
+                ${ev.date ? `<span class="font-latin text-[#475569] font-semibold">${esc(ev.date)}</span>` : ""}
+                ${faContentTag()}
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-[#0A2540] group-hover:text-[#0052CC] transition-colors leading-snug">${esc(ev.title)}</h3>
+              <p class="text-sm text-[#475569] leading-7">${esc(ev.summary)}</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-[#E6F7F5] text-[#0F766E] border border-[#99F6E4]">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <span>${esc(currentLang === "fa" ? "بازدید بیش از ۴۵۰ پزشک متخصص" : "450+ Specialist Visitors")}</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-[#F1F5F9] text-[#0A2540] border border-[#CBD5E1]">
+                  <span>${esc(currentLang === "fa" ? "معرفی داروی کورِنو (فینرنون)" : "Koreno (Finerenone) Showcase")}</span>
+                </span>
+              </div>
+            </div>
+            <div>
+              <span class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm">${esc(t("read_full"))}</span>
+            </div>
           </div>
         </a>`;
     }).join("");
@@ -2123,10 +2242,16 @@
     }
   }
 
-  function openPartnerModal() {
+  function openPartnerModal(preselectType) {
     els.partnerFeedback.textContent = "";
+    const typeSelect = document.getElementById("partType");
+    if (typeSelect && typeof preselectType === "string" && ["distribution", "cmo", "export"].includes(preselectType)) {
+      typeSelect.value = preselectType;
+    }
     els.partnerModal.classList.remove("hidden");
     document.body.style.overflow = "hidden";
+    const orgInput = document.getElementById("partOrg");
+    if (orgInput) setTimeout(() => orgInput.focus(), 120);
   }
 
   function closePartnerModal() {
@@ -2249,7 +2374,7 @@
     initScrollReveal();
 
     document.querySelectorAll("#frontPageMain .open-partner-modal").forEach((btn) => {
-      btn.addEventListener("click", openPartnerModal);
+      btn.addEventListener("click", () => openPartnerModal());
     });
 
     if (!els.productModal.classList.contains("hidden") && lastActiveProduct) openProductModal(lastActiveProduct);
@@ -2312,8 +2437,9 @@
     document.getElementById("products-archive").scrollIntoView({ behavior: "smooth", block: "start" });
     setTimeout(() => els.search.focus(), 360);
   });
-  els.headerPartnerCta.addEventListener("click", openPartnerModal);
-  document.querySelectorAll(".open-partner-modal").forEach((btn) => btn.addEventListener("click", openPartnerModal));
+  /* Note: avoid double-binding event object as preselectType */
+  els.headerPartnerCta.addEventListener("click", () => openPartnerModal());
+  document.querySelectorAll(".open-partner-modal").forEach((btn) => btn.addEventListener("click", () => openPartnerModal()));
 
   els.closeProductModal.addEventListener("click", () => closeProductModal(true));
   els.closeReaderModal.addEventListener("click", () => closeReaderModal(true));
