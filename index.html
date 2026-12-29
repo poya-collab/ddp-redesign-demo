@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>شرکت داروسازی دارو درمان پارس (DDP) | دموی بازطراحی وب‌سایت</title>
+  <title>شرکت داروسازی دارو درمان پارس (DDP)</title>
   <meta id="metaDescriptionTag" name="description" content="" />
 
-  <!-- Google Fonts: Vazirmatn (FA) + Inter (EN / Drug Codes) -->
+  <!-- Google Fonts: Vazirmatn (FA) + Inter (EN / Drug Codes / Dosages) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -24,8 +24,11 @@
             ddpSurface: "#F4F7FA",
             ddpBorder: "#E2E8F0",
             ddpText: "#0F172A",
-            ddpTeal: "#0D9488",
+            ddpTeal: "#0F766E",
             ddpSafety: "#B91C1C"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "Inter", "system-ui", "sans-serif"]
           }
         }
       }
@@ -38,19 +41,19 @@
 
   <!-- WP: header.php -->
   <header class="ddp-header sticky top-0 z-50">
-    <!-- Top Safety & Quick Contact Utility Strip -->
-    <div class="bg-[#0A2540] text-white text-xs">
+    <!-- Top Safety & Quick Contact Strip (collapses on mobile scroll) -->
+    <div class="top-utility-bar bg-[#0A2540] text-white text-xs">
       <div id="topUtilityBar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2"></div>
     </div>
 
-    <!-- Main Navigation (7 items, FA/EN, Search, Partner CTA) -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="DDP Home">
-        <div class="w-10 h-10 rounded-lg bg-[#0A2540] flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none" role="img" aria-label="لوگوی شرکت داروسازی دارو درمان پارس">
+    <!-- Main Navigation with Scientific Mega Menus -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3 relative">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 nav-anchor" aria-label="DDP Home">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#0A2540] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" viewBox="0 0 32 32" fill="none" role="img" aria-label="لوگوی شرکت داروسازی دارو درمان پارس">
             <circle cx="16" cy="8" r="3" stroke="currentColor" stroke-width="2"/>
             <circle cx="8" cy="22" r="3" stroke="currentColor" stroke-width="2"/>
-            <circle cx="24" cy="22" r="3" stroke="#0D9488" stroke-width="2"/>
+            <circle cx="24" cy="22" r="3" stroke="#14B8A6" stroke-width="2"/>
             <path d="M14.3 10.6L9.7 19.4M17.7 10.6L22.3 19.4M11 22H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </div>
@@ -60,41 +63,61 @@
         </div>
       </a>
 
+      <!-- Desktop Nav + Mega Menus -->
       <nav class="hidden lg:flex items-center gap-4 xl:gap-5" aria-label="Primary Navigation">
-        <a href="#about-ddp" class="ddp-nav-link" data-i18n="nav_about"></a>
-        <a href="#products-archive" class="ddp-nav-link" data-i18n="nav_products"></a>
-        <a href="#therapeutic-areas" class="ddp-nav-link" data-i18n="nav_areas"></a>
-        <a href="#quality-rd" class="ddp-nav-link" data-i18n="nav_quality"></a>
-        <a href="#medical-resources" class="ddp-nav-link" data-i18n="nav_resources"></a>
-        <a href="#news-events" class="ddp-nav-link" data-i18n="nav_news"></a>
-        <a href="#contact-us" class="ddp-nav-link" data-i18n="nav_contact"></a>
+        <!-- Mega Menu: Products -->
+        <div class="relative mega-container">
+          <button id="megaProductsBtn" type="button" class="ddp-nav-link inline-flex items-center gap-1 py-1.5" aria-expanded="false" aria-controls="megaProductsPanel">
+            <span data-i18n="nav_products"></span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="megaProductsPanel" class="mega-panel mega-panel-wide hidden" role="menu"></div>
+        </div>
+
+        <!-- Mega Menu: Company -->
+        <div class="relative mega-container">
+          <button id="megaCompanyBtn" type="button" class="ddp-nav-link inline-flex items-center gap-1 py-1.5" aria-expanded="false" aria-controls="megaCompanyPanel">
+            <span data-i18n="nav_company"></span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="megaCompanyPanel" class="mega-panel hidden" role="menu"></div>
+        </div>
+
+        <a href="#therapeutic-areas" class="ddp-nav-link nav-anchor" data-i18n="nav_areas"></a>
+        <a href="#quality-rd" class="ddp-nav-link nav-anchor" data-i18n="nav_quality"></a>
+        <a href="#medical-resources" class="ddp-nav-link nav-anchor" data-i18n="nav_resources"></a>
+        <a href="#news-events" class="ddp-nav-link nav-anchor" data-i18n="nav_news"></a>
+        <a href="#contact-us" class="ddp-nav-link nav-anchor" data-i18n="nav_contact"></a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Header Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button id="headerSearchBtn" type="button" class="p-2 rounded-lg border border-[#E2E8F0] text-[#0A2540] hover:border-[#0052CC] hover:text-[#0052CC] transition-colors" aria-label="Search Products">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
         </button>
 
-        <button id="langToggle" type="button" class="font-latin px-2.5 py-2 rounded-lg border border-[#E2E8F0] text-xs font-bold text-[#0A2540] hover:border-[#0052CC] hover:text-[#0052CC] transition-colors" aria-label="Toggle Language">EN</button>
+        <button id="langToggle" type="button" class="font-latin px-2 sm:px-2.5 py-2 rounded-lg border border-[#E2E8F0] text-[11px] sm:text-xs font-bold text-[#0A2540] hover:border-[#0052CC] hover:text-[#0052CC] transition-colors whitespace-nowrap" aria-label="Toggle Language">EN</button>
 
         <button id="headerPartnerCta" type="button" class="btn-primary hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm" data-i18n="nav_cta"></button>
 
-        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg border border-[#E2E8F0] text-[#0A2540]" aria-label="Toggle Menu">
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg border border-[#E2E8F0] text-[#0A2540]" aria-label="Toggle Menu" aria-expanded="false">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#E2E8F0] bg-white px-4 py-3 space-y-2">
-      <a href="#about-ddp" class="block py-1.5 ddp-nav-link" data-i18n="nav_about"></a>
-      <a href="#products-archive" class="block py-1.5 ddp-nav-link" data-i18n="nav_products"></a>
-      <a href="#therapeutic-areas" class="block py-1.5 ddp-nav-link" data-i18n="nav_areas"></a>
-      <a href="#quality-rd" class="block py-1.5 ddp-nav-link" data-i18n="nav_quality"></a>
-      <a href="#medical-resources" class="block py-1.5 ddp-nav-link" data-i18n="nav_resources"></a>
-      <a href="#news-events" class="block py-1.5 ddp-nav-link" data-i18n="nav_news"></a>
-      <a href="#contact-us" class="block py-1.5 ddp-nav-link" data-i18n="nav_contact"></a>
-      <button type="button" class="btn-primary w-full py-2 text-sm mt-2 open-partner-modal" data-i18n="nav_cta"></button>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#E2E8F0] bg-white px-4 py-3 space-y-2 max-h-[75vh] overflow-y-auto">
+      <a href="#products-archive" class="block py-1.5 ddp-nav-link nav-anchor" data-i18n="nav_products"></a>
+      <a href="#about-ddp" class="block py-1.5 ddp-nav-link nav-anchor" data-i18n="nav_about"></a>
+      <a href="#about-timeline" class="block py-1.5 ddp-nav-link nav-anchor" data-i18n="about_timeline_t"></a>
+      <a href="#therapeutic-areas" class="block py-1.5 ddp-nav-link nav-anchor" data-i18n="nav_areas"></a>
+      <a href="#quality-rd" class="block py-1.5 ddp-nav-link nav-anchor" data-i18n="nav_quality"></a>
+      <a href="#medical-resources" class="block py-1.5 ddp-nav-link nav-anchor" data-i18n="nav_resources"></a>
+      <a href="#news-events" class="block py-1.5 ddp-nav-link nav-anchor" data-i18n="nav_news"></a>
+      <a href="#/page/gallery" class="block py-1.5 ddp-nav-link" data-i18n="nav_gallery"></a>
+      <a href="#contact-us" class="block py-1.5 ddp-nav-link nav-anchor" data-i18n="nav_contact"></a>
+      <button type="button" class="btn-primary w-full py-2.5 text-sm mt-2 open-partner-modal" data-i18n="nav_cta"></button>
     </div>
   </header>
   <!-- /WP: header.php -->
@@ -102,90 +125,99 @@
   <!-- WP: front-page.php -->
   <main id="frontPageMain">
 
-    <!-- 1. HERO SECTION (Single H1 on homepage + Abstract Molecular SVG) -->
+    <!-- 1. HERO SECTION (Single H1 + Larger Clear Molecular SVG) -->
     <section id="top" class="hero-surface hero-grid-pattern text-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-22 grid lg:grid-cols-12 gap-10 items-center relative z-10">
-        <div class="lg:col-span-7 space-y-5 min-w-0">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-blue-100">
-            <span class="w-2 h-2 rounded-full bg-[#0D9488] shrink-0"></span>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+        <div class="lg:col-span-6 xl:col-span-7 space-y-5 min-w-0">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-medium text-blue-50 leading-relaxed max-w-full">
+            <span class="w-2 h-2 rounded-full bg-[#14B8A6] shrink-0"></span>
             <span data-i18n="hero_badge"></span>
           </div>
 
-          <h1 id="heroTitle" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.3] tracking-tight" data-i18n="hero_title"></h1>
+          <h1 id="heroTitle" class="text-2xl sm:text-4xl lg:text-[2.7rem] font-extrabold leading-[1.42] tracking-tight" data-i18n="hero_title"></h1>
 
-          <p class="text-sm sm:text-lg text-slate-200/90 leading-relaxed max-w-2xl" data-i18n="hero_lead"></p>
+          <p class="text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed max-w-2xl" data-i18n="hero_lead"></p>
 
           <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#products-archive" class="btn-primary inline-flex items-center gap-2 px-5 sm:px-6 py-3 text-sm sm:text-base">
+            <a href="#products-archive" class="nav-anchor btn-primary inline-flex items-center gap-2 px-5 sm:px-6 py-3 text-sm sm:text-base">
               <span data-i18n="hero_cta_primary"></span>
               <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
             </a>
-            <button type="button" class="open-partner-modal px-5 sm:px-6 py-3 rounded-lg border border-white/30 text-white hover:bg-white/10 text-sm sm:text-base font-semibold transition-colors" data-i18n="hero_cta_secondary"></button>
+            <button type="button" class="open-partner-modal px-5 sm:px-6 py-3 rounded-lg border border-white/35 text-white hover:bg-white/10 text-sm sm:text-base font-semibold transition-colors" data-i18n="hero_cta_secondary"></button>
           </div>
 
-          <div id="heroAuditBadges" class="pt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300"></div>
+          <div id="heroTrustPoints" class="pt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-200"></div>
         </div>
 
-        <!-- Abstract Molecular / Network SVG -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <svg class="molecular-svg w-full max-w-md h-auto" viewBox="0 0 460 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="گرافیک انتزاعی مولکولی و شبکه علمی دارو درمان پارس">
+        <!-- Larger, Higher-Contrast Abstract Molecular SVG (Clean Label Offsets) -->
+        <div class="lg:col-span-6 xl:col-span-5 flex justify-center lg:justify-end">
+          <svg class="molecular-svg w-full max-w-lg lg:max-w-[500px] h-auto" viewBox="0 0 520 390" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="گرافیک انتزاعی مولکولی و شبکه علمی دارو درمان پارس">
             <defs>
               <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#0D9488" stop-opacity="0.45"/>
-                <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
+                <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.52"/>
+                <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
               </radialGradient>
               <radialGradient id="blueGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.4"/>
+                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.48"/>
                 <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
               </radialGradient>
             </defs>
-            <circle cx="290" cy="145" r="115" fill="url(#blueGlow)"/>
-            <circle cx="155" cy="235" r="95" fill="url(#nodeGlow)"/>
-            <g stroke="rgba(226,232,240,0.28)" stroke-width="1.5">
-              <polygon points="180,95 230,66 280,95 280,153 230,182 180,153"/>
-              <polygon points="280,153 330,124 380,153 380,211 330,240 280,211"/>
-              <polygon points="130,182 180,153 230,182 230,240 180,269 130,240"/>
-              <polygon points="195,104 230,84 265,104 265,144 230,164 195,144" stroke="rgba(13,148,136,0.35)" stroke-dasharray="4 4"/>
+            <circle cx="320" cy="160" r="135" fill="url(#blueGlow)"/>
+            <circle cx="170" cy="255" r="115" fill="url(#nodeGlow)"/>
+
+            <!-- Hexagonal Rings -->
+            <g stroke="rgba(226,232,240,0.42)" stroke-width="2">
+              <polygon points="200,105 256,73 312,105 312,169 256,201 200,169"/>
+              <polygon points="312,169 368,137 424,169 424,233 368,265 312,233"/>
+              <polygon points="144,201 200,169 256,201 256,265 200,297 144,265"/>
+              <polygon points="216,115 256,92 296,115 296,159 256,182 216,159" stroke="rgba(45,212,191,0.5)" stroke-dasharray="5 4"/>
             </g>
-            <g stroke="rgba(147,197,253,0.4)" stroke-width="1.5" stroke-linecap="round">
-              <line x1="230" y1="66" x2="230" y2="32"/>
-              <line x1="180" y1="95" x2="122" y2="68"/>
-              <line x1="380" y1="153" x2="424" y2="122"/>
-              <line x1="330" y1="240" x2="352" y2="296"/>
-              <line x1="130" y1="240" x2="72" y2="274"/>
-              <line x1="180" y1="269" x2="180" y2="322"/>
-              <line x1="230" y1="240" x2="280" y2="211"/>
-              <line x1="330" y1="124" x2="344" y2="70"/>
+
+            <!-- Connecting Bonds -->
+            <g stroke="rgba(147,197,253,0.55)" stroke-width="2" stroke-linecap="round">
+              <line x1="256" y1="73" x2="256" y2="34"/>
+              <line x1="200" y1="105" x2="128" y2="70"/>
+              <line x1="424" y1="169" x2="472" y2="136"/>
+              <line x1="368" y1="265" x2="394" y2="326"/>
+              <line x1="144" y1="265" x2="78" y2="302"/>
+              <line x1="200" y1="297" x2="200" y2="352"/>
+              <line x1="256" y1="265" x2="312" y2="233"/>
+              <line x1="368" y1="137" x2="392" y2="78"/>
             </g>
+
+            <!-- Nodes -->
             <g>
-              <circle cx="230" cy="66" r="6" fill="#60A5FA"/>
-              <circle cx="280" cy="95" r="5" fill="#E2E8F0"/>
-              <circle cx="280" cy="153" r="9" fill="#0052CC" stroke="#93C5FD" stroke-width="2.5"/>
-              <circle cx="230" cy="182" r="7" fill="#0D9488" stroke="#99F6E4" stroke-width="2"/>
-              <circle cx="180" cy="153" r="5" fill="#E2E8F0"/>
-              <circle cx="180" cy="95" r="6" fill="#93C5FD"/>
-              <circle cx="330" cy="124" r="6" fill="#60A5FA"/>
-              <circle cx="380" cy="153" r="8" fill="#0D9488" stroke="#CCFBF1" stroke-width="2"/>
-              <circle cx="380" cy="211" r="5" fill="#E2E8F0"/>
-              <circle cx="330" cy="240" r="7" fill="#3B82F6" stroke="#DBEAFE" stroke-width="2"/>
-              <circle cx="280" cy="211" r="4.5" fill="#94A3B8"/>
-              <circle cx="130" cy="182" r="5" fill="#60A5FA"/>
-              <circle cx="130" cy="240" r="7.5" fill="#0A2540" stroke="#0D9488" stroke-width="2.5"/>
-              <circle cx="180" cy="269" r="5.5" fill="#93C5FD"/>
-              <circle cx="230" cy="240" r="5" fill="#E2E8F0"/>
-              <circle cx="230" cy="32" r="4" fill="#93C5FD"/>
-              <circle cx="122" cy="68" r="4.5" fill="#0D9488"/>
-              <circle cx="424" cy="122" r="4" fill="#93C5FD"/>
-              <circle cx="352" cy="296" r="4.5" fill="#60A5FA"/>
-              <circle cx="72" cy="274" r="4.5" fill="#0D9488"/>
-              <circle cx="180" cy="322" r="4" fill="#94A3B8"/>
-              <circle cx="344" cy="70" r="4" fill="#E2E8F0"/>
+              <circle cx="256" cy="73" r="7" fill="#60A5FA"/>
+              <circle cx="312" cy="105" r="5.5" fill="#E2E8F0"/>
+              <circle cx="312" cy="169" r="10.5" fill="#0052CC" stroke="#93C5FD" stroke-width="3"/>
+              <circle cx="256" cy="201" r="8.5" fill="#14B8A6" stroke="#CCFBF1" stroke-width="2.5"/>
+              <circle cx="200" cy="169" r="5.5" fill="#E2E8F0"/>
+              <circle cx="200" cy="105" r="7" fill="#93C5FD"/>
+              <circle cx="368" cy="137" r="7" fill="#60A5FA"/>
+              <circle cx="424" cy="169" r="9.5" fill="#14B8A6" stroke="#CCFBF1" stroke-width="2.5"/>
+              <circle cx="424" cy="233" r="6" fill="#E2E8F0"/>
+              <circle cx="368" cy="265" r="8.5" fill="#3B82F6" stroke="#DBEAFE" stroke-width="2.5"/>
+              <circle cx="312" cy="233" r="5" fill="#CBD5E1"/>
+              <circle cx="144" cy="201" r="6" fill="#60A5FA"/>
+              <circle cx="144" cy="265" r="9" fill="#0A2540" stroke="#2DD4BF" stroke-width="3"/>
+              <circle cx="200" cy="297" r="6.5" fill="#93C5FD"/>
+              <circle cx="256" cy="265" r="5.5" fill="#E2E8F0"/>
+              <!-- Outer nodes -->
+              <circle cx="256" cy="34" r="5" fill="#93C5FD"/>
+              <circle cx="128" cy="70" r="5.5" fill="#2DD4BF"/>
+              <circle cx="472" cy="136" r="5" fill="#93C5FD"/>
+              <circle cx="394" cy="326" r="5.5" fill="#60A5FA"/>
+              <circle cx="78" cy="302" r="5.5" fill="#2DD4BF"/>
+              <circle cx="200" cy="352" r="5" fill="#CBD5E1"/>
+              <circle cx="392" cy="78" r="5" fill="#E2E8F0"/>
             </g>
-            <g fill="rgba(226,232,240,0.65)" font-family="Inter, sans-serif" font-size="11" font-weight="600">
-              <text x="242" y="36">cGMP</text>
-              <text x="86" y="64">R&amp;D</text>
-              <text x="356" y="72">PV</text>
-              <text x="364" y="302">QA/QC</text>
+
+            <!-- Scientific Labels positioned cleanly away from nodes (explicit LTR in RTL page) -->
+            <g direction="ltr" fill="rgba(241,245,249,0.92)" font-family="Inter, sans-serif" font-size="13" font-weight="600">
+              <text x="272" y="38" text-anchor="start">GMP</text>
+              <text x="112" y="64" text-anchor="end">R&amp;D</text>
+              <text x="410" y="78" text-anchor="start">PV</text>
+              <text x="412" y="336" text-anchor="start">QA / QC</text>
             </g>
           </svg>
         </div>
@@ -199,18 +231,10 @@
       </div>
     </section>
 
-    <!-- 3. DDP AT A GLANCE (DYNAMIC REAL METRICS) -->
-    <section class="py-14 bg-white border-b border-[#E2E8F0]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">DDP AT A GLANCE</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="glance_title"></h2>
-          </div>
-          <p class="text-sm text-[#475569] max-w-md" data-i18n="glance_note"></p>
-        </div>
-        <div id="glanceStatsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
-        <div id="auditTransparencyBar" class="mt-6"></div>
+    <!-- 3. DDP AT A GLANCE — Full-width Navy Strip with Subtle Vertical Dividers -->
+    <section class="bg-[#0A2540] text-white border-y border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div id="glanceStatsStrip" class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-white/15"></div>
       </div>
     </section>
 
@@ -219,10 +243,10 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">PORTFOLIO HIGHLIGHTS</span>
+            <span class="font-latin text-xs font-bold uppercase tracking-wider text-[#0052CC]">PORTFOLIO HIGHLIGHTS</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="featured_title"></h2>
           </div>
-          <a href="#products-archive" class="text-sm font-semibold text-[#0052CC] hover:underline inline-flex items-center gap-1" data-i18n="featured_all"></a>
+          <a href="#products-archive" class="nav-anchor text-sm font-semibold text-[#0052CC] hover:underline inline-flex items-center gap-1" data-i18n="featured_all"></a>
         </div>
         <div id="featuredProductsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
       </div>
@@ -232,7 +256,7 @@
     <section id="therapeutic-areas" class="py-16 bg-[#F4F7FA] border-y border-[#E2E8F0]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-8">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">THERAPEUTIC AREAS</span>
+          <span class="font-latin text-xs font-bold uppercase tracking-wider text-[#0052CC]">THERAPEUTIC AREAS</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="areas_title"></h2>
           <p class="text-sm text-[#475569] mt-2" data-i18n="areas_subtitle"></p>
         </div>
@@ -245,13 +269,13 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-6 gap-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">PRODUCT ARCHIVE — NO E-COMMERCE</span>
+            <span class="font-latin text-xs font-bold uppercase tracking-wider text-[#0052CC]">PRODUCT PORTFOLIO</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="archive_title"></h2>
             <p class="text-sm text-[#475569] mt-1" data-i18n="archive_subtitle"></p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
-            <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg border border-[#FCD34D] bg-[#FFFBEB] text-[#B45309] cursor-pointer select-none">
-              <input id="filterReviewOnly" type="checkbox" class="accent-[#B45309] rounded" />
+            <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg border border-[#F59E0B] bg-[#FFFBEB] text-[#92400E] cursor-pointer select-none">
+              <input id="filterReviewOnly" type="checkbox" class="accent-[#92400E] rounded" />
               <span data-i18n="filter_review_only"></span>
             </label>
             <button id="resetFiltersBtn" type="button" class="btn-outline px-3 py-2 text-xs" data-i18n="filter_reset"></button>
@@ -260,25 +284,26 @@
 
         <div class="p-4 sm:p-5 rounded-xl bg-[#F4F7FA] border border-[#E2E8F0] mb-6 space-y-4">
           <div class="relative">
-            <svg class="w-4 h-4 text-[#64748B] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
-            <input id="productSearch" type="search" class="ddp-input w-full ps-10 pe-4 py-2.5" />
+            <label for="productSearch" class="sr-only" data-i18n="search_label"></label>
+            <svg class="w-4 h-4 text-[#475569] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+            <input id="productSearch" name="q" type="search" maxlength="100" class="ddp-input w-full ps-10 pe-4 py-2.5" />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
               <label for="filterArea" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="filter_area"></label>
-              <select id="filterArea" class="ddp-select w-full px-3 py-2"></select>
+              <select id="filterArea" name="area" class="ddp-select w-full px-3 py-2"></select>
             </div>
             <div>
               <label for="filterActive" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="filter_active"></label>
-              <select id="filterActive" class="ddp-select w-full px-3 py-2"></select>
+              <select id="filterActive" name="active" class="ddp-select w-full px-3 py-2"></select>
             </div>
             <div>
               <label for="filterForm" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="filter_form"></label>
-              <select id="filterForm" class="ddp-select w-full px-3 py-2"></select>
+              <select id="filterForm" name="form" class="ddp-select w-full px-3 py-2"></select>
             </div>
             <div>
               <label for="filterDose" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="filter_dose"></label>
-              <select id="filterDose" class="ddp-select w-full px-3 py-2"></select>
+              <select id="filterDose" name="dose" class="ddp-select w-full px-3 py-2"></select>
             </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[#475569]">
@@ -288,6 +313,9 @@
         </div>
 
         <div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        <div id="loadMoreWrap" class="hidden mt-8 text-center">
+          <button id="loadMoreBtn" type="button" class="btn-outline px-6 py-2.5 text-sm"></button>
+        </div>
         <div id="emptyState" class="hidden text-center py-14 px-4 rounded-xl border border-dashed border-[#CBD5E1] bg-[#F4F7FA]">
           <p class="font-semibold text-[#0A2540]" data-i18n="empty_title"></p>
           <p class="text-sm text-[#475569] mt-1" data-i18n="empty_sub"></p>
@@ -296,12 +324,12 @@
     </section>
     <!-- /WP: archive-product.php -->
 
-    <!-- WP: page-about.php (Dynamic Real About Us: Intro, Timeline, Mission, Vision, Policy, Departments) -->
+    <!-- WP: page-about.php -->
     <section id="about-ddp" class="py-16 bg-white border-b border-[#E2E8F0]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">ABOUT DDP</span>
+            <span class="font-latin text-xs font-bold uppercase tracking-wider text-[#0052CC]">ABOUT DDP</span>
             <h2 id="aboutSectionHeading" class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1"></h2>
           </div>
           <a href="#/page/about" class="btn-outline inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm shrink-0" data-i18n="about_full_btn"></a>
@@ -316,23 +344,23 @@
       <div id="qualityRdMount" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"></div>
     </section>
 
-    <!-- 8. MEDICAL RESOURCES (Dynamic Real Articles + Product DB + Pharmacovigilance) -->
+    <!-- 8. MEDICAL RESOURCES -->
     <section id="medical-resources" class="py-16 bg-white border-b border-[#E2E8F0]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-8">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">MEDICAL RESOURCES</span>
+          <span class="font-latin text-xs font-bold uppercase tracking-wider text-[#0052CC]">MEDICAL RESOURCES</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="res_title"></h2>
         </div>
         <div id="medicalResourcesGrid" class="grid md:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
-    <!-- 9. NEWS & EVENTS (Dynamic Real Congress Report + Portfolio Events) -->
+    <!-- 9. NEWS & EVENTS -->
     <section id="news-events" class="py-16 bg-[#F4F7FA] border-b border-[#E2E8F0]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">NEWS &amp; EVENTS</span>
+            <span class="font-latin text-xs font-bold uppercase tracking-wider text-[#0052CC]">NEWS &amp; EVENTS</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="news_title"></h2>
           </div>
           <a href="#/page/gallery" class="text-sm font-semibold text-[#0052CC] hover:underline" data-i18n="gallery_open_full"></a>
@@ -341,14 +369,13 @@
       </div>
     </section>
 
-    <!-- WP: page-gallery.php (Preview on homepage uses H2/H3; dedicated #/page/gallery view uses single H1) -->
+    <!-- WP: page-gallery.php (Preview uses H2/H3; dedicated #/page/gallery view uses single H1) -->
     <section id="gallery-section" class="py-16 bg-white border-b border-[#E2E8F0]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">MEDIA GALLERY</span>
+            <span class="font-latin text-xs font-bold uppercase tracking-wider text-[#0052CC]">MEDIA GALLERY</span>
             <h2 id="gallerySectionHeading" class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1"></h2>
-            <p id="galleryFixNote" class="text-xs text-[#0D9488] font-semibold mt-1"></p>
           </div>
           <a href="#/page/gallery" class="btn-outline px-4 py-2 text-xs sm:text-sm shrink-0" data-i18n="gallery_open_full"></a>
         </div>
@@ -362,7 +389,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">PARTNERSHIPS &amp; B2B</span>
+            <span class="font-latin text-xs font-bold uppercase tracking-wider text-[#0052CC]">PARTNERSHIPS &amp; B2B</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="part_title"></h2>
           </div>
           <button type="button" class="open-partner-modal btn-navy px-5 py-2.5 text-sm" data-i18n="part_btn"></button>
@@ -375,7 +402,7 @@
     <section id="contact-us" class="py-16 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-8">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">CONTACT DDP</span>
+          <span class="font-latin text-xs font-bold uppercase tracking-wider text-[#0052CC]">CONTACT DDP</span>
           <h2 id="contactSectionHeading" class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1"></h2>
         </div>
         <div id="contactContentMount" class="grid lg:grid-cols-12 gap-8 items-start"></div>
@@ -410,7 +437,6 @@
         <div class="min-w-0">
           <div id="readerMetaBadges" class="flex flex-wrap items-center gap-2 mb-1.5"></div>
           <h2 id="readerTitle" class="text-lg sm:text-2xl font-extrabold text-[#0A2540]"></h2>
-          <p id="readerSubtitle" class="text-xs text-[#64748B] mt-1 font-latin break-words"></p>
         </div>
         <button id="closeReaderModal" type="button" class="p-2 rounded-lg border border-[#E2E8F0] bg-white text-[#475569] hover:text-[#0A2540] shrink-0" aria-label="Close">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -422,7 +448,7 @@
   </div>
   <!-- /WP: single.php -->
 
-  <!-- WP: single-product.php (Product Detail Modal) -->
+  <!-- WP: single-product.php (Product Detail Modal — Wrapped Tabs on Mobile 375px) -->
   <div id="productModal" class="hidden fixed inset-0 z-[60] ddp-modal-backdrop flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
     <div class="ddp-modal-panel w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#E2E8F0] bg-[#F4F7FA]">
@@ -439,13 +465,14 @@
         </button>
       </div>
 
-      <div class="flex items-center gap-1 px-4 sm:px-6 border-b border-[#E2E8F0] bg-white overflow-x-auto no-scrollbar" role="tablist">
-        <button type="button" class="ddp-tab active" data-tab="overview" data-i18n="tab_overview"></button>
-        <button type="button" class="ddp-tab" data-tab="specs" data-i18n="tab_specs"></button>
-        <button type="button" class="ddp-tab" data-tab="clinical" data-i18n="tab_clinical"></button>
-        <button type="button" class="ddp-tab tab-safety" data-tab="safety" data-i18n="tab_safety"></button>
-        <button type="button" class="ddp-tab" data-tab="downloads" data-i18n="tab_downloads"></button>
-        <button type="button" class="ddp-tab" data-tab="inquiry" data-i18n="tab_inquiry"></button>
+      <!-- Wrapped Tabs: all 6 tabs including Safety are visible on 375px -->
+      <div class="flex flex-wrap items-center gap-x-1 gap-y-0.5 px-3 sm:px-6 border-b border-[#E2E8F0] bg-white" role="tablist">
+        <button type="button" class="ddp-tab active" data-tab="overview" data-i18n="tab_overview" role="tab"></button>
+        <button type="button" class="ddp-tab" data-tab="specs" data-i18n="tab_specs" role="tab"></button>
+        <button type="button" class="ddp-tab" data-tab="clinical" data-i18n="tab_clinical" role="tab"></button>
+        <button type="button" class="ddp-tab tab-safety" data-tab="safety" data-i18n="tab_safety" role="tab"></button>
+        <button type="button" class="ddp-tab" data-tab="downloads" data-i18n="tab_downloads" role="tab"></button>
+        <button type="button" class="ddp-tab" data-tab="inquiry" data-i18n="tab_inquiry" role="tab"></button>
       </div>
 
       <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5">
@@ -457,15 +484,15 @@
             <p id="modalSummary" class="text-sm leading-7 text-[#0F172A]"></p>
             <div class="grid grid-cols-2 gap-3 text-xs">
               <div class="p-3 rounded-lg bg-[#F4F7FA] border border-[#E2E8F0]">
-                <div class="text-[#64748B]" data-i18n="lbl_form"></div>
+                <div class="text-[#475569]" data-i18n="lbl_form"></div>
                 <div id="modalQuickForm" class="font-bold text-[#0A2540] mt-1"></div>
               </div>
               <div class="p-3 rounded-lg bg-[#F4F7FA] border border-[#E2E8F0]">
-                <div class="text-[#64748B]" data-i18n="lbl_dose"></div>
+                <div class="text-[#475569]" data-i18n="lbl_dose"></div>
                 <div id="modalQuickDose" class="font-bold text-[#0A2540] mt-1 font-latin"></div>
               </div>
             </div>
-            <div id="modalReviewNote" class="hidden p-3.5 rounded-lg bg-[#FFFBEB] border border-[#FCD34D] text-xs text-[#92400E] leading-relaxed"></div>
+            <div id="modalReviewNote" class="hidden p-3.5 rounded-lg bg-[#FFFBEB] border border-[#F59E0B] text-xs text-[#92400E] leading-relaxed"></div>
           </div>
         </div>
         <div id="tab-specs" class="tab-panel hidden">
@@ -496,28 +523,27 @@
           <a id="modalLiveUrl" href="#" target="_blank" rel="noopener noreferrer" class="ddp-card p-4 flex items-center justify-between gap-4 hover:border-[#0052CC]">
             <div>
               <div class="font-bold text-sm text-[#0A2540]" data-i18n="dl_live_t"></div>
-              <div class="text-xs text-[#64748B] mt-0.5" data-i18n="dl_live_d"></div>
+              <div class="text-xs text-[#475569] mt-0.5" data-i18n="dl_live_d"></div>
             </div>
             <span class="text-xs font-semibold text-[#0052CC] shrink-0" data-i18n="dl_open"></span>
           </a>
           <div class="p-4 rounded-xl border border-dashed border-[#CBD5E1] bg-[#F4F7FA] flex items-center justify-between gap-4">
             <div>
               <div class="font-semibold text-sm text-[#334155]" data-i18n="dl_leaflet_t"></div>
-              <div class="text-xs text-[#64748B] mt-0.5" data-i18n="dl_leaflet_d"></div>
+              <div id="modalLeafletStatus" class="text-xs text-[#475569] mt-0.5" data-i18n="dl_leaflet_d"></div>
             </div>
-            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-white border border-[#E2E8F0] text-[#64748B] shrink-0">ACF Ready</span>
           </div>
         </div>
         <div id="tab-inquiry" class="tab-panel hidden">
           <form id="scientificInquiryForm" class="space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_name"></label>
-                <input name="name" type="text" required class="ddp-input w-full px-3 py-2" />
+                <label for="inqName" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_name"></label>
+                <input id="inqName" name="full_name" type="text" required maxlength="100" class="ddp-input w-full px-3 py-2" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_role"></label>
-                <select name="role" class="ddp-select w-full px-3 py-2">
+                <label for="inqRole" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_role"></label>
+                <select id="inqRole" name="role" class="ddp-select w-full px-3 py-2">
                   <option value="physician" data-i18n="role_physician"></option>
                   <option value="pharmacist" data-i18n="role_pharmacist"></option>
                   <option value="researcher" data-i18n="role_researcher"></option>
@@ -527,21 +553,25 @@
             </div>
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_contact"></label>
-                <input name="contact" type="text" required class="ddp-input w-full px-3 py-2 font-latin" />
+                <label for="inqEmail" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_email"></label>
+                <input id="inqEmail" name="email" type="email" required maxlength="120" class="ddp-input w-full px-3 py-2 font-latin" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_product"></label>
-                <input id="inquiryProductField" name="product" type="text" readonly class="ddp-input w-full px-3 py-2 bg-[#F4F7FA]" />
+                <label for="inqPhone" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_phone"></label>
+                <input id="inqPhone" name="phone" type="tel" maxlength="20" class="ddp-input w-full px-3 py-2 font-latin" />
               </div>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_message"></label>
-              <textarea name="message" rows="3" required class="ddp-input w-full px-3 py-2"></textarea>
+              <label for="inquiryProductField" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_product"></label>
+              <input id="inquiryProductField" name="product" type="text" readonly maxlength="120" class="ddp-input w-full px-3 py-2 bg-[#F4F7FA]" />
+            </div>
+            <div>
+              <label for="inqMsg" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_message"></label>
+              <textarea id="inqMsg" name="message" rows="3" required maxlength="1000" class="ddp-input w-full px-3 py-2"></textarea>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
               <button type="submit" class="btn-primary px-5 py-2.5 text-sm" data-i18n="form_submit"></button>
-              <span id="inquiryFeedback" class="text-xs font-semibold text-[#0D9488]"></span>
+              <span id="inquiryFeedback" class="text-xs font-semibold text-[#0F766E]" role="status"></span>
             </div>
           </form>
         </div>
@@ -569,40 +599,44 @@
       </div>
       <form id="partnerForm" class="p-5 space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="part_org"></label>
-          <input type="text" required class="ddp-input w-full px-3 py-2" />
+          <label for="partOrg" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="part_org"></label>
+          <input id="partOrg" name="organization" type="text" required maxlength="120" class="ddp-input w-full px-3 py-2" />
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_name"></label>
-            <input type="text" required class="ddp-input w-full px-3 py-2" />
+            <label for="partName" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_name"></label>
+            <input id="partName" name="full_name" type="text" required maxlength="100" class="ddp-input w-full px-3 py-2" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_contact"></label>
-            <input type="text" required class="ddp-input w-full px-3 py-2 font-latin" />
+            <label for="partPhone" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_phone"></label>
+            <input id="partPhone" name="phone" type="tel" required maxlength="20" class="ddp-input w-full px-3 py-2 font-latin" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="part_type"></label>
-          <select class="ddp-select w-full px-3 py-2">
-            <option data-i18n="part_1_t"></option>
-            <option data-i18n="part_2_t"></option>
-            <option data-i18n="part_3_t"></option>
+          <label for="partEmail" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_email"></label>
+          <input id="partEmail" name="email" type="email" required maxlength="120" class="ddp-input w-full px-3 py-2 font-latin" />
+        </div>
+        <div>
+          <label for="partType" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="part_type"></label>
+          <select id="partType" name="collaboration_type" class="ddp-select w-full px-3 py-2">
+            <option value="distribution" data-i18n="part_1_t"></option>
+            <option value="cmo" data-i18n="part_2_t"></option>
+            <option value="export" data-i18n="part_3_t"></option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="part_msg"></label>
-          <textarea rows="3" required class="ddp-input w-full px-3 py-2"></textarea>
+          <label for="partMsg" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="part_msg"></label>
+          <textarea id="partMsg" name="message" rows="3" required maxlength="1000" class="ddp-input w-full px-3 py-2"></textarea>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-3">
           <button type="submit" class="btn-primary px-5 py-2.5 text-sm" data-i18n="form_submit"></button>
-          <span id="partnerFeedback" class="text-xs font-semibold text-[#0D9488]"></span>
+          <span id="partnerFeedback" class="text-xs font-semibold text-[#0F766E]" role="status"></span>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Data Sources (Swap with WP_Query / ACF in WordPress Custom Theme) -->
+  <!-- Scripts -->
   <script src="assets/js/data.js"></script>
   <script src="assets/js/site_content.js"></script>
   <script src="assets/js/app.js"></script>

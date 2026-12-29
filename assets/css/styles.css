@@ -1,13 +1,5 @@
-@font-face {
-  font-family: "BNazanin";
-  src: url("../fonts/B-NAZANIN.TTF") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  /* Palette — Pharmaceutical Institutional Identity */
+  /* Palette — Pharmaceutical Institutional Identity (WCAG AA Checked) */
   --ddp-navy: #0a2540;
   --ddp-navy-deep: #06182a;
   --ddp-blue: #0052cc;
@@ -17,17 +9,18 @@
   --ddp-surface: #f4f7fa;
   --ddp-border: #e2e8f0;
   --ddp-text: #0f172a;
-  --ddp-text-muted: #475569;
-  --ddp-teal: #0d9488;
+  --ddp-text-muted: #475569; /* WCAG AA on #FFFFFF and #F4F7FA */
+  --ddp-teal: #0f766e;       /* WCAG AA on #FFFFFF and #F4F7FA */
+  --ddp-teal-accent: #14b8a6; /* High contrast on #0A2540 dark surfaces */
   --ddp-teal-soft: #e6f7f5;
   --ddp-safety: #b91c1c;
   --ddp-safety-hover: #991b1b;
   --ddp-safety-soft: #fef2f2;
-  --ddp-amber: #b45309;
+  --ddp-amber: #92400e;
   --ddp-amber-soft: #fffbeb;
 
   /* Typography */
-  --font-fa: "BNazanin", "Vazirmatn", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-fa: "Vazirmatn", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-en: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Radius & Elevation */
@@ -48,52 +41,17 @@ html {
 }
 
 html[dir="rtl"],
-html[lang="fa"] {
-  font-family: var(--font-fa);
-  font-size: 17px;
+html[dir="rtl"] body,
+html[lang="fa"],
+html[lang="fa"] body {
+  font-family: var(--font-fa) !important;
 }
 
 html[dir="ltr"],
-html[lang="en"] {
-  font-family: var(--font-en);
-  font-size: 16px;
-}
-
-/* Ensure comfortable readability for B Nazanin in small sizes */
-html[dir="rtl"] body {
-  line-height: 1.75;
-}
-
-html[dir="rtl"] .text-xs {
-  font-size: 0.82rem;
-  line-height: 1.65;
-}
-
-html[dir="rtl"] .text-\[11px\] {
-  font-size: 0.78rem;
-  line-height: 1.55;
-}
-
-html[dir="rtl"] .text-sm {
-  font-size: 0.96rem;
-  line-height: 1.8;
-}
-
-html[dir="rtl"] p {
-  line-height: 1.85;
-}
-
-/* Offset anchor scroll so section headings never tuck under the sticky header */
-section[id],
-main[id] {
-  scroll-margin-top: 118px;
-}
-
-@media (max-width: 639px) {
-  section[id],
-  main[id] {
-    scroll-margin-top: 156px;
-  }
+html[dir="ltr"] body,
+html[lang="en"],
+html[lang="en"] body {
+  font-family: var(--font-en) !important;
 }
 
 .font-latin {
@@ -110,7 +68,22 @@ body {
   max-width: 100%;
 }
 
-/* Header & Navigation — Opaque Sticky Header */
+/* Offset anchor jumps so section titles clear the sticky header */
+section[id],
+main[id],
+div[id="about-timeline"] {
+  scroll-margin-top: 112px;
+}
+
+@media (max-width: 639px) {
+  section[id],
+  main[id],
+  div[id="about-timeline"] {
+    scroll-margin-top: 84px;
+  }
+}
+
+/* Sticky Opaque Header */
 .ddp-header {
   position: sticky;
   top: 0;
@@ -120,16 +93,57 @@ body {
   box-shadow: 0 2px 10px rgba(10, 37, 64, 0.06);
 }
 
+/* Collapse slim top bar on mobile while scrolling so header stays compact */
+.top-utility-bar {
+  overflow: hidden;
+  max-height: 80px;
+  transition: max-height 0.22s ease, opacity 0.2s ease, padding 0.22s ease;
+}
+
+@media (max-width: 639px) {
+  body.is-scrolled .top-utility-bar {
+    max-height: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 .ddp-nav-link {
   color: var(--ddp-text);
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 500;
   transition: color 0.18s ease;
   white-space: nowrap;
 }
 
-.ddp-nav-link:hover {
+.ddp-nav-link:hover,
+.ddp-nav-link[aria-expanded="true"] {
   color: var(--ddp-blue);
+}
+
+/* Mega Menu Dropdown */
+.mega-panel {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 50%;
+  transform: translateX(50%);
+  min-width: 280px;
+  background-color: #ffffff;
+  border: 1px solid var(--ddp-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 1rem;
+  z-index: 55;
+  margin-top: 0.5rem;
+}
+
+html[dir="ltr"] .mega-panel {
+  transform: translateX(-50%);
+}
+
+.mega-panel-wide {
+  width: 580px;
+  max-width: calc(100vw - 2rem);
 }
 
 /* Buttons */
@@ -204,8 +218,8 @@ body {
 }
 
 @keyframes molecularPulse {
-  0%, 100% { opacity: 0.72; transform: translateY(0px); }
-  50% { opacity: 0.92; transform: translateY(-6px); }
+  0%, 100% { opacity: 0.88; transform: translateY(0px); }
+  50% { opacity: 1; transform: translateY(-6px); }
 }
 
 .molecular-svg {
@@ -284,11 +298,11 @@ body {
 .badge-review {
   background-color: var(--ddp-amber-soft);
   color: var(--ddp-amber);
-  border: 1px solid #fcd34d;
-  font-size: 0.78rem;
+  border: 1px solid #f59e0b;
+  font-size: 0.72rem;
   font-weight: 600;
   border-radius: 9999px;
-  padding: 0.2rem 0.65rem;
+  padding: 0.2rem 0.6rem;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -299,19 +313,30 @@ body {
   background-color: #fff7ed;
   color: #9a3412;
   border: 1px solid #fdba74;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
   border-radius: 9999px;
-  padding: 0.2rem 0.65rem;
+  padding: 0.2rem 0.6rem;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
 }
 
+.badge-fa-content {
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  font-size: 0.68rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.1rem 0.5rem;
+  font-family: var(--font-en);
+}
+
 .badge-teal {
   background-color: var(--ddp-teal-soft);
   color: var(--ddp-teal);
-  border: 1px solid rgba(13, 148, 136, 0.25);
+  border: 1px solid rgba(15, 118, 110, 0.25);
 }
 
 .badge-blue {
@@ -358,15 +383,15 @@ body {
 }
 
 .timeline-dot-review {
-  background-color: #ea580c;
-  box-shadow: 0 0 0 1px #ea580c;
+  background-color: #c2410c;
+  box-shadow: 0 0 0 1px #c2410c;
 }
 
 /* Form Controls */
 .ddp-input,
 .ddp-select {
   background-color: #ffffff;
-  border: 1px solid var(--ddp-border);
+  border: 1px solid #cbd5e1;
   border-radius: var(--radius-sm);
   color: var(--ddp-text);
   font-size: 0.9rem;
@@ -381,7 +406,7 @@ body {
   box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.14);
 }
 
-/* Modals & Dedicated Reader */
+/* Modals */
 .ddp-modal-backdrop {
   background: rgba(6, 24, 42, 0.65);
   backdrop-filter: blur(4px);
@@ -395,11 +420,11 @@ body {
 }
 
 .ddp-tab {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--ddp-text-muted);
   border-bottom: 2px solid transparent;
-  padding: 0.65rem 0.9rem;
+  padding: 0.6rem 0.75rem;
   white-space: nowrap;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
@@ -441,16 +466,7 @@ body {
   overflow: hidden;
 }
 
-/* Accessibility & Scrollbar */
 :focus-visible {
   outline: 2px solid var(--ddp-blue);
   outline-offset: 2px;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
