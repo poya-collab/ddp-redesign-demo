@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>شرکت داروسازی دارو درمان پارس (DDP) | دموی بازطراحی وب‌سایت</title>
+  <meta name="description" content="دموی تعاملی بازطراحی وب‌سایت شرکت داروسازی دارو درمان پارس (DDP) با ۳۸ محصول واقعی، فیلتر چندمعیاره و استانداردهای علمی دارویی." />
+
+  <!-- Google Fonts: Vazirmatn (FA) + Inter (EN / Drug Codes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ddpNavy: "#0A2540",
+            ddpBlue: "#0052CC",
+            ddpSurface: "#F4F7FA",
+            ddpBorder: "#E2E8F0",
+            ddpText: "#0F172A",
+            ddpTeal: "#0D9488",
+            ddpSafety: "#B91C1C"
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-white text-[#0F172A]">
+
+  <!-- WP: header.php -->
+  <header class="ddp-header sticky top-0 z-40">
+    <!-- Top Safety & Quick Contact Utility Strip -->
+    <div class="bg-[#0A2540] text-white text-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-4">
+          <span class="opacity-85" data-i18n="top_group">زیرمجموعه گروه دارویی اوین (Avin Darou Group)</span>
+          <a href="tel:02188610479" class="font-latin hover:underline opacity-95 hidden sm:inline-flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            021-88610479
+          </a>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="https://wa.me/989042804953" target="_blank" rel="noopener noreferrer" class="hover:underline opacity-95 inline-flex items-center gap-1" data-i18n="top_whatsapp">واتساپ علمی</a>
+          <a href="https://ddp-group.com/%da%af%d8%b2%d8%a7%d8%b1%d8%b4-%d8%b9%d9%88%d8%a7%d8%b1%d8%b6-%d8%ac%d8%a7%d9%86%d8%a8%db%8c/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-red-200 hover:text-white transition-colors">
+            <span class="w-2 h-2 rounded-full bg-[#B91C1C] ring-2 ring-red-300/50"></span>
+            <span data-i18n="top_adr">گزارش عوارض جانبی</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation (7 items, FA/EN, Search, Partner CTA) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="DDP Home">
+        <div class="w-10 h-10 rounded-lg bg-[#0A2540] flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="8" r="3" stroke="currentColor" stroke-width="2"/>
+            <circle cx="8" cy="22" r="3" stroke="currentColor" stroke-width="2"/>
+            <circle cx="24" cy="22" r="3" stroke="#0D9488" stroke-width="2"/>
+            <path d="M14.3 10.6L9.7 19.4M17.7 10.6L22.3 19.4M11 22H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-[#0A2540] text-sm sm:text-base" data-i18n="brand_name">دارو درمان پارس</div>
+          <div class="font-latin text-[11px] font-semibold tracking-wide text-[#0052CC]">DDP GROUP</div>
+        </div>
+      </a>
+
+      <!-- 7 Primary Nav Items -->
+      <nav class="hidden lg:flex items-center gap-5" aria-label="Primary Navigation">
+        <a href="#why-ddp" class="ddp-nav-link" data-i18n="nav_about">درباره ما</a>
+        <a href="#products-archive" class="ddp-nav-link" data-i18n="nav_products">محصولات</a>
+        <a href="#therapeutic-areas" class="ddp-nav-link" data-i18n="nav_areas">حوزه‌های درمانی</a>
+        <a href="#quality-rd" class="ddp-nav-link" data-i18n="nav_quality">کیفیت و R&amp;D</a>
+        <a href="#medical-resources" class="ddp-nav-link" data-i18n="nav_resources">منابع پزشکی</a>
+        <a href="#partnership" class="ddp-nav-link" data-i18n="nav_partnership">همکاری تجاری</a>
+        <a href="#news-events" class="ddp-nav-link" data-i18n="nav_news">اخبار و تماس</a>
+      </nav>
+
+      <!-- Actions: Search, FA/EN Toggle, Partner CTA -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="headerSearchBtn" type="button" class="p-2 rounded-lg border border-[#E2E8F0] text-[#0A2540] hover:border-[#0052CC] hover:text-[#0052CC] transition-colors" aria-label="Search Products">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+        </button>
+
+        <button id="langToggle" type="button" class="font-latin px-2.5 py-2 rounded-lg border border-[#E2E8F0] text-xs font-bold text-[#0A2540] hover:border-[#0052CC] hover:text-[#0052CC] transition-colors" aria-label="Toggle Language">
+          EN
+        </button>
+
+        <button id="headerPartnerCta" type="button" class="btn-primary hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm">
+          <span data-i18n="nav_cta">درخواست همکاری</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg border border-[#E2E8F0] text-[#0A2540]" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#E2E8F0] bg-white px-4 py-3 space-y-2">
+      <a href="#why-ddp" class="block py-1.5 ddp-nav-link" data-i18n="nav_about">درباره ما</a>
+      <a href="#products-archive" class="block py-1.5 ddp-nav-link" data-i18n="nav_products">محصولات</a>
+      <a href="#therapeutic-areas" class="block py-1.5 ddp-nav-link" data-i18n="nav_areas">حوزه‌های درمانی</a>
+      <a href="#quality-rd" class="block py-1.5 ddp-nav-link" data-i18n="nav_quality">کیفیت و R&amp;D</a>
+      <a href="#medical-resources" class="block py-1.5 ddp-nav-link" data-i18n="nav_resources">منابع پزشکی</a>
+      <a href="#partnership" class="block py-1.5 ddp-nav-link" data-i18n="nav_partnership">همکاری تجاری</a>
+      <a href="#news-events" class="block py-1.5 ddp-nav-link" data-i18n="nav_news">اخبار و تماس</a>
+      <button type="button" class="btn-primary w-full py-2 text-sm mt-2 open-partner-modal" data-i18n="nav_cta">درخواست همکاری</button>
+    </div>
+  </header>
+  <!-- /WP: header.php -->
+
+  <!-- WP: front-page.php -->
+  <main id="top">
+
+    <!-- 1. HERO SECTION (Abstract Molecular SVG — No Stock Photos) -->
+    <section class="hero-surface hero-grid-pattern text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-10 items-center relative z-10">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-blue-100">
+            <span class="w-2 h-2 rounded-full bg-[#0D9488]"></span>
+            <span data-i18n="hero_badge">نسخه دموی بازطراحی — متصل به داده‌های زنده ۳۸ محصول واقعی</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.28] tracking-tight" data-i18n="hero_title">
+            تولید داروهای تخصصی شیمیایی و گیاهی با تکیه بر علم، کیفیت و شفافیت دارویی
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-200/90 leading-relaxed max-w-2xl" data-i18n="hero_lead">
+            شرکت داروسازی دارو درمان پارس (DDP)، زیرمجموعه گروه دارویی اوین، سبدی متمرکز از داروهای قلبی-عروقی، ضد دیابت، گوارشی، مغز و اعصاب و بیماری‌های نادر را با رویکرد مستندسازی علمی و پایش ایمنی دارو عرضه می‌کند.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#products-archive" class="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm sm:text-base">
+              <span data-i18n="hero_cta_primary">جست‌وجو در سبد ۳۸ محصول</span>
+              <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <button type="button" class="open-partner-modal px-6 py-3 rounded-lg border border-white/30 text-white hover:bg-white/10 text-sm sm:text-base font-semibold transition-colors" data-i18n="hero_cta_secondary">
+              درخواست همکاری تجاری
+            </button>
+          </div>
+
+          <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-300">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[#0D9488]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span data-i18n="hero_point_1">ساختار استاندارد ACF آماده انتقال به وردپرس</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+              <span data-i18n="hero_point_2">دسترسی مستقیم به سامانه فارماکوویژیلنس</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Abstract Molecular / Network SVG -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <svg class="molecular-svg w-full max-w-md h-auto" viewBox="0 0 460 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract molecular network graphic">
+            <defs>
+              <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0D9488" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="blueGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="290" cy="145" r="115" fill="url(#blueGlow)"/>
+            <circle cx="155" cy="235" r="95" fill="url(#nodeGlow)"/>
+
+            <!-- Benzene / Hexagonal Rings -->
+            <g stroke="rgba(226,232,240,0.28)" stroke-width="1.5">
+              <polygon points="180,95 230,66 280,95 280,153 230,182 180,153"/>
+              <polygon points="280,153 330,124 380,153 380,211 330,240 280,211"/>
+              <polygon points="130,182 180,153 230,182 230,240 180,269 130,240"/>
+              <polygon points="195,104 230,84 265,104 265,144 230,164 195,144" stroke="rgba(13,148,136,0.35)" stroke-dasharray="4 4"/>
+            </g>
+
+            <!-- Connecting Bonds -->
+            <g stroke="rgba(147,197,253,0.4)" stroke-width="1.5" stroke-linecap="round">
+              <line x1="230" y1="66" x2="230" y2="32"/>
+              <line x1="180" y1="95" x2="122" y2="68"/>
+              <line x1="380" y1="153" x2="424" y2="122"/>
+              <line x1="330" y1="240" x2="352" y2="296"/>
+              <line x1="130" y1="240" x2="72" y2="274"/>
+              <line x1="180" y1="269" x2="180" y2="322"/>
+              <line x1="230" y1="240" x2="280" y2="211"/>
+              <line x1="330" y1="124" x2="344" y2="70"/>
+            </g>
+
+            <!-- Nodes -->
+            <g>
+              <circle cx="230" cy="66" r="6" fill="#60A5FA"/>
+              <circle cx="280" cy="95" r="5" fill="#E2E8F0"/>
+              <circle cx="280" cy="153" r="9" fill="#0052CC" stroke="#93C5FD" stroke-width="2.5"/>
+              <circle cx="230" cy="182" r="7" fill="#0D9488" stroke="#99F6E4" stroke-width="2"/>
+              <circle cx="180" cy="153" r="5" fill="#E2E8F0"/>
+              <circle cx="180" cy="95" r="6" fill="#93C5FD"/>
+              <circle cx="330" cy="124" r="6" fill="#60A5FA"/>
+              <circle cx="380" cy="153" r="8" fill="#0D9488" stroke="#CCFBF1" stroke-width="2"/>
+              <circle cx="380" cy="211" r="5" fill="#E2E8F0"/>
+              <circle cx="330" cy="240" r="7" fill="#3B82F6" stroke="#DBEAFE" stroke-width="2"/>
+              <circle cx="280" cy="211" r="4.5" fill="#94A3B8"/>
+              <circle cx="130" cy="182" r="5" fill="#60A5FA"/>
+              <circle cx="130" cy="240" r="7.5" fill="#0A2540" stroke="#0D9488" stroke-width="2.5"/>
+              <circle cx="180" cy="269" r="5.5" fill="#93C5FD"/>
+              <circle cx="230" cy="240" r="5" fill="#E2E8F0"/>
+              <!-- Outer nodes -->
+              <circle cx="230" cy="32" r="4" fill="#93C5FD"/>
+              <circle cx="122" cy="68" r="4.5" fill="#0D9488"/>
+              <circle cx="424" cy="122" r="4" fill="#93C5FD"/>
+              <circle cx="352" cy="296" r="4.5" fill="#60A5FA"/>
+              <circle cx="72" cy="274" r="4.5" fill="#0D9488"/>
+              <circle cx="180" cy="322" r="4" fill="#94A3B8"/>
+              <circle cx="344" cy="70" r="4" fill="#E2E8F0"/>
+            </g>
+
+            <!-- Subtle Scientific Labels -->
+            <g fill="rgba(226,232,240,0.65)" font-family="Inter, sans-serif" font-size="11" font-weight="600">
+              <text x="242" y="36">GMP</text>
+              <text x="86" y="64">R&amp;D</text>
+              <text x="356" y="72">PV</text>
+              <text x="364" y="302">QA/QC</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AUDIENCE QUICK PATHS -->
+    <section class="bg-[#F4F7FA] border-b border-[#E2E8F0] py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-5">
+          <!-- Physician / Pharmacist -->
+          <a href="#products-archive" class="ddp-card p-6 flex items-start gap-4 group">
+            <div class="w-11 h-11 rounded-lg bg-[#E6F0FF] text-[#0052CC] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+            </div>
+            <div>
+              <h2 class="font-bold text-[#0A2540] group-hover:text-[#0052CC] transition-colors" data-i18n="path_hcp_title">پزشک و داروساز</h2>
+              <p class="text-sm text-[#475569] mt-1 leading-relaxed" data-i18n="path_hcp_desc">جست‌وجوی تخصصی بر اساس ماده مؤثره، شکل دارویی، دوز و دسترسی به منابع علمی و فرم اطلاعات پزشکی.</p>
+            </div>
+          </a>
+
+          <!-- Patient / Public -->
+          <a href="#medical-resources" class="ddp-card p-6 flex items-start gap-4 group">
+            <div class="w-11 h-11 rounded-lg bg-[#FEF2F2] text-[#B91C1C] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <div>
+              <h2 class="font-bold text-[#0A2540] group-hover:text-[#B91C1C] transition-colors" data-i18n="path_patient_title">بیمار و عموم</h2>
+              <p class="text-sm text-[#475569] mt-1 leading-relaxed" data-i18n="path_patient_desc">مطالعه بروشور و توصیه‌های دارویی، و ثبت محرمانه گزارش عوارض جانبی دارو (فارماکوویژیلنس).</p>
+            </div>
+          </a>
+
+          <!-- Business Partner -->
+          <button type="button" class="open-partner-modal ddp-card p-6 flex items-start gap-4 group text-start w-full">
+            <div class="w-11 h-11 rounded-lg bg-[#E6F7F5] text-[#0D9488] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <h2 class="font-bold text-[#0A2540] group-hover:text-[#0D9488] transition-colors" data-i18n="path_partner_title">شریک تجاری و پخش</h2>
+              <p class="text-sm text-[#475569] mt-1 leading-relaxed" data-i18n="path_partner_desc">فرصت‌های توزیع سراسری، تولید قراردادی، صادرات و ثبت درخواست مستقیم همکاری B2B.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DDP AT A GLANCE (REAL DATA COUNTS) -->
+    <section class="py-14 bg-white border-b border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">DDP AT A GLANCE</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="glance_title">شاخص‌های کلیدی سبد دارویی DDP</h2>
+          </div>
+          <p class="text-sm text-[#475569] max-w-md" data-i18n="glance_note">تمامی اعداد این بخش به‌صورت پویا از فایل داده واقعی محصولات (products_ddp.json) محاسبه می‌شوند.</p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="p-6 rounded-xl bg-[#F4F7FA] border border-[#E2E8F0]">
+            <div id="statTotalProducts" class="font-latin text-3xl sm:text-4xl font-extrabold text-[#0A2540]">38</div>
+            <div class="text-sm font-semibold text-[#0F172A] mt-2" data-i18n="stat_products">محصول دارویی فعال</div>
+            <div class="text-xs text-[#475569] mt-1" data-i18n="stat_products_sub">استخراج‌شده از سایت اصلی</div>
+          </div>
+          <div class="p-6 rounded-xl bg-[#F4F7FA] border border-[#E2E8F0]">
+            <div id="statTherapeuticAreas" class="font-latin text-3xl sm:text-4xl font-extrabold text-[#0052CC]">—</div>
+            <div class="text-sm font-semibold text-[#0F172A] mt-2" data-i18n="stat_areas">حوزه درمانی متمایز</div>
+            <div class="text-xs text-[#475569] mt-1" data-i18n="stat_areas_sub">قلب، دیابت، گوارش، اعصاب و…</div>
+          </div>
+          <div class="p-6 rounded-xl bg-[#F4F7FA] border border-[#E2E8F0]">
+            <div id="statDosageForms" class="font-latin text-3xl sm:text-4xl font-extrabold text-[#0D9488]">—</div>
+            <div class="text-sm font-semibold text-[#0F172A] mt-2" data-i18n="stat_forms">شکل دارویی متنوع</div>
+            <div class="text-xs text-[#475569] mt-1" data-i18n="stat_forms_sub">قرص، کپسول، شربت، سوسپانسیون</div>
+          </div>
+          <div class="p-6 rounded-xl bg-[#F4F7FA] border border-[#E2E8F0]">
+            <div id="statReviewCount" class="font-latin text-3xl sm:text-4xl font-extrabold text-[#B45309]">—</div>
+            <div class="text-sm font-semibold text-[#0F172A] mt-2" data-i18n="stat_review">نیازمند تأیید علمی</div>
+            <div class="text-xs text-[#475569] mt-1" data-i18n="stat_review_sub">شفافیت کامل داده‌ها پیش از انتشار</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED PRODUCTS -->
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">PORTFOLIO HIGHLIGHTS</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="featured_title">محصولات منتخب</h2>
+          </div>
+          <a href="#products-archive" class="text-sm font-semibold text-[#0052CC] hover:underline inline-flex items-center gap-1">
+            <span data-i18n="featured_all">مشاهده همه ۳۸ محصول</span>
+            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+        </div>
+        <div id="featuredProductsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 5. THERAPEUTIC AREAS -->
+    <section id="therapeutic-areas" class="py-16 bg-[#F4F7FA] border-y border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">THERAPEUTIC AREAS</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="areas_title">حوزه‌های درمانی</h2>
+          <p class="text-sm text-[#475569] mt-2" data-i18n="areas_subtitle">روی هر حوزه کلیک کنید تا آرشیو محصولات به‌صورت خودکار فیلتر شود.</p>
+        </div>
+        <div id="therapeuticAreasGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- WP: archive-product.php (Live Search + 4 Compound Filters on 38 Real Products) -->
+    <section id="products-archive" class="py-16 bg-white border-b border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-6 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">PRODUCT ARCHIVE — NO E-COMMERCE</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="archive_title">آرشیو علمی محصولات DDP</h2>
+            <p class="text-sm text-[#475569] mt-1" data-i18n="archive_subtitle">جست‌وجوی زنده بر اساس نام برند و نام ژنریک همراه با ۴ فیلتر ترکیبی — بدون قیمت، سبد خرید یا امتیازدهی فروشگاهی.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg border border-[#FCD34D] bg-[#FFFBEB] text-[#B45309] cursor-pointer select-none">
+              <input id="filterReviewOnly" type="checkbox" class="accent-[#B45309] rounded" />
+              <span data-i18n="filter_review_only">فقط نیازمند تأیید علمی</span>
+            </label>
+            <button id="resetFiltersBtn" type="button" class="btn-outline px-3 py-2 text-xs" data-i18n="filter_reset">پاک کردن فیلترها</button>
+          </div>
+        </div>
+
+        <!-- Search & 4 Compound Filters Bar -->
+        <div class="p-4 sm:p-5 rounded-xl bg-[#F4F7FA] border border-[#E2E8F0] mb-6 space-y-4">
+          <div class="relative">
+            <svg class="w-4 h-4 text-[#64748B] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+            <input id="productSearch" type="search" class="ddp-input w-full ps-10 pe-4 py-2.5" placeholder="جست‌وجو بر اساس نام برند، نام ژنریک یا ماده مؤثره (مثال: ریگارو، Rimegepant، تلمیسارتان)..." />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label for="filterArea" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="filter_area">حوزه درمانی</label>
+              <select id="filterArea" class="ddp-select w-full px-3 py-2"></select>
+            </div>
+            <div>
+              <label for="filterActive" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="filter_active">ماده مؤثره</label>
+              <select id="filterActive" class="ddp-select w-full px-3 py-2"></select>
+            </div>
+            <div>
+              <label for="filterForm" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="filter_form">شکل دارویی</label>
+              <select id="filterForm" class="ddp-select w-full px-3 py-2"></select>
+            </div>
+            <div>
+              <label for="filterDose" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="filter_dose">دوز</label>
+              <select id="filterDose" class="ddp-select w-full px-3 py-2"></select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[#475569]">
+            <span id="resultsCount" class="font-semibold text-[#0A2540]">در حال بارگذاری…</span>
+            <span data-i18n="archive_rx_note">اطلاعات این بخش صرفاً جهت اطلاع‌رسانی علمی و حرفه‌ای است.</span>
+          </div>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-14 px-4 rounded-xl border border-dashed border-[#CBD5E1] bg-[#F4F7FA]">
+          <p class="font-semibold text-[#0A2540]" data-i18n="empty_title">محصولی با این ترکیب فیلتر پیدا نشد.</p>
+          <p class="text-sm text-[#475569] mt-1" data-i18n="empty_sub">فیلترها یا عبارت جست‌وجو را تغییر دهید.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHY DDP -->
+    <section id="why-ddp" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">WHY DDP</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="why_title">چرا دارو درمان پارس؟</h2>
+          <p class="text-sm sm:text-base text-[#475569] mt-2 leading-relaxed" data-i18n="why_sub">تمرکز بر داروهای با ارزش درمانی بالا، ساختار شفاف داده دارویی و تکیه بر ظرفیت‌های صنعتی گروه دارویی اوین.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-6 rounded-xl border border-[#E2E8F0] bg-[#F4F7FA]">
+            <div class="font-latin text-xs font-bold text-[#0052CC] mb-3">01</div>
+            <h3 class="font-bold text-[#0A2540]" data-i18n="why_1_t">پشتوانه گروه دارویی اوین</h3>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed" data-i18n="why_1_d">هم‌افزایی شبکه علمی، زنجیره تأمین و استانداردهای تولیدی در چارچوب یک گروه دارویی معتبر.</p>
+          </div>
+          <div class="p-6 rounded-xl border border-[#E2E8F0] bg-[#F4F7FA]">
+            <div class="font-latin text-xs font-bold text-[#0052CC] mb-3">02</div>
+            <h3 class="font-bold text-[#0A2540]" data-i18n="why_2_t">سبد درمانی هدفمند</h3>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed" data-i18n="why_2_d">پوشش حوزه‌های کلیدی شامل قلب و عروق، دیابت، گوارش، مغز و اعصاب و بیماری‌های نادر.</p>
+          </div>
+          <div class="p-6 rounded-xl border border-[#E2E8F0] bg-[#F4F7FA]">
+            <div class="font-latin text-xs font-bold text-[#0D9488] mb-3">03</div>
+            <h3 class="font-bold text-[#0A2540]" data-i18n="why_3_t">مستندسازی علمی شفاف</h3>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed" data-i18n="why_3_d">نمایش دقیق نام ژنریک، ماده مؤثره، شکل دارویی و برچسب‌گذاری فیلدهای نیازمند بازبینی علمی.</p>
+          </div>
+          <div class="p-6 rounded-xl border border-[#E2E8F0] bg-[#F4F7FA]">
+            <div class="font-latin text-xs font-bold text-[#B91C1C] mb-3">04</div>
+            <h3 class="font-bold text-[#0A2540]" data-i18n="why_4_t">تعهد به ایمنی بیمار</h3>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed" data-i18n="why_4_d">مسیر شفاف و دائمی ثبت گزارش عوارض جانبی (فارماکوویژیلنس) در تمام صفحات محصول.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. QUALITY & R&D (Teal #0D9488 Limited Accent) -->
+    <section id="quality-rd" class="py-16 bg-[#F4F7FA] border-y border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="inline-flex items-center gap-2 text-xs font-bold px-3 py-1 rounded-full badge-teal font-latin">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0D9488]"></span>
+            QUALITY &amp; R&amp;D
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540]" data-i18n="rd_title">کیفیت، کنترل فرآیند و تحقیق و توسعه</h2>
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed" data-i18n="rd_desc">
+            تمرکز تیم‌های R&amp;D و کنترل کیفیت DDP بر فرمولاسیون‌های پیشرفته (قرص‌های دولایه، پیوسته‌رهش، بازشونده در دهان و سوسپانسیون‌های اختصاصی) و پایش دقیق کیفیت مواد اولیه تا محصول نهایی است.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-3 pt-2">
+            <div class="p-4 rounded-lg bg-white border border-[#E2E8F0]">
+              <div class="font-bold text-sm text-[#0D9488]" data-i18n="rd_box1_t">فرمولاسیون تخصصی</div>
+              <p class="text-xs text-[#475569] mt-1" data-i18n="rd_box1_d">توسعه ترکیبات دوگانه و اشکال دارویی مدرن برای افزایش پذیرش بیمار.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-white border border-[#E2E8F0]">
+              <div class="font-bold text-sm text-[#0D9488]" data-i18n="rd_box2_t">کنترل کیفیت و مستندات</div>
+              <p class="text-xs text-[#475569] mt-1" data-i18n="rd_box2_d">یکپارچه‌سازی اطلاعات فنی، برگه راهنما و کنترل انطباق پیش از عرضه.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl bg-[#0A2540] text-white p-7 sm:p-9 relative overflow-hidden">
+            <div class="font-latin text-xs font-semibold text-teal-300 mb-4 tracking-wider">FORMULATION PIPELINE</div>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <span class="text-sm" data-i18n="rd_step1">قرص‌های روکش‌دار و دولایه</span>
+                <span class="font-latin text-xs px-2.5 py-1 rounded bg-white/10 text-teal-200">Bilayer / Film-Coated</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <span class="text-sm" data-i18n="rd_step2">قرص‌های پیوسته‌رهش و بازشونده در دهان</span>
+                <span class="font-latin text-xs px-2.5 py-1 rounded bg-white/10 text-teal-200">SR / ODT</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <span class="text-sm" data-i18n="rd_step3">سوسپانسیون‌های خوراکی و شربت‌های گیاهی</span>
+                <span class="font-latin text-xs px-2.5 py-1 rounded bg-white/10 text-teal-200">Oral Susp / Herbal</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-sm" data-i18n="rd_step4">پایش ایمنی پس از عرضه (PV)</span>
+                <span class="font-latin text-xs px-2.5 py-1 rounded bg-[#B91C1C]/30 text-red-200">Pharmacovigilance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MEDICAL RESOURCES -->
+    <section id="medical-resources" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">MEDICAL RESOURCES</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="res_title">منابع پزشکی و ایمنی دارو</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <a href="https://ddp-group.com/category/%d8%aa%d9%88%d8%b5%db%8c%d9%87-%d9%87%d8%a7%db%8c-%d9%be%d8%b2%d8%b4%da%a9%db%8c/" target="_blank" rel="noopener noreferrer" class="ddp-card p-6 group">
+            <div class="text-xs font-bold text-[#0052CC] mb-2" data-i18n="res_1_tag">محتوای آموزشی</div>
+            <h3 class="font-bold text-[#0A2540] group-hover:text-[#0052CC]" data-i18n="res_1_t">توصیه‌های پزشکی و مقالات علمی</h3>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed" data-i18n="res_1_d">مطالب علمی مرتبط با دیابت، سلامت قلب، کلیه و مدیریت صحیح درمان دارویی.</p>
+          </a>
+          <a href="#products-archive" class="ddp-card p-6 group">
+            <div class="text-xs font-bold text-[#0D9488] mb-2" data-i18n="res_2_tag">پایگاه داده دارو</div>
+            <h3 class="font-bold text-[#0A2540] group-hover:text-[#0D9488]" data-i18n="res_2_t">مشخصات فنی و بروشور محصولات</h3>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed" data-i18n="res_2_d">مشاهده فرم‌ها، دوزها، ماده مؤثره و لینک مستقیم صفحات فعلی هر دارو.</p>
+          </a>
+          <a href="https://ddp-group.com/%da%af%d8%b2%d8%a7%d8%b1%d8%b4-%d8%b9%d9%88%d8%a7%d8%b1%d8%b6-%d8%ac%d8%a7%d9%86%d8%a8%db%8c/" target="_blank" rel="noopener noreferrer" class="ddp-card p-6 border-[#FECACA] bg-[#FEF2F2]/60 group">
+            <div class="text-xs font-bold text-[#B91C1C] mb-2" data-i18n="res_3_tag">ایمنی دارو / PV</div>
+            <h3 class="font-bold text-[#B91C1C]" data-i18n="res_3_t">گزارش عوارض جانبی (فارماکوویژیلنس)</h3>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed" data-i18n="res_3_d">فرم رسمی و محرمانه ثبت عوارض ناخواسته دارویی ویژه پزشکان، داروسازان و بیماران.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PARTNERSHIP OPPORTUNITIES -->
+    <section id="partnership" class="py-16 bg-[#F4F7FA] border-y border-[#E2E8F0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">PARTNERSHIPS &amp; B2B</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="part_title">فرصت‌های همکاری تجاری</h2>
+          </div>
+          <button type="button" class="open-partner-modal btn-navy px-5 py-2.5 text-sm" data-i18n="part_btn">ثبت درخواست همکاری</button>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="ddp-card p-6">
+            <h3 class="font-bold text-[#0A2540]" data-i18n="part_1_t">شبکه پخش و توزیع</h3>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed" data-i18n="part_1_d">همکاری با شرکت‌های پخش سراسری و استانی برای دسترسی پایدار به سبد داروهای تخصصی DDP.</p>
+          </div>
+          <div class="ddp-card p-6">
+            <h3 class="font-bold text-[#0A2540]" data-i18n="part_2_t">تولید قراردادی و انتقال فناوری</h3>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed" data-i18n="part_2_d">مشارکت در توسعه و تولید اشکال دارویی نوین با استانداردهای کنترل کیفیت یکپارچه.</p>
+          </div>
+          <div class="ddp-card p-6">
+            <h3 class="font-bold text-[#0A2540]" data-i18n="part_3_t">بازارهای منطقه‌ای و صادرات</h3>
+            <p class="text-sm text-[#475569] mt-2 leading-relaxed" data-i18n="part_3_d">توسعه حضور بین‌المللی و آماده سازی پرونده‌های رگولاتوری جهت صادرات به بازارهای هدف.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. NEWS & EVENTS -->
+    <section id="news-events" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC] font-latin">NEWS &amp; EVENTS</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1" data-i18n="news_title">اخبار و رویدادهای علمی</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <a href="https://ddp-group.com/%da%a9%d9%86%da%af%d8%b1%d9%87-%d9%82%d9%84%d8%a8-%d8%b9%d8%b1%d9%88%d9%82/" target="_blank" rel="noopener noreferrer" class="ddp-card p-6 flex flex-col justify-between group">
+            <div>
+              <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-[#E6F0FF] text-[#0052CC]" data-i18n="news_1_tag">رویداد علمی</span>
+              <h3 class="font-bold text-lg text-[#0A2540] mt-3 group-hover:text-[#0052CC]" data-i18n="news_1_t">حضور شرکت دارو درمان پارس در بیست‌وپنجمین کنگره تازه‌های قلب و عروق</h3>
+              <p class="text-sm text-[#475569] mt-2 leading-relaxed" data-i18n="news_1_d">ارائه تازه‌ترین دستاوردهای سبد قلبی-عروقی DDP و تعامل علمی با متخصصان قلب و عروق کشور.</p>
+            </div>
+            <span class="text-xs font-semibold text-[#0052CC] mt-4 inline-flex items-center gap-1" data-i18n="news_read">مشاهده گزارش در سایت اصلی ←</span>
+          </a>
+
+          <a href="https://ddp-group.com/%d8%af%db%8c%d8%a7%d8%a8%d8%aa-%d9%86%d9%88%d8%b9-2-%d9%88-%d9%86%d8%a7%d8%b1%d8%b3%d8%a7%db%8c%db%8c-%da%a9%d9%84%db%8c%d9%87/" target="_blank" rel="noopener noreferrer" class="ddp-card p-6 flex flex-col justify-between group">
+            <div>
+              <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-[#E6F7F5] text-[#0D9488]" data-i18n="news_2_tag">مقاله پزشکی</span>
+              <h3 class="font-bold text-lg text-[#0A2540] mt-3 group-hover:text-[#0D9488]" data-i18n="news_2_t">دیابت نوع ۲ و نارسایی کلیه: رابطه‌ای پنهان اما خطرناک</h3>
+              <p class="text-sm text-[#475569] mt-2 leading-relaxed" data-i18n="news_2_d">مروری بر اهمیت تشخیص زودهنگام و راهکارهای نوین محافظت از کلیه و قلب در بیماران مبتلا به دیابت نوع ۲.</p>
+            </div>
+            <span class="text-xs font-semibold text-[#0D9488] mt-4 inline-flex items-center gap-1" data-i18n="news_read">مشاهده گزارش در سایت اصلی ←</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FINAL CTA -->
+    <section class="py-16 bg-[#0A2540] text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl sm:text-3xl font-extrabold" data-i18n="cta_title">نیاز به اطلاعات علمی یا مذاکره همکاری تجاری دارید؟</h2>
+          <p class="text-slate-300 mt-2 text-sm sm:text-base" data-i18n="cta_sub">تیم‌های علمی و توسعه کسب‌وکار دارو درمان پارس از طریق تماس مستقیم، واتساپ یا فرم درخواست آنلاین پاسخگو هستند.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" class="open-partner-modal btn-primary px-6 py-3 text-sm" data-i18n="cta_partner">ارسال درخواست همکاری</button>
+          <a href="https://wa.me/989042804953" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-lg border border-white/25 hover:bg-white/10 text-sm font-semibold transition-colors" data-i18n="cta_whatsapp">گفت‌وگو در واتساپ</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <!-- /WP: front-page.php -->
+
+  <!-- WP: footer.php -->
+  <footer class="bg-[#06182A] text-slate-300 pt-14 pb-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="8" r="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="8" cy="22" r="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="24" cy="22" r="3" stroke="#0D9488" stroke-width="2"/>
+                <path d="M14.3 10.6L9.7 19.4M17.7 10.6L22.3 19.4M11 22H21" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-bold text-white" data-i18n="brand_name">دارو درمان پارس</div>
+              <div class="font-latin text-[11px] text-slate-400">DAROU DARMAN PARS (DDP)</div>
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400" data-i18n="footer_about">
+            تولیدکننده داروهای تخصصی شیمیایی و گیاهی، زیرمجموعه گروه دارویی اوین. این صفحه دموی بازطراحی است و با تگ noindex از ایندکس موتورهای جست‌وجو محافظت می‌شود.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="text-white font-bold text-sm mb-4" data-i18n="footer_links">دسترسی سریع</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#products-archive" class="hover:text-white transition-colors" data-i18n="nav_products">محصولات</a></li>
+            <li><a href="#therapeutic-areas" class="hover:text-white transition-colors" data-i18n="nav_areas">حوزه‌های درمانی</a></li>
+            <li><a href="#quality-rd" class="hover:text-white transition-colors" data-i18n="nav_quality">کیفیت و R&amp;D</a></li>
+            <li><a href="#medical-resources" class="hover:text-white transition-colors" data-i18n="nav_resources">منابع پزشکی</a></li>
+          </ul>
+        </div>
+
+        <!-- Unified Contact -->
+        <div>
+          <h3 class="text-white font-bold text-sm mb-4" data-i18n="footer_contact">تماس یکپارچه</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li>
+              <a href="tel:02188610479" class="font-latin hover:text-white transition-colors inline-flex items-center gap-2">
+                <span>021-88610479</span>
+                <span class="text-[11px] text-slate-400">(tel:02188610479)</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/989042804953" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center gap-2">
+                <span data-i18n="footer_wa">واتساپ مستقیم</span>
+                <span class="font-latin text-xs text-slate-400">wa.me/989042804953</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:info@ddp-group.com" class="font-latin hover:text-white transition-colors">info@ddp-group.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Pharmacovigilance -->
+        <div>
+          <h3 class="text-white font-bold text-sm mb-4" data-i18n="footer_safety">ایمنی دارو</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-3" data-i18n="footer_safety_desc">در صورت مشاهده هرگونه عارضه ناخواسته دارویی، موضوع را به‌صورت محرمانه ثبت نمایید.</p>
+          <a href="https://ddp-group.com/%da%af%d8%b2%d8%a7%d8%b1%d8%b4-%d8%b9%d9%88%d8%a7%d8%b1%d8%b6-%d8%ac%d8%a7%d9%86%d8%a8%db%8c/" target="_blank" rel="noopener noreferrer" class="btn-safety inline-flex items-center gap-2 px-4 py-2 text-xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+            <span data-i18n="top_adr">گزارش عوارض جانبی</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <span data-i18n="copyright">© ۱۴۰۵ تمامی حقوق محفوظ است — شرکت داروسازی دارو درمان پارس (DDP)</span>
+        <span class="font-latin">Redesign Prototype · noindex, nofollow</span>
+      </div>
+    </div>
+  </footer>
+  <!-- /WP: footer.php -->
+
+  <!-- WP: single-product.php (Interactive Modal Preview) -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 ddp-modal-backdrop flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+    <div class="ddp-modal-panel w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#E2E8F0] bg-[#F4F7FA]">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="modalCategoryBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-blue"></span>
+            <span id="modalReviewBadge" class="hidden badge-review">نیازمند تأیید علمی</span>
+          </div>
+          <h3 id="modalProductName" class="text-xl sm:text-2xl font-extrabold text-[#0A2540]"></h3>
+          <p id="modalGenericSubtitle" class="text-sm text-[#475569] mt-0.5"></p>
+        </div>
+        <button id="closeProductModal" type="button" class="p-2 rounded-lg border border-[#E2E8F0] bg-white text-[#475569] hover:text-[#0A2540] hover:border-[#94A3B8] shrink-0" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="flex items-center gap-1 px-4 sm:px-6 border-b border-[#E2E8F0] bg-white overflow-x-auto no-scrollbar" role="tablist">
+        <button type="button" class="ddp-tab active" data-tab="overview" data-i18n="tab_overview">نمای کلی</button>
+        <button type="button" class="ddp-tab" data-tab="specs" data-i18n="tab_specs">مشخصات فنی</button>
+        <button type="button" class="ddp-tab" data-tab="clinical" data-i18n="tab_clinical">اطلاعات بالینی</button>
+        <button type="button" class="ddp-tab tab-safety" data-tab="safety" data-i18n="tab_safety">اطلاعات ایمنی</button>
+        <button type="button" class="ddp-tab" data-tab="downloads" data-i18n="tab_downloads">دانلودها</button>
+        <button type="button" class="ddp-tab" data-tab="inquiry" data-i18n="tab_inquiry">درخواست اطلاعات علمی</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5">
+        <!-- Overview -->
+        <div id="tab-overview" class="tab-panel grid md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-4 rounded-xl border border-[#E2E8F0] bg-[#F4F7FA] p-4 flex items-center justify-center aspect-square">
+            <img id="modalImage" src="" alt="" class="max-h-full max-w-full object-contain" />
+          </div>
+          <div class="md:col-span-8 space-y-4">
+            <p id="modalSummary" class="text-sm leading-7 text-[#0F172A]"></p>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-[#F4F7FA] border border-[#E2E8F0]">
+                <div class="text-[#64748B]" data-i18n="lbl_form">شکل دارویی</div>
+                <div id="modalQuickForm" class="font-bold text-[#0A2540] mt-1"></div>
+              </div>
+              <div class="p-3 rounded-lg bg-[#F4F7FA] border border-[#E2E8F0]">
+                <div class="text-[#64748B]" data-i18n="lbl_dose">دوز</div>
+                <div id="modalQuickDose" class="font-bold text-[#0A2540] mt-1 font-latin"></div>
+              </div>
+            </div>
+            <div id="modalReviewNote" class="hidden p-3.5 rounded-lg bg-[#FFFBEB] border border-[#FCD34D] text-xs text-[#92400E] leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- Specifications -->
+        <div id="tab-specs" class="tab-panel hidden">
+          <div class="border border-[#E2E8F0] rounded-xl overflow-hidden">
+            <table class="w-full text-sm">
+              <tbody id="modalSpecsTable" class="divide-y divide-[#E2E8F0]"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Clinical Info -->
+        <div id="tab-clinical" class="tab-panel hidden space-y-4">
+          <div class="p-4 rounded-xl bg-[#F4F7FA] border border-[#E2E8F0]">
+            <h4 class="font-bold text-sm text-[#0A2540] mb-2" data-i18n="clinical_heading">خلاصه اطلاعات علمی و رده درمانی</h4>
+            <p id="modalClinicalText" class="text-sm leading-7 text-[#334155]"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#E6F0FF] border border-[#BFDBFE] text-xs text-[#1E3A8A] leading-relaxed" data-i18n="clinical_disclaimer">
+            این بخش جهت نمایش ساختار قالب جدید محصول (single-product.php) آماده شده است. در فاز پیاده‌سازی وردپرس، اندیکاسیون‌ها، مکانیسم اثر و موارد منع مصرف به‌صورت فیلدهای اختصاصی ACF و پس از تأیید علمی واحد پزشکی بارگذاری می‌شوند.
+          </div>
+        </div>
+
+        <!-- Safety Info (Red Bar #B91C1C) -->
+        <div id="tab-safety" class="tab-panel hidden space-y-4">
+          <div class="safety-bar p-4 sm:p-5">
+            <div class="flex items-center gap-2 text-[#B91C1C] font-bold text-sm mb-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+              <span data-i18n="safety_heading">اطلاعات ایمنی و فارماکوویژیلنس</span>
+            </div>
+            <p class="text-sm text-[#7F1D1D] leading-7" data-i18n="safety_body">
+              مصرف این دارو صرفاً مطابق دستور پزشک معالج توصیه می‌شود. در صورت بروز هرگونه عارضه جانبی ناخواسته، تداخل دارویی مشکوک یا مصرف بیش‌ازحد، بلافاصله با پزشک یا داروساز مشورت کنید و گزارش خود را از طریق سامانه رسمی گزارش عوارض جانبی شرکت دارو درمان پارس ثبت نمایید.
+            </p>
+            <div class="mt-4">
+              <a href="https://ddp-group.com/%da%af%d8%b2%d8%a7%d8%b1%d8%b4-%d8%b9%d9%88%d8%a7%d8%b1%d8%b6-%d8%ac%d8%a7%d9%86%d8%a8%db%8c/" target="_blank" rel="noopener noreferrer" class="btn-safety inline-flex items-center gap-2 px-4 py-2 text-xs">
+                <span data-i18n="safety_btn">ثبت گزارش عوارض جانبی این محصول</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Downloads -->
+        <div id="tab-downloads" class="tab-panel hidden space-y-3">
+          <a id="modalLiveUrl" href="#" target="_blank" rel="noopener noreferrer" class="ddp-card p-4 flex items-center justify-between gap-4 hover:border-[#0052CC]">
+            <div>
+              <div class="font-bold text-sm text-[#0A2540]" data-i18n="dl_live_t">صفحه فعلی محصول در ddp-group.com</div>
+              <div class="text-xs text-[#64748B] mt-0.5" data-i18n="dl_live_d">مشاهده صفحه اصلی و فایل بروشور فعلی (در صورت وجود)</div>
+            </div>
+            <span class="text-xs font-semibold text-[#0052CC]" data-i18n="dl_open">باز کردن ↗</span>
+          </a>
+          <div class="p-4 rounded-xl border border-dashed border-[#CBD5E1] bg-[#F4F7FA] flex items-center justify-between gap-4">
+            <div>
+              <div class="font-semibold text-sm text-[#334155]" data-i18n="dl_leaflet_t">برگه راهنمای بیمار / مونوگراف علمی (PDF)</div>
+              <div class="text-xs text-[#64748B] mt-0.5" data-i18n="dl_leaflet_d">آماده اتصال به فیلد پیوست ACF در مرحله پیاده‌سازی قالب وردپرس</div>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-white border border-[#E2E8F0] text-[#64748B]">ACF Ready</span>
+          </div>
+        </div>
+
+        <!-- Scientific Info Inquiry Form -->
+        <div id="tab-inquiry" class="tab-panel hidden">
+          <form id="scientificInquiryForm" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_name">نام و نام خانوادگی</label>
+                <input name="name" type="text" required class="ddp-input w-full px-3 py-2" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_role">سمت / حرفه</label>
+                <select name="role" class="ddp-select w-full px-3 py-2">
+                  <option value="physician" data-i18n="role_physician">پزشک</option>
+                  <option value="pharmacist" data-i18n="role_pharmacist">داروساز</option>
+                  <option value="researcher" data-i18n="role_researcher">پژوهشگر</option>
+                  <option value="partner" data-i18n="role_partner">شریک تجاری / پخش</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_contact">ایمیل یا شماره تماس</label>
+                <input name="contact" type="text" required class="ddp-input w-full px-3 py-2 font-latin" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_product">محصول مورد نظر</label>
+                <input id="inquiryProductField" name="product" type="text" readonly class="ddp-input w-full px-3 py-2 bg-[#F4F7FA]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_message">شرح درخواست علمی</label>
+              <textarea name="message" rows="3" required class="ddp-input w-full px-3 py-2"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="submit" class="btn-primary px-5 py-2.5 text-sm" data-i18n="form_submit">ثبت درخواست (پیش‌نمایش دمو)</button>
+              <span id="inquiryFeedback" class="text-xs font-semibold text-[#0D9488]"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 sm:px-6 py-3.5 border-t border-[#E2E8F0] bg-[#F4F7FA] flex flex-wrap items-center justify-between gap-3">
+        <a href="https://ddp-group.com/%da%af%d8%b2%d8%a7%d8%b1%d8%b4-%d8%b9%d9%88%d8%a7%d8%b1%d8%b6-%d8%ac%d8%a7%d9%86%d8%a8%db%8c/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#B91C1C] hover:underline inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#B91C1C]"></span>
+          <span data-i18n="modal_footer_adr">گزارش عوارض جانبی این دارو</span>
+        </a>
+        <button id="modalJumpInquiry" type="button" class="btn-outline px-4 py-1.5 text-xs" data-i18n="modal_footer_inquiry">درخواست اطلاعات علمی</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Partner Inquiry Modal -->
+  <div id="partnerModal" class="hidden fixed inset-0 z-50 ddp-modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle">
+    <div class="ddp-modal-panel w-full max-w-lg overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#E2E8F0] bg-[#F4F7FA]">
+        <h3 id="partnerModalTitle" class="font-extrabold text-[#0A2540]" data-i18n="part_modal_title">درخواست همکاری تجاری (B2B)</h3>
+        <button id="closePartnerModal" type="button" class="p-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[#475569]" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="partnerForm" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="part_org">نام سازمان / شرکت</label>
+          <input type="text" required class="ddp-input w-full px-3 py-2" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_name">نام و نام خانوادگی</label>
+            <input type="text" required class="ddp-input w-full px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="form_contact">ایمیل یا شماره تماس</label>
+            <input type="text" required class="ddp-input w-full px-3 py-2 font-latin" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="part_type">نوع همکاری</label>
+          <select class="ddp-select w-full px-3 py-2">
+            <option data-i18n="part_1_t">شبکه پخش و توزیع</option>
+            <option data-i18n="part_2_t">تولید قراردادی و انتقال فناوری</option>
+            <option data-i18n="part_3_t">بازارهای منطقه‌ای و صادرات</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="part_msg">توضیحات</label>
+          <textarea rows="3" required class="ddp-input w-full px-3 py-2"></textarea>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <button type="submit" class="btn-primary px-5 py-2.5 text-sm" data-i18n="form_submit">ثبت درخواست (پیش‌نمایش دمو)</button>
+          <span id="partnerFeedback" class="text-xs font-semibold text-[#0D9488]"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Data & Application Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
