@@ -68,6 +68,115 @@ body {
   max-width: 100%;
 }
 
+/* Background Textures — Subtle Scientific Molecular / Topographic Patterns */
+.ddp-bg-scientific {
+  background-color: #f1f5f9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%230A2540' stroke-opacity='0.038' stroke-width='1'%3E%3Cpolygon points='30,2 58,18 58,50 30,66 2,50 2,18'/%3E%3Cpolygon points='90,36 118,52 118,84 90,100 62,84 62,52'/%3E%3Ccircle cx='30' cy='2' r='2' fill='%230052CC' fill-opacity='0.045'/%3E%3Ccircle cx='90' cy='36' r='2' fill='%230D9488' fill-opacity='0.045'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 104px;
+}
+
+.ddp-bg-topo {
+  background-color: #f4f7fa;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='90' viewBox='0 0 180 90'%3E%3Cg fill='none' stroke='%230A2540' stroke-opacity='0.032' stroke-width='1'%3E%3Cpath d='M0 45 Q45 12 90 45 T180 45'/%3E%3Cpath d='M0 20 Q45 -8 90 20 T180 20'/%3E%3Cpath d='M0 70 Q45 42 90 70 T180 70'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 90px;
+}
+
+/* Two-color Scientific Gradient Section Divider */
+.ddp-divider-gradient {
+  height: 3px;
+  width: 100%;
+  border: 0;
+  background: linear-gradient(90deg, rgba(10, 37, 64, 0.08) 0%, #0052cc 35%, #0d9488 65%, rgba(10, 37, 64, 0.08) 100%);
+}
+
+/* Official Logo Sizing */
+.ddp-logo-header {
+  height: 48px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+@media (max-width: 639px) {
+  .ddp-logo-header {
+    height: 40px;
+  }
+}
+
+.ddp-logo-footer {
+  height: 56px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Audience Card Subtle Pattern + Colored Hover */
+.audience-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 88% 18%, var(--accent-soft, rgba(0, 82, 204, 0.07)) 0%, transparent 52%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='56' viewBox='0 0 64 56'%3E%3Cpolygon points='16,2 30,10 30,26 16,34 2,26 2,10' fill='none' stroke='%230A2540' stroke-opacity='0.04' stroke-width='0.9'/%3E%3Ccircle cx='48' cy='40' r='2' fill='%230A2540' fill-opacity='0.045'/%3E%3C/svg%3E");
+  border: 1px solid var(--ddp-border);
+  border-top: 3px solid var(--accent-color, #0052cc);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.audience-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-color, #0052cc);
+  box-shadow: 0 12px 28px rgba(10, 37, 64, 0.11);
+}
+
+/* Therapeutic Area Card — Bio Pattern & Distinctive Icon Tint */
+.area-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 12% 14%, var(--area-soft, rgba(0, 82, 204, 0.09)) 0%, transparent 56%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='64' viewBox='0 0 72 64'%3E%3Cpolygon points='20,2 36,11 36,29 20,38 4,29 4,11' fill='none' stroke='%230A2540' stroke-opacity='0.036' stroke-width='0.9'/%3E%3Ccircle cx='56' cy='48' r='1.8' fill='%230D9488' fill-opacity='0.07'/%3E%3C/svg%3E");
+  border: 1px solid var(--ddp-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.area-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--area-color, #0052cc);
+  box-shadow: 0 10px 24px rgba(10, 37, 64, 0.1);
+}
+
+/* Hero & R&D Art Frames */
+.hero-art-frame {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 24px 56px rgba(3, 14, 28, 0.55);
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  background-color: #0a2540;
+}
+
+.hero-art-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 58%, rgba(10, 37, 64, 0.38) 100%);
+  pointer-events: none;
+}
+
+.rd-art-frame {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  box-shadow: 0 18px 40px rgba(10, 37, 64, 0.18);
+  background-color: #0a2540;
+}
+
 /* Offset anchor jumps so section titles clear the sticky header */
 section[id],
 main[id],

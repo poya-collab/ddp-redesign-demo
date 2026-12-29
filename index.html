@@ -7,6 +7,12 @@
   <title>شرکت داروسازی دارو درمان پارس (DDP)</title>
   <meta id="metaDescriptionTag" name="description" content="" />
 
+  <!-- Official DDP Favicons -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-ddp-64.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-ddp-192.png" />
+  <link rel="apple-touch-icon" href="assets/img/favicon-ddp.png" />
+
   <!-- Google Fonts: Vazirmatn (FA) + Inter (EN / Drug Codes / Dosages) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,19 +54,8 @@
 
     <!-- Main Navigation with Scientific Mega Menus -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3 relative">
-      <a href="#top" class="flex items-center gap-2.5 shrink-0 nav-anchor" aria-label="DDP Home">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#0A2540] flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" viewBox="0 0 32 32" fill="none" role="img" aria-label="لوگوی شرکت داروسازی دارو درمان پارس">
-            <circle cx="16" cy="8" r="3" stroke="currentColor" stroke-width="2"/>
-            <circle cx="8" cy="22" r="3" stroke="currentColor" stroke-width="2"/>
-            <circle cx="24" cy="22" r="3" stroke="#14B8A6" stroke-width="2"/>
-            <path d="M14.3 10.6L9.7 19.4M17.7 10.6L22.3 19.4M11 22H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <div id="headerBrandName" class="font-bold text-[#0A2540] text-sm sm:text-base"></div>
-          <div class="font-latin text-[11px] font-semibold tracking-wide text-[#0052CC]">DDP GROUP</div>
-        </div>
+      <a href="#top" class="flex items-center gap-3 shrink-0 nav-anchor py-0.5" aria-label="دارو درمان پارس — صفحه اصلی">
+        <img src="assets/img/logo-ddp-header.png" alt="لوگوی رسمی شرکت داروسازی دارو درمان پارس (DDP)" class="ddp-logo-header" />
       </a>
 
       <!-- Desktop Nav + Mega Menus -->
@@ -149,83 +144,21 @@
           <div id="heroTrustPoints" class="pt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-200"></div>
         </div>
 
-        <!-- Larger, Higher-Contrast Abstract Molecular SVG (Clean Label Offsets) -->
+        <!-- Bespoke 3D Molecular & DNA Double Helix Scientific Visual -->
         <div class="lg:col-span-6 xl:col-span-5 flex justify-center lg:justify-end">
-          <svg class="molecular-svg w-full max-w-lg lg:max-w-[500px] h-auto" viewBox="0 0 520 390" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="گرافیک انتزاعی مولکولی و شبکه علمی دارو درمان پارس">
-            <defs>
-              <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.52"/>
-                <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="blueGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.48"/>
-                <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="320" cy="160" r="135" fill="url(#blueGlow)"/>
-            <circle cx="170" cy="255" r="115" fill="url(#nodeGlow)"/>
-
-            <!-- Hexagonal Rings -->
-            <g stroke="rgba(226,232,240,0.42)" stroke-width="2">
-              <polygon points="200,105 256,73 312,105 312,169 256,201 200,169"/>
-              <polygon points="312,169 368,137 424,169 424,233 368,265 312,233"/>
-              <polygon points="144,201 200,169 256,201 256,265 200,297 144,265"/>
-              <polygon points="216,115 256,92 296,115 296,159 256,182 216,159" stroke="rgba(45,212,191,0.5)" stroke-dasharray="5 4"/>
-            </g>
-
-            <!-- Connecting Bonds -->
-            <g stroke="rgba(147,197,253,0.55)" stroke-width="2" stroke-linecap="round">
-              <line x1="256" y1="73" x2="256" y2="34"/>
-              <line x1="200" y1="105" x2="128" y2="70"/>
-              <line x1="424" y1="169" x2="472" y2="136"/>
-              <line x1="368" y1="265" x2="394" y2="326"/>
-              <line x1="144" y1="265" x2="78" y2="302"/>
-              <line x1="200" y1="297" x2="200" y2="352"/>
-              <line x1="256" y1="265" x2="312" y2="233"/>
-              <line x1="368" y1="137" x2="392" y2="78"/>
-            </g>
-
-            <!-- Nodes -->
-            <g>
-              <circle cx="256" cy="73" r="7" fill="#60A5FA"/>
-              <circle cx="312" cy="105" r="5.5" fill="#E2E8F0"/>
-              <circle cx="312" cy="169" r="10.5" fill="#0052CC" stroke="#93C5FD" stroke-width="3"/>
-              <circle cx="256" cy="201" r="8.5" fill="#14B8A6" stroke="#CCFBF1" stroke-width="2.5"/>
-              <circle cx="200" cy="169" r="5.5" fill="#E2E8F0"/>
-              <circle cx="200" cy="105" r="7" fill="#93C5FD"/>
-              <circle cx="368" cy="137" r="7" fill="#60A5FA"/>
-              <circle cx="424" cy="169" r="9.5" fill="#14B8A6" stroke="#CCFBF1" stroke-width="2.5"/>
-              <circle cx="424" cy="233" r="6" fill="#E2E8F0"/>
-              <circle cx="368" cy="265" r="8.5" fill="#3B82F6" stroke="#DBEAFE" stroke-width="2.5"/>
-              <circle cx="312" cy="233" r="5" fill="#CBD5E1"/>
-              <circle cx="144" cy="201" r="6" fill="#60A5FA"/>
-              <circle cx="144" cy="265" r="9" fill="#0A2540" stroke="#2DD4BF" stroke-width="3"/>
-              <circle cx="200" cy="297" r="6.5" fill="#93C5FD"/>
-              <circle cx="256" cy="265" r="5.5" fill="#E2E8F0"/>
-              <!-- Outer nodes -->
-              <circle cx="256" cy="34" r="5" fill="#93C5FD"/>
-              <circle cx="128" cy="70" r="5.5" fill="#2DD4BF"/>
-              <circle cx="472" cy="136" r="5" fill="#93C5FD"/>
-              <circle cx="394" cy="326" r="5.5" fill="#60A5FA"/>
-              <circle cx="78" cy="302" r="5.5" fill="#2DD4BF"/>
-              <circle cx="200" cy="352" r="5" fill="#CBD5E1"/>
-              <circle cx="392" cy="78" r="5" fill="#E2E8F0"/>
-            </g>
-
-            <!-- Scientific Labels positioned cleanly away from nodes (explicit LTR in RTL page) -->
-            <g direction="ltr" fill="rgba(241,245,249,0.92)" font-family="Inter, sans-serif" font-size="13" font-weight="600">
-              <text x="272" y="38" text-anchor="start">GMP</text>
-              <text x="112" y="64" text-anchor="end">R&amp;D</text>
-              <text x="410" y="78" text-anchor="start">PV</text>
-              <text x="412" y="336" text-anchor="start">QA / QC</text>
-            </g>
-          </svg>
+          <div class="hero-art-frame w-full max-w-lg lg:max-w-[520px]">
+            <img src="assets/img/hero-scientific-art.jpg" alt="تصویرسازی علمی سه‌بعدی ساختار مولکولی و مارپیچ DNA دارو درمان پارس" class="w-full h-auto block object-cover aspect-[4/3]" />
+            <div class="absolute bottom-3 start-3 end-3 flex flex-wrap items-center justify-between gap-2 z-10 pointer-events-none">
+              <span class="font-latin text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#0A2540]/80 border border-white/20 text-[#99F6E4] backdrop-blur-sm">R&amp;D · Molecular Science</span>
+              <span class="font-latin text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#0A2540]/80 border border-white/20 text-blue-100 backdrop-blur-sm">QA / QC · PV</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. AUDIENCE QUICK PATHS -->
-    <section class="bg-[#F4F7FA] border-b border-[#E2E8F0] py-12">
+    <!-- 2. AUDIENCE QUICK PATHS (Textured Cards + Two-Tone Icons) -->
+    <section class="ddp-bg-topo border-b border-[#E2E8F0] py-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div id="audiencePathsGrid" class="grid md:grid-cols-3 gap-5"></div>
       </div>
@@ -252,8 +185,10 @@
       </div>
     </section>
 
+    <hr class="ddp-divider-gradient" />
+
     <!-- 5. THERAPEUTIC AREAS -->
-    <section id="therapeutic-areas" class="py-16 bg-[#F4F7FA] border-y border-[#E2E8F0]">
+    <section id="therapeutic-areas" class="py-16 ddp-bg-scientific border-b border-[#E2E8F0]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-8">
           <span class="font-latin text-xs font-bold uppercase tracking-wider text-[#0052CC]">THERAPEUTIC AREAS</span>
@@ -339,8 +274,10 @@
     </section>
     <!-- /WP: page-about.php -->
 
+    <hr class="ddp-divider-gradient" />
+
     <!-- 7. QUALITY & R&D -->
-    <section id="quality-rd" class="py-16 bg-[#F4F7FA] border-b border-[#E2E8F0]">
+    <section id="quality-rd" class="py-16 ddp-bg-scientific border-b border-[#E2E8F0]">
       <div id="qualityRdMount" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"></div>
     </section>
 
@@ -356,7 +293,7 @@
     </section>
 
     <!-- 9. NEWS & EVENTS -->
-    <section id="news-events" class="py-16 bg-[#F4F7FA] border-b border-[#E2E8F0]">
+    <section id="news-events" class="py-16 ddp-bg-topo border-b border-[#E2E8F0]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
@@ -384,8 +321,10 @@
     </section>
     <!-- /WP: page-gallery.php -->
 
+    <hr class="ddp-divider-gradient" />
+
     <!-- 10. PARTNERSHIP OPPORTUNITIES -->
-    <section id="partnership" class="py-16 bg-[#F4F7FA] border-b border-[#E2E8F0]">
+    <section id="partnership" class="py-16 ddp-bg-scientific border-b border-[#E2E8F0]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>

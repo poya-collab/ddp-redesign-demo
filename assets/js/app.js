@@ -19,7 +19,6 @@
   const I18N = {
     fa: {
       page_title: "شرکت داروسازی دارو درمان پارس (DDP)",
-      top_whatsapp: "واتساپ علمی",
       top_adr: "گزارش عوارض جانبی",
       nav_products: "محصولات",
       nav_company: "شرکت ما",
@@ -168,7 +167,6 @@
     },
     en: {
       page_title: "Darou Darman Pars (DDP) — EN Preview",
-      top_whatsapp: "Scientific WhatsApp",
       top_adr: "Report Adverse Event",
       nav_products: "Products",
       nav_company: "Company",
@@ -522,9 +520,8 @@
     });
   }
 
-  /* Header & Footer */
+  /* Header (Official Navy Logo, NO Scientific WhatsApp) & Footer (Official White Logo + Green WhatsApp) */
   function renderHeaderAndFooter() {
-    document.getElementById("headerBrandName").textContent = currentLang === "fa" ? "دارو درمان پارس" : "Darou Darman Pars";
     const groupText = currentLang === "fa"
       ? `زیرمجموعه ${META.parent_group_fa || "گروه دارویی اوین"}`
       : `Subsidiary of ${META.parent_group_en || "Avin Darou Group"}`;
@@ -532,13 +529,12 @@
     document.getElementById("topUtilityBar").innerHTML = `
       <div class="flex flex-wrap items-center gap-3 sm:gap-4 min-w-0">
         <span class="opacity-90 truncate">${esc(groupText)}</span>
-        <a href="${esc(safeUrl(META.phone_href))}" class="font-latin hover:underline opacity-95 hidden sm:inline-flex items-center gap-1">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-          ${esc(META.phone_display)}
+        <a href="${esc(safeUrl(META.phone_href))}" class="font-latin hover:underline opacity-95 inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span>${esc(META.phone_display)}</span>
         </a>
       </div>
-      <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-        <a href="${esc(safeUrl(META.whatsapp_href))}" target="_blank" rel="noopener noreferrer" class="hover:underline opacity-95">${esc(t("top_whatsapp"))}</a>
+      <div class="flex items-center gap-3 shrink-0">
         <a href="${esc(safeUrl(META.adr_url))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-red-200 hover:text-white transition-colors">
           <span class="w-2 h-2 rounded-full bg-[#EF4444] ring-2 ring-red-300/40"></span>
           <span>${esc(t("top_adr"))}</span>
@@ -548,26 +544,13 @@
     document.getElementById("modalSafetyAdrLink").href = safeUrl(META.adr_url);
     document.getElementById("modalFooterAdrLink").href = safeUrl(META.adr_url);
 
-    const brandLabel = currentLang === "fa" ? "دارو درمان پارس" : "Darou Darman Pars";
     const copyright = currentLang === "fa" ? META.copyright_fa : META.copyright_en;
+    const waLabel = currentLang === "fa" ? "ارتباط در واتساپ: 09042804953" : "WhatsApp: 09042804953";
 
     document.getElementById("footerMount").innerHTML = `
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
         <div class="space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none" role="img" aria-label="لوگوی فوتر شرکت داروسازی دارو درمان پارس">
-                <circle cx="16" cy="8" r="3" stroke="currentColor" stroke-width="2"/>
-                <circle cx="8" cy="22" r="3" stroke="currentColor" stroke-width="2"/>
-                <circle cx="24" cy="22" r="3" stroke="#14B8A6" stroke-width="2"/>
-                <path d="M14.3 10.6L9.7 19.4M17.7 10.6L22.3 19.4M11 22H21" stroke="currentColor" stroke-width="1.8"/>
-              </svg>
-            </div>
-            <div>
-              <div class="font-bold text-white">${esc(brandLabel)}</div>
-              <div class="font-latin text-[11px] text-slate-300">DAROU DARMAN PARS (DDP)</div>
-            </div>
-          </div>
+          <img src="assets/img/logo-ddp-white.png" alt="لوگوی سفید شرکت داروسازی دارو درمان پارس (DDP)" class="ddp-logo-footer" />
           <p class="text-xs leading-relaxed text-slate-300">${esc(t("footer_about_note"))}</p>
         </div>
         <div>
@@ -581,10 +564,28 @@
         </div>
         <div>
           <h3 class="text-white font-bold text-sm mb-4">${esc(t("footer_contact"))}</h3>
-          <ul class="space-y-2.5 text-sm break-words">
-            <li><a href="${esc(safeUrl(META.phone_href))}" class="font-latin hover:text-white transition-colors">${esc(META.phone_display)}</a></li>
-            <li><a href="${esc(safeUrl(META.whatsapp_href))}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">${esc(t("contact_wa"))}</a></li>
-            <li><a href="mailto:${esc(META.email || "")}" class="font-latin hover:text-white transition-colors">${esc(META.email)}</a></li>
+          <ul class="space-y-3 text-sm break-words">
+            <li>
+              <a href="${esc(safeUrl(META.phone_href))}" class="font-latin hover:text-white transition-colors inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-blue-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                <span>${esc(META.phone_display)}</span>
+              </a>
+            </li>
+            <li>
+              <a href="${esc(safeUrl(META.whatsapp_href))}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center gap-2 text-emerald-300 font-semibold">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <circle cx="16" cy="16" r="15" fill="#25D366"/>
+                  <path d="M22.3 19.1c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z" fill="#FFFFFF"/>
+                </svg>
+                <span>${esc(waLabel)}</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:${esc(META.email || "")}" class="font-latin hover:text-white transition-colors inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span>${esc(META.email)}</span>
+              </a>
+            </li>
             <li class="text-xs text-slate-300 leading-relaxed">${esc(META.address)}</li>
           </ul>
         </div>
@@ -608,31 +609,43 @@
       <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-400"></span>${esc(t("hero_trust_2"))}</span>`;
 
     document.getElementById("audiencePathsGrid").innerHTML = `
-      <a href="#products-archive" class="nav-anchor ddp-card p-6 flex items-start gap-4 group">
-        <div class="w-11 h-11 rounded-lg bg-[#E6F0FF] text-[#0052CC] flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2m-3 7h3m-3 4h3"/></svg>
+      <a href="#products-archive" class="nav-anchor audience-card p-6 flex items-start gap-4 group" style="--accent-color:#0052CC;--accent-soft:rgba(0,82,204,0.10);">
+        <div class="w-13 h-13 p-2.5 rounded-xl bg-[#E6F0FF] border border-[#BFDBFE] flex items-center justify-center shrink-0">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="6" y="4" width="20" height="24" rx="4" fill="#0052CC" fill-opacity="0.16" stroke="#0052CC" stroke-width="2"/>
+            <path d="M12 4.5h8v4h-8z" fill="#0A2540"/>
+            <path d="M16 12v8M12 16h8" stroke="#0052CC" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="22.5" cy="22.5" r="3" fill="#0F766E"/>
+          </svg>
         </div>
         <div>
-          <h2 class="font-bold text-[#0A2540] group-hover:text-[#0052CC]">${esc(t("path_hcp_title"))}</h2>
-          <p class="text-sm text-[#475569] mt-1 leading-relaxed">${esc(t("path_hcp_desc"))}</p>
+          <h2 class="font-bold text-base text-[#0A2540] group-hover:text-[#0052CC] transition-colors">${esc(t("path_hcp_title"))}</h2>
+          <p class="text-sm text-[#475569] mt-1.5 leading-relaxed">${esc(t("path_hcp_desc"))}</p>
         </div>
       </a>
-      <a href="#medical-resources" class="nav-anchor ddp-card p-6 flex items-start gap-4 group">
-        <div class="w-11 h-11 rounded-lg bg-[#FEF2F2] text-[#B91C1C] flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      <a href="#medical-resources" class="nav-anchor audience-card p-6 flex items-start gap-4 group" style="--accent-color:#B91C1C;--accent-soft:rgba(185,28,28,0.09);">
+        <div class="w-13 h-13 p-2.5 rounded-xl bg-[#FEF2F2] border border-[#FECACA] flex items-center justify-center shrink-0">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 27S5 20 5 11.8C5 8.1 7.9 5 11.6 5c2 0 3.5 1 4.4 2.3C16.9 6 18.4 5 20.4 5 24.1 5 27 8.1 27 11.8 27 20 16 27 16 27z" fill="#B91C1C" fill-opacity="0.16" stroke="#B91C1C" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8.5 16h4l2-4 3 8 2-4h4" stroke="#0A2540" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
         <div>
-          <h2 class="font-bold text-[#0A2540] group-hover:text-[#B91C1C]">${esc(t("path_patient_title"))}</h2>
-          <p class="text-sm text-[#475569] mt-1 leading-relaxed">${esc(t("path_patient_desc"))}</p>
+          <h2 class="font-bold text-base text-[#0A2540] group-hover:text-[#B91C1C] transition-colors">${esc(t("path_patient_title"))}</h2>
+          <p class="text-sm text-[#475569] mt-1.5 leading-relaxed">${esc(t("path_patient_desc"))}</p>
         </div>
       </a>
-      <button type="button" class="open-partner-modal ddp-card p-6 flex items-start gap-4 group text-start w-full">
-        <div class="w-11 h-11 rounded-lg bg-[#E6F7F5] text-[#0F766E] flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      <button type="button" class="open-partner-modal audience-card p-6 flex items-start gap-4 group text-start w-full" style="--accent-color:#0F766E;--accent-soft:rgba(15,118,110,0.10);">
+        <div class="w-13 h-13 p-2.5 rounded-xl bg-[#E6F7F5] border border-[#99F6E4] flex items-center justify-center shrink-0">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" fill="#0F766E" fill-opacity="0.16" stroke="#0F766E" stroke-width="2"/>
+            <ellipse cx="16" cy="16" rx="5.5" ry="11" stroke="#0A2540" stroke-width="1.8"/>
+            <path d="M5.5 16h21M7 11h18M7 21h18" stroke="#0F766E" stroke-width="1.6"/>
+          </svg>
         </div>
         <div>
-          <h2 class="font-bold text-[#0A2540] group-hover:text-[#0F766E]">${esc(t("path_partner_title"))}</h2>
-          <p class="text-sm text-[#475569] mt-1 leading-relaxed">${esc(t("path_partner_desc"))}</p>
+          <h2 class="font-bold text-base text-[#0A2540] group-hover:text-[#0F766E] transition-colors">${esc(t("path_partner_title"))}</h2>
+          <p class="text-sm text-[#475569] mt-1.5 leading-relaxed">${esc(t("path_partner_desc"))}</p>
         </div>
       </button>`;
 
@@ -755,15 +768,60 @@
     attachProductClicks(els.featuredGrid);
   }
 
+  function getTherapeuticVisual(area) {
+    const a = String(area || "");
+    if (a.includes("قلب")) {
+      return { color: "#B91C1C", soft: "rgba(185,28,28,0.10)", bg: "#FEF2F2", svg: `<path d="M16 26S6 19.6 6 12.2C6 8.8 8.7 6 12 6c1.9 0 3.2.9 4 2.1C16.8 6.9 18.1 6 20 6c3.3 0 6 2.8 6 6.2C26 19.6 16 26 16 26z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 15.5h3l1.7-3.5 2.6 7 1.7-3.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` };
+    }
+    if (a.includes("گوارش")) {
+      return { color: "#0F766E", soft: "rgba(15,118,110,0.11)", bg: "#E6F7F5", svg: `<path d="M14 5v5c0 2.5-5 3.5-5 9.5C9 23.6 12 26 15.5 26c4.2 0 7.5-3.2 7.5-7.8 0-4.4-3-7.7-6-8.2V5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="18.5" r="2.2" fill="currentColor"/>` };
+    }
+    if (a.includes("دیابت")) {
+      return { color: "#0052CC", soft: "rgba(0,82,204,0.11)", bg: "#E6F0FF", svg: `<path d="M16 5S8 13.8 8 19.2A8 8 0 0024 19.2C24 13.8 16 5 16 5z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 19.5h6M16 16.5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>` };
+    }
+    if (a.includes("مغز") || a.includes("اعصاب")) {
+      return { color: "#4338CA", soft: "rgba(67,56,202,0.11)", bg: "#EEF2FF", svg: `<path d="M16 7a5 5 0 00-5 5 4 4 0 00-3 3.9 4 4 0 002.6 3.7A4 4 0 0016 25M16 7a5 5 0 015 5 4 4 0 013 3.9 4 4 0 01-2.6 3.7A4 4 0 0116 25" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 7v18M12 13h2M18 17h2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>` };
+    }
+    if (a.includes("نادر") || a.includes("متابولیک")) {
+      return { color: "#0E7490", soft: "rgba(14,116,144,0.11)", bg: "#ECFEFF", svg: `<polygon points="16,5 25,10.2 25,21.8 16,27 7,21.8 7,10.2" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><path d="M16 5v7.8M25 21.8l-6.2-3.8M7 21.8l6.2-3.8" stroke="currentColor" stroke-width="1.8"/>` };
+    }
+    if (a.includes("درد") || a.includes("التهاب")) {
+      return { color: "#C2410C", soft: "rgba(194,65,12,0.11)", bg: "#FFF7ED", svg: `<path d="M18 4L8 18h7l-1 10 10-14h-7l1-10z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>` };
+    }
+    if (a.includes("تنفس") || a.includes("آلرژی")) {
+      return { color: "#0284C7", soft: "rgba(2,132,199,0.11)", bg: "#F0F9FF", svg: `<path d="M16 6v9M16 12c-3-1-8 1-9 7.5-.4 3.2 1.8 5.5 4.5 5.5 2.5 0 3.5-2 3.5-6M16 12c3-1 8 1 9 7.5.4 3.2-1.8 5.5-4.5 5.5-2.5 0-3.5-2-3.5-6" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>` };
+    }
+    if (a.includes("عفونی")) {
+      return { color: "#7C3AED", soft: "rgba(124,58,237,0.11)", bg: "#F5F3FF", svg: `<path d="M16 5l9 3.6v7.1c0 5.4-3.7 9.4-9 11.3-5.3-1.9-9-5.9-9-11.3V8.6L16 5z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.5 16l2.3 2.3 4.7-4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` };
+    }
+    if (a.includes("گیاهی")) {
+      return { color: "#15803D", soft: "rgba(21,128,61,0.11)", bg: "#F0FDF4", svg: `<path d="M25 7C14 7 7 13.5 7 23c9.5 0 18-5.5 18-16z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 25c3.5-5 8-9 14-12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>` };
+    }
+    if (a.includes("مخدر")) {
+      return { color: "#334155", soft: "rgba(51,65,85,0.11)", bg: "#F1F5F9", svg: `<path d="M16 6v20M9 11h14M10 11l-3 7h6l-3-7zm12 0l-3 7h6l-3-7z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>` };
+    }
+    return { color: "#0A2540", soft: "rgba(10,37,64,0.10)", bg: "#F1F5F9", svg: `<rect x="7" y="7" width="18" height="18" rx="4" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2"/><path d="M16 12v8M12 16h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>` };
+  }
+
   function renderTherapeuticAreas() {
     const sorted = getAreaCounts();
     els.areasGrid.innerHTML = sorted
-      .map(([area, count]) => `
-        <button type="button" class="ddp-card ddp-card-interactive p-4 text-start group" data-select-area="${esc(area)}">
-          <div class="font-latin text-2xl font-extrabold text-[#0052CC] group-hover:text-[#0A2540]">${esc(count)}</div>
-          <div class="text-sm font-bold text-[#0A2540] mt-1 leading-snug">${esc(area)}</div>
-          <div class="text-xs text-[#475569] mt-1">${esc(count)} ${esc(t("products_unit"))}</div>
-        </button>`).join("");
+      .map(([area, count]) => {
+        const vis = getTherapeuticVisual(area);
+        return `
+        <button type="button" class="area-card p-4 sm:p-5 text-start group flex flex-col justify-between" style="--area-color:${vis.color};--area-soft:${vis.soft};" data-select-area="${esc(area)}">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background-color:${vis.bg};color:${vis.color};">
+              <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">${vis.svg}</svg>
+            </div>
+            <span class="font-latin text-lg font-extrabold px-2.5 py-0.5 rounded-full" style="background-color:${vis.bg};color:${vis.color};">${esc(count)}</span>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-[#0A2540] leading-snug">${esc(area)}</div>
+            <div class="text-xs text-[#475569] mt-1">${esc(count)} ${esc(t("products_unit"))}</div>
+          </div>
+        </button>`;
+      }).join("");
     els.areasGrid.querySelectorAll("[data-select-area]").forEach((btn) => {
       btn.addEventListener("click", () => {
         els.filterArea.value = btn.getAttribute("data-select-area");
@@ -874,40 +932,53 @@
 
   function renderQualityAndPartnership() {
     document.getElementById("qualityRdMount").innerHTML = `
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-6 space-y-4">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-6 space-y-5">
           <span class="inline-flex items-center gap-2 text-xs font-bold px-3 py-1 rounded-full badge-teal font-latin">
             <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span>QUALITY &amp; R&amp;D
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">${esc(t("rd_title"))}</h2>
           <p class="text-sm sm:text-base text-[#475569] leading-relaxed">${esc(t("rd_desc"))}</p>
-          <div class="grid sm:grid-cols-2 gap-3 pt-2">
-            <div class="p-4 rounded-lg bg-white border border-[#E2E8F0]">
+          <div class="grid sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-4 rounded-xl bg-white border border-[#E2E8F0] shadow-sm">
               <div class="font-bold text-sm text-[#0F766E]">${esc(t("rd_box1_t"))}</div>
-              <p class="text-xs text-[#475569] mt-1">${esc(t("rd_box1_d"))}</p>
+              <p class="text-xs text-[#475569] mt-1.5 leading-relaxed">${esc(t("rd_box1_d"))}</p>
             </div>
-            <div class="p-4 rounded-lg bg-white border border-[#E2E8F0]">
+            <div class="p-4 rounded-xl bg-white border border-[#E2E8F0] shadow-sm">
               <div class="font-bold text-sm text-[#0F766E]">${esc(t("rd_box2_t"))}</div>
-              <p class="text-xs text-[#475569] mt-1">${esc(t("rd_box2_d"))}</p>
+              <p class="text-xs text-[#475569] mt-1.5 leading-relaxed">${esc(t("rd_box2_d"))}</p>
             </div>
           </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="font-latin text-xs font-semibold px-3 py-1 rounded-full bg-[#0A2540] text-white">QA / QC</span>
+            <span class="font-latin text-xs font-semibold px-3 py-1 rounded-full bg-[#E6F0FF] text-[#0052CC]">GMP Standards</span>
+            <span class="font-latin text-xs font-semibold px-3 py-1 rounded-full bg-[#E6F7F5] text-[#0F766E]">Formulation R&amp;D</span>
+            <span class="font-latin text-xs font-semibold px-3 py-1 rounded-full bg-[#FEF2F2] text-[#B91C1C]">Pharmacovigilance</span>
+          </div>
         </div>
-        <div class="lg:col-span-6">
-          <div class="rounded-2xl bg-[#0A2540] text-white p-6 sm:p-8 space-y-4">
-            <div class="font-latin text-xs font-semibold text-[#5EEAD4] tracking-wider">FORMULATION PIPELINE</div>
-            <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-3 text-sm"><span>${esc(t("rd_step1"))}</span><span class="font-latin text-xs px-2 py-0.5 rounded bg-white/10 text-[#99F6E4] shrink-0">Bilayer / FC</span></div>
-            <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-3 text-sm"><span>${esc(t("rd_step2"))}</span><span class="font-latin text-xs px-2 py-0.5 rounded bg-white/10 text-[#99F6E4] shrink-0">SR / ODT</span></div>
-            <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-3 text-sm"><span>${esc(t("rd_step3"))}</span><span class="font-latin text-xs px-2 py-0.5 rounded bg-white/10 text-[#99F6E4] shrink-0">Susp / Herbal</span></div>
-            <div class="flex items-center justify-between gap-3 text-sm"><span>${esc(t("rd_step4"))}</span><span class="font-latin text-xs px-2 py-0.5 rounded bg-[#B91C1C]/40 text-red-100 shrink-0">PV</span></div>
+        <div class="lg:col-span-6 space-y-4">
+          <div class="rd-art-frame">
+            <img src="assets/img/rd-scientific-art.jpg" alt="تصویرسازی علمی آزمایشگاه تحقیق و توسعه و کنترل کیفیت دارو درمان پارس" class="w-full h-auto block object-cover aspect-[16/9]" />
+          </div>
+          <div class="rounded-xl bg-[#0A2540] text-white p-5 sm:p-6 grid sm:grid-cols-2 gap-3 text-xs">
+            <div class="flex items-center justify-between gap-2 bg-white/5 rounded-lg px-3 py-2.5 border border-white/10"><span>${esc(t("rd_step1"))}</span><span class="font-latin text-[#99F6E4] font-semibold shrink-0">FC / Bilayer</span></div>
+            <div class="flex items-center justify-between gap-2 bg-white/5 rounded-lg px-3 py-2.5 border border-white/10"><span>${esc(t("rd_step2"))}</span><span class="font-latin text-[#99F6E4] font-semibold shrink-0">SR / ODT</span></div>
+            <div class="flex items-center justify-between gap-2 bg-white/5 rounded-lg px-3 py-2.5 border border-white/10"><span>${esc(t("rd_step3"))}</span><span class="font-latin text-[#99F6E4] font-semibold shrink-0">Susp / Herbal</span></div>
+            <div class="flex items-center justify-between gap-2 bg-white/5 rounded-lg px-3 py-2.5 border border-white/10"><span>${esc(t("rd_step4"))}</span><span class="font-latin text-red-200 font-semibold shrink-0">PV</span></div>
           </div>
         </div>
       </div>`;
 
-    document.getElementById("partnershipGrid").innerHTML = [1, 2, 3].map((i) => `
-      <div class="ddp-card p-6">
+    document.getElementById("partnershipGrid").innerHTML = [1, 2, 3].map((i) => {
+      const colors = ["#0052CC", "#0F766E", "#0A2540"];
+      const c = colors[i - 1];
+      return `
+      <div class="audience-card p-6" style="--accent-color:${c};--accent-soft:rgba(0,82,204,0.08);">
+        <div class="font-latin text-xs font-extrabold mb-2" style="color:${c};">0${i}</div>
         <h3 class="font-bold text-[#0A2540]">${esc(t(`part_${i}_t`))}</h3>
         <p class="text-sm text-[#475569] mt-2 leading-relaxed">${esc(t(`part_${i}_d`))}</p>
-      </div>`).join("");
+      </div>`;
+    }).join("");
   }
 
   function renderMedicalResources() {
