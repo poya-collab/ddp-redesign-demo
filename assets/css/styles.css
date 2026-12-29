@@ -188,16 +188,19 @@ body {
 
 /* Hero Molecular Surface */
 .hero-surface {
-  background: linear-gradient(135deg, #0a2540 0%, #0d3258 58%, #0e3d6b 100%);
+  background-color: #0a2540;
+  background-image: linear-gradient(135deg, #0a2540 0%, #0d3258 58%, #0e3d6b 100%);
   position: relative;
   overflow: hidden;
 }
 
-.hero-grid-pattern {
+.hero-surface.hero-grid-pattern {
+  background-color: #0a2540;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(135deg, #0a2540 0%, #0d3258 58%, #0e3d6b 100%);
+  background-size: 40px 40px, 40px 40px, 100% 100%;
 }
 
 @keyframes molecularPulse {
