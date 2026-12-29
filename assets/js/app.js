@@ -47,13 +47,15 @@
       mega_products_title: "دسته‌بندی بر اساس حوزه درمانی",
       mega_company_title: "آشنایی با شرکت دارو درمان پارس",
       hero_badge: "سبد تخصصی ۳۸ محصول شیمیایی و گیاهی — دارو درمان پارس",
-      hero_title: "تولید داروهای تخصصی شیمیایی و گیاهی با تکیه بر علم، کیفیت و شفافیت دارویی",
-      hero_lead:
-        "شرکت داروسازی دارو درمان پارس (DDP)، زیرمجموعه گروه دارویی اوین، سبدی متمرکز از داروهای قلبی-عروقی، ضد دیابت، گوارشی، مغز و اعصاب و بیماری‌های نادر را با رویکرد مستندسازی علمی و پایش ایمنی دارو عرضه می‌کند.",
+      hero_title_1: "داروهای تخصصی شیمیایی و گیاهی",
+      hero_title_2: "با استانداردهای علمی و کنترل کیفیت",
+      hero_lead: "دارو درمان پارس (زیرمجموعه گروه دارویی اوین)؛ تأمین‌کننده ۳۸ داروی تخصصی در ۱۱ حوزه درمانی.",
       hero_cta_primary: "جست‌وجو در سبد ۳۸ محصول",
       hero_cta_secondary: "درخواست همکاری تجاری",
-      hero_trust_1: "تنوع ۱۰ حوزه درمانی تخصصی",
+      hero_trust_1: "تنوع ۱۱ حوزه درمانی تخصصی",
       hero_trust_2: "دسترسی مستقیم به سامانه فارماکوویژیلنس",
+      tl_open_btn: (n) => `مشاهده کامل تاریخچه (${toFaDigits(n)} نقطه عطف)`,
+      tl_close_btn: "بستن تاریخچه",
       path_hcp_title: "پزشک و داروساز",
       path_hcp_desc: "جست‌وجوی تخصصی بر اساس ماده مؤثره، شکل دارویی، دوز و دسترسی به مقالات علمی و فرم اطلاعات پزشکی.",
       path_patient_title: "بیمار و عموم",
@@ -227,13 +229,15 @@
       mega_products_title: "Browse by Therapeutic Area",
       mega_company_title: "About Darou Darman Pars",
       hero_badge: "EN (Preview) — Dynamic records labeled FA Content",
-      hero_title: "Specialty Pharmaceutical & Herbal Formulations Built on Science, Quality & Transparency",
-      hero_lead:
-        "Darou Darman Pars (DDP), part of Avin Darou Group, offers a focused portfolio across cardiovascular, diabetes, GI, CNS, and rare metabolic care with active pharmacovigilance.",
+      hero_title_1: "Specialty Chemical & Herbal Medicines",
+      hero_title_2: "Backed by Science & Quality Control",
+      hero_lead: "Darou Darman Pars (Avin Darou Group) — supplying 38 specialty medicines across 11 therapeutic areas.",
       hero_cta_primary: "Explore 38 Products",
       hero_cta_secondary: "Partner Inquiry",
-      hero_trust_1: "10 Specialized Therapeutic Areas",
+      hero_trust_1: "11 Specialized Therapeutic Areas",
       hero_trust_2: "Direct Pharmacovigilance Reporting",
+      tl_open_btn: (n) => `View Full Timeline (${n} Milestones)`,
+      tl_close_btn: "Hide Timeline",
       path_hcp_title: "Physicians & Pharmacists",
       path_hcp_desc: "Filter by active ingredient, dosage form, and strength with access to scientific resources.",
       path_patient_title: "Patients & Public",
@@ -1311,7 +1315,9 @@
                 <span class="timeline-year-pill ${item.needs_management_review ? "is-review" : ""}">${esc(item.year)}</span>
                 ${item.needs_management_review ? mgmtBadge(item.review_note) : `<span class="text-[11px] font-semibold text-[#0F766E]">${esc(currentLang === "fa" ? "نقطه عطف" : "Milestone")}</span>`}
               </div>
-              <span class="timeline-acc-icon" aria-hidden="true">${isOpen ? "−" : "+"}</span>
+              <span class="timeline-acc-icon" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </span>
             </div>
             <div class="text-sm font-bold text-[#0A2540] leading-snug pt-0.5">${esc(shortTitle)}</div>
           </button>
@@ -1357,11 +1363,23 @@
       </div>
 
       <div id="about-timeline" class="pt-4">
-        <div class="text-center max-w-2xl mx-auto mb-8 reveal-on-scroll">
-          <span class="text-xs font-bold text-[#0F766E]">${esc(currentLang === "fa" ? "مسیر رشد از آغاز تا امروز" : "OUR JOURNEY")}</span>
-          <h3 class="font-extrabold text-xl sm:text-2xl text-[#0A2540] mt-1">${esc(t("about_timeline_t"))}</h3>
+        <div class="text-center max-w-2xl mx-auto mb-6 reveal-on-scroll space-y-3">
+          <div>
+            <span class="text-xs font-bold text-[#0F766E]">${esc(currentLang === "fa" ? "مسیر رشد از آغاز تا امروز" : "OUR JOURNEY")}</span>
+            <h3 class="font-extrabold text-xl sm:text-2xl text-[#0A2540] mt-1">${esc(t("about_timeline_t"))}</h3>
+          </div>
+          <div>
+            <button type="button" id="timelineMasterToggle" class="timeline-master-toggle" aria-expanded="false" aria-controls="timelineMasterBody">
+              <span id="timelineMasterLabel">${esc(I18N[currentLang].tl_open_btn((about.timeline || []).length))}</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </div>
         </div>
-        <div class="ddp-timeline-modern max-w-5xl mx-auto">${timelineHtml}</div>
+        <div id="timelineMasterBody" class="timeline-master-collapse">
+          <div class="timeline-master-inner">
+            <div class="ddp-timeline-modern max-w-5xl mx-auto pt-4">${timelineHtml}</div>
+          </div>
+        </div>
       </div>
 
       <div class="pt-4">
@@ -1376,6 +1394,23 @@
     mount.querySelectorAll("[data-dept-idx]").forEach((btn) => {
       btn.addEventListener("click", () => openDepartmentReader(Number(btn.getAttribute("data-dept-idx"))));
     });
+    const masterBtn = document.getElementById("timelineMasterToggle");
+    const masterBody = document.getElementById("timelineMasterBody");
+    const masterLabel = document.getElementById("timelineMasterLabel");
+    if (masterBtn && masterBody && masterLabel) {
+      masterBtn.addEventListener("click", () => {
+        const isOpen = masterBtn.getAttribute("aria-expanded") === "true";
+        const nextOpen = !isOpen;
+        masterBtn.setAttribute("aria-expanded", String(nextOpen));
+        masterBody.classList.toggle("is-open", nextOpen);
+        masterLabel.textContent = nextOpen
+          ? t("tl_close_btn")
+          : I18N[currentLang].tl_open_btn((about.timeline || []).length);
+        if (nextOpen) {
+          masterBody.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.add("is-visible"));
+        }
+      });
+    }
     mount.querySelectorAll("[data-tl-toggle]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = btn.getAttribute("data-tl-toggle");
@@ -1384,8 +1419,6 @@
         const expanded = btn.getAttribute("aria-expanded") === "true";
         btn.setAttribute("aria-expanded", String(!expanded));
         body.classList.toggle("is-open", !expanded);
-        const icon = btn.querySelector(".timeline-acc-icon");
-        if (icon) icon.textContent = !expanded ? "−" : "+";
       });
     });
   }
