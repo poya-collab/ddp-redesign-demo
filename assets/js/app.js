@@ -1616,10 +1616,11 @@
     const realEvents = getPublicNewsEvents();
     grid.innerHTML = realEvents.map((ev) => {
       const fb = fallbackSvg(ev.title);
+      const localEvImg = ev.slug === "کنگره-قلب-عروق" ? "assets/img/congress-cardio-25.jpg" : safeImgSrc(ev.featured_image, fb);
       return `
         <a href="${esc(safeUrl(ev.hash_route))}" class="featured-event-card grid lg:grid-cols-12 items-stretch group">
           <div class="lg:col-span-6 relative bg-[#0A2540] min-h-[240px] lg:min-h-[340px] overflow-hidden">
-            <img src="${esc(safeImgSrc(ev.featured_image, fb))}" alt="${esc(ev.featured_image_alt)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" data-fallback="${esc(fb)}" />
+            <img src="${esc(localEvImg)}" alt="${esc(ev.featured_image_alt)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" data-fallback="${esc(fb)}" />
             <div class="absolute top-3 start-3 flex flex-wrap gap-2">
               <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#0A2540]/85 border border-white/25 text-white backdrop-blur-sm">${esc(currentLang === "fa" ? "رویداد شاخص" : "Featured Event")}</span>
             </div>
@@ -1871,7 +1872,7 @@
       metaDescription: rec.meta_description,
       bodyHtml: `
         ${rec.needs_management_review ? `<div class="p-3.5 rounded-lg bg-[#FFF7ED] border border-[#FDBA74] text-xs text-[#9A3412] leading-relaxed"><strong>${esc(MGMT_REVIEW_LABEL)}:</strong> ${esc(rec.review_note)}</div>` : ""}
-        ${rec.featured_image ? `<div class="rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F4F7FA]"><img src="${esc(safeImgSrc(rec.featured_image, fb))}" alt="${esc(rec.featured_image_alt)}" class="w-full max-h-96 object-contain mx-auto" data-fallback="${esc(fb)}" /></div>` : ""}
+        ${rec.featured_image ? `<div class="rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F4F7FA]"><img src="${esc(rec.slug === "کنگره-قلب-عروق" ? "assets/img/congress-cardio-25.jpg" : safeImgSrc(rec.featured_image, fb))}" alt="${esc(rec.featured_image_alt)}" class="w-full max-h-96 object-contain mx-auto" data-fallback="${esc(fb)}" /></div>` : ""}
         ${paras || `<p class="text-sm text-[#475569]">${esc(rec.summary)}</p>`}
         ${imgs ? `<div class="grid sm:grid-cols-2 gap-4">${imgs}</div>` : ""}
         ${refs}`,
