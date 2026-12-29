@@ -13,12 +13,11 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-ddp-192.png" />
   <link rel="apple-touch-icon" href="assets/img/favicon-ddp.png" />
 
-  <!-- Google Fonts: Vazirmatn (FA) + Inter (EN / Drug Codes / Dosages) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Self-hosted Vazirmatn font (Zero external font dependency for Iran mobile speed) -->
+  <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS CDN (Note: compile locally in WordPress theme build step) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -56,7 +55,7 @@
     <!-- Main Navigation + Mega Menus -->
     <div class="ddp-header-main max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3 relative">
       <a href="#top" class="flex items-center gap-3 shrink-0 nav-anchor py-0.5" aria-label="دارو درمان پارس — صفحه اصلی">
-        <img src="assets/img/logo-ddp-header.png" alt="لوگوی رسمی شرکت داروسازی دارو درمان پارس (DDP)" class="ddp-logo-header" />
+        <img src="assets/img/logo-ddp-header.png" alt="لوگوی رسمی شرکت داروسازی دارو درمان پارس (DDP)" width="161" height="160" class="ddp-logo-header" />
       </a>
 
       <!-- Desktop Nav -->
@@ -64,17 +63,17 @@
         <div class="relative mega-container">
           <button id="megaProductsBtn" type="button" class="ddp-nav-link inline-flex items-center gap-1 py-1.5" aria-expanded="false" aria-controls="megaProductsPanel">
             <span data-i18n="nav_products"></span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
-          <div id="megaProductsPanel" class="mega-panel mega-panel-wide hidden" role="menu"></div>
+          <div id="megaProductsPanel" class="mega-panel mega-panel-wide hidden"></div>
         </div>
 
         <div class="relative mega-container">
           <button id="megaCompanyBtn" type="button" class="ddp-nav-link inline-flex items-center gap-1 py-1.5" aria-expanded="false" aria-controls="megaCompanyPanel">
             <span data-i18n="nav_company"></span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
-          <div id="megaCompanyPanel" class="mega-panel hidden" role="menu"></div>
+          <div id="megaCompanyPanel" class="mega-panel hidden"></div>
         </div>
 
         <a href="#therapeutic-areas" class="ddp-nav-link nav-anchor" data-i18n="nav_areas"></a>
@@ -92,15 +91,13 @@
         </a>
 
         <button id="headerSearchBtn" type="button" class="p-2 rounded-lg border border-[#E2E8F0] text-[#0A2540] hover:border-[#0052CC] hover:text-[#0052CC] transition-colors" aria-label="جست‌وجو در محصولات" data-tooltip="جست‌وجوی سریع در ۳۸ محصول و مواد مؤثره">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
         </button>
 
-        <button id="langToggle" type="button" class="font-latin px-2 sm:px-2.5 py-2 rounded-lg border border-[#E2E8F0] text-[11px] sm:text-xs font-bold text-[#0A2540] hover:border-[#0052CC] hover:text-[#0052CC] transition-colors whitespace-nowrap" aria-label="تغییر زبان" data-tooltip="تغییر زبان رابط کاربری به انگلیسی (پیش‌نمایش)">EN</button>
+        <button id="headerPartnerCta" type="button" class="btn-primary hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm" data-i18n="nav_cta"></button>
 
-        <button id="headerPartnerCta" type="button" class="btn-primary hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm" data-i18n="nav_cta" data-tooltip="ثبت درخواست همکاری پخش، تولید قراردادی یا صادرات"></button>
-
-        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg border border-[#E2E8F0] text-[#0A2540]" aria-label="باز کردن منوی ناوبری" aria-expanded="false" data-tooltip="باز کردن منوی ناوبری">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg border border-[#E2E8F0] text-[#0A2540]" aria-label="باز کردن منوی ناوبری" aria-expanded="false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
@@ -148,9 +145,9 @@
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="#products-archive" class="nav-anchor btn-primary inline-flex items-center gap-2 px-5 sm:px-6 py-3 text-sm sm:text-base">
               <span data-i18n="hero_cta_primary"></span>
-              <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
             </a>
-            <button type="button" class="open-partner-modal px-5 sm:px-6 py-3 rounded-lg border border-white/35 text-white hover:bg-white/10 text-sm sm:text-base font-semibold transition-colors" data-i18n="hero_cta_secondary"></button>
+            <a href="#therapeutic-areas" class="nav-anchor px-5 sm:px-6 py-3 rounded-lg border border-white/35 text-white hover:bg-white/10 text-sm sm:text-base font-semibold transition-colors" data-i18n="hero_cta_secondary"></a>
           </div>
 
           <div id="heroTrustPoints" class="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-300"></div>
@@ -159,7 +156,7 @@
         <!-- Replaceable Placeholder Visual: hero-scientific-art.jpg -->
         <div class="lg:col-span-5 flex justify-center lg:justify-end">
           <div class="hero-visual-glass w-full max-w-md lg:max-w-[490px]">
-            <img src="assets/img/hero-scientific-art.jpg" alt="تصویرسازی علمی ساختار مولکولی و مارپیچ DNA دارو درمان پارس" class="w-full h-auto block object-cover aspect-[4/3] ddp-placeholder-hero" />
+            <img src="assets/img/hero-scientific-art.jpg" alt="تصویرسازی علمی ساختار مولکولی و مارپیچ DNA دارو درمان پارس" width="1100" height="825" class="w-full h-auto block object-cover aspect-[4/3] ddp-placeholder-hero" />
             <div class="absolute bottom-3 start-3 end-3 flex flex-wrap items-center justify-between gap-2 z-10 pointer-events-none">
               <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#06182B]/80 border border-white/20 text-[#99F6E4] backdrop-blur-sm" data-i18n="hero_chip_1"></span>
               <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#06182B]/80 border border-white/20 text-blue-100 backdrop-blur-sm" data-i18n="hero_chip_2"></span>
@@ -271,11 +268,7 @@
             <p class="text-sm text-[#475569] mt-1" data-i18n="archive_subtitle"></p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
-            <label class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg border border-[#F59E0B] bg-[#FFFBEB] text-[#92400E] cursor-pointer select-none">
-              <input id="filterReviewOnly" type="checkbox" class="accent-[#92400E] rounded" />
-              <span data-i18n="filter_review_only"></span>
-            </label>
-            <button id="resetFiltersBtn" type="button" class="btn-outline px-3 py-2 text-xs" data-i18n="filter_reset" data-tooltip="حذف تمام فیلترها و نمایش کل سبد محصولات"></button>
+            <button id="resetFiltersBtn" type="button" class="btn-outline px-3.5 py-2 text-xs" data-i18n="filter_reset"></button>
           </div>
         </div>
 
@@ -430,8 +423,8 @@
           <div id="readerMetaBadges" class="flex flex-wrap items-center gap-2 mb-1.5"></div>
           <h2 id="readerTitle" class="text-lg sm:text-2xl font-extrabold text-[#0A2540]"></h2>
         </div>
-        <button id="closeReaderModal" type="button" class="p-2 rounded-lg border border-[#E2E8F0] bg-white text-[#475569] hover:text-[#0A2540] shrink-0" aria-label="بستن پنجره" data-tooltip="بستن پنجره">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button id="closeReaderModal" type="button" class="p-2 rounded-lg border border-[#E2E8F0] bg-white text-[#475569] hover:text-[#0A2540] shrink-0" aria-label="بستن پنجره">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <div id="readerBody" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5"></div>
@@ -440,92 +433,84 @@
   </div>
   <!-- /WP: single.php -->
 
-  <!-- WP: single-product.php (Product Detail Modal — Wrapped Tabs on Mobile 375px) -->
+  <!-- WP: single-product.php (Product Detail Modal — Single-Row Scrollable Tabs on Mobile + Full ARIA) -->
   <div id="productModal" class="hidden fixed inset-0 z-[10050] ddp-modal-backdrop flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
     <div class="ddp-modal-panel w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#E2E8F0] bg-[#F4F7FA]">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2 mb-1">
             <span id="modalCategoryBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-blue"></span>
-            <span id="modalReviewBadge" class="hidden badge-review"></span>
           </div>
           <h2 id="modalProductName" class="text-xl sm:text-2xl font-extrabold text-[#0A2540]"></h2>
           <p id="modalGenericSubtitle" class="text-sm text-[#475569] mt-0.5"></p>
         </div>
-        <button id="closeProductModal" type="button" class="p-2 rounded-lg border border-[#E2E8F0] bg-white text-[#475569] hover:text-[#0A2540] shrink-0" aria-label="بستن پنجره" data-tooltip="بستن پنجره">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button id="closeProductModal" type="button" class="p-2 rounded-lg border border-[#E2E8F0] bg-white text-[#475569] hover:text-[#0A2540] shrink-0" aria-label="بستن پنجره">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div class="flex flex-wrap items-center gap-x-1 gap-y-0.5 px-3 sm:px-6 border-b border-[#E2E8F0] bg-white" role="tablist">
-        <button type="button" class="ddp-tab active" data-tab="overview" data-i18n="tab_overview" role="tab"></button>
-        <button type="button" class="ddp-tab" data-tab="specs" data-i18n="tab_specs" role="tab"></button>
-        <button type="button" class="ddp-tab" data-tab="clinical" data-i18n="tab_clinical" role="tab"></button>
-        <button type="button" class="ddp-tab tab-safety" data-tab="safety" data-i18n="tab_safety" role="tab"></button>
-        <button type="button" class="ddp-tab" data-tab="downloads" data-i18n="tab_downloads" role="tab"></button>
-        <button type="button" class="ddp-tab" data-tab="inquiry" data-i18n="tab_inquiry" role="tab"></button>
+      <div id="productTabList" class="ddp-modal-tabs shrink-0 min-h-[44px] flex items-center gap-1 px-3 sm:px-6 border-b border-[#E2E8F0] bg-white overflow-x-auto flex-nowrap" role="tablist" aria-label="بخش‌های اطلاعات دارو">
+        <button id="tabBtn-overview" type="button" class="ddp-tab active" data-tab="overview" data-i18n="tab_overview" role="tab" aria-selected="true" aria-controls="tab-overview" tabindex="0"></button>
+        <button id="tabBtn-specs" type="button" class="ddp-tab" data-tab="specs" data-i18n="tab_specs" role="tab" aria-selected="false" aria-controls="tab-specs" tabindex="-1"></button>
+        <button id="tabBtn-clinical" type="button" class="ddp-tab" data-tab="clinical" data-i18n="tab_clinical" role="tab" aria-selected="false" aria-controls="tab-clinical" tabindex="-1"></button>
+        <button id="tabBtn-safety" type="button" class="ddp-tab tab-safety" data-tab="safety" data-i18n="tab_safety" role="tab" aria-selected="false" aria-controls="tab-safety" tabindex="-1"></button>
+        <button id="tabBtn-inquiry" type="button" class="ddp-tab" data-tab="inquiry" data-i18n="tab_inquiry" role="tab" aria-selected="false" aria-controls="tab-inquiry" tabindex="-1"></button>
       </div>
 
       <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5">
-        <div id="tab-overview" class="tab-panel grid md:grid-cols-12 gap-6 items-start">
+        <div id="tab-overview" class="tab-panel grid md:grid-cols-12 gap-6 items-start" role="tabpanel" aria-labelledby="tabBtn-overview" tabindex="0">
           <div class="md:col-span-4 rounded-xl border border-[#E2E8F0] bg-[#F4F7FA] p-4 flex items-center justify-center aspect-square">
-            <img id="modalImage" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20320%20220'%3E%3Crect%20width%3D'320'%20height%3D'220'%20fill%3D'%23F4F7FA'%2F%3E%3C%2Fsvg%3E" alt="پیش‌نمایش تصویر محصول شرکت داروسازی دارو درمان پارس (DDP)" class="max-h-full max-w-full object-contain" />
+            <img id="modalImage" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20320%20220'%3E%3Crect%20width%3D'320'%20height%3D'220'%20fill%3D'%23F4F7FA'%2F%3E%3C%2Fsvg%3E" alt="پیش‌نمایش تصویر محصول شرکت داروسازی دارو درمان پارس (DDP)" width="320" height="320" class="max-h-full max-w-full object-contain" />
           </div>
           <div class="md:col-span-8 space-y-4">
             <p id="modalSummary" class="text-sm leading-7 text-[#0F172A]"></p>
-            <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div class="p-3 rounded-lg bg-[#F4F7FA] border border-[#E2E8F0]">
                 <div class="text-[#475569]" data-i18n="lbl_form"></div>
                 <div id="modalQuickForm" class="font-bold text-[#0A2540] mt-1"></div>
               </div>
               <div class="p-3 rounded-lg bg-[#F4F7FA] border border-[#E2E8F0]">
                 <div class="text-[#475569]" data-i18n="lbl_dose"></div>
-                <div id="modalQuickDose" class="font-bold text-[#0A2540] mt-1 font-latin"></div>
+                <div id="modalQuickDose" class="font-bold text-[#0A2540] mt-1.5 flex flex-wrap gap-1.5"></div>
               </div>
             </div>
-            <div id="modalReviewNote" class="hidden p-3.5 rounded-lg bg-[#FFFBEB] border border-[#F59E0B] text-xs text-[#92400E] leading-relaxed"></div>
+            <div class="p-3 rounded-lg bg-[#F4F7FA] border border-dashed border-[#CBD5E1] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
+              <span data-i18n="dl_leaflet_d"></span>
+              <div class="flex items-center gap-3 shrink-0">
+                <a id="modalLiveUrl" href="#" target="_blank" rel="noopener noreferrer" class="font-bold text-[#0052CC] hover:underline" data-i18n="dl_live_short"></a>
+                <button id="modalRequestLeafletBtn" type="button" class="font-bold text-[#0F766E] hover:underline" data-i18n="dl_request_btn"></button>
+              </div>
+            </div>
           </div>
         </div>
-        <div id="tab-specs" class="tab-panel hidden">
+        <div id="tab-specs" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabBtn-specs" tabindex="0">
           <div class="border border-[#E2E8F0] rounded-xl overflow-x-auto">
             <table class="w-full text-sm"><tbody id="modalSpecsTable" class="divide-y divide-[#E2E8F0]"></tbody></table>
           </div>
         </div>
-        <div id="tab-clinical" class="tab-panel hidden space-y-4">
+        <div id="tab-clinical" class="tab-panel hidden space-y-4" role="tabpanel" aria-labelledby="tabBtn-clinical" tabindex="0">
           <div class="p-4 rounded-xl bg-[#F4F7FA] border border-[#E2E8F0]">
             <h3 class="font-bold text-sm text-[#0A2540] mb-2" data-i18n="clinical_heading"></h3>
             <p id="modalClinicalText" class="text-sm leading-7 text-[#334155]"></p>
           </div>
           <div class="p-4 rounded-xl bg-[#E6F0FF] border border-[#BFDBFE] text-xs text-[#1E3A8A] leading-relaxed" data-i18n="clinical_disclaimer"></div>
         </div>
-        <div id="tab-safety" class="tab-panel hidden space-y-4">
-          <div class="safety-bar p-4 sm:p-5">
-            <div class="flex items-center gap-2 text-[#B91C1C] font-bold text-sm mb-2">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+        <div id="tab-safety" class="tab-panel hidden space-y-4" role="tabpanel" aria-labelledby="tabBtn-safety" tabindex="0">
+          <div class="safety-bar p-4 sm:p-5 space-y-3">
+            <div class="flex items-center gap-2 text-[#B91C1C] font-bold text-sm">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
               <span data-i18n="safety_heading"></span>
             </div>
-            <p class="text-sm text-[#7F1D1D] leading-7" data-i18n="safety_body"></p>
-            <div class="mt-4">
+            <p id="modalSafetyBody" class="text-sm text-[#7F1D1D] leading-7" data-i18n="safety_body"></p>
+            <div id="modalSafetyHighAlert" class="hidden p-3 rounded-lg bg-white/80 border border-[#FCA5A5] text-xs text-[#991B1B] font-semibold leading-6"></div>
+            <div class="pt-1 flex flex-wrap gap-2">
               <a id="modalSafetyAdrLink" href="#/page/adr" class="btn-safety inline-flex items-center gap-2 px-4 py-2 text-xs" data-i18n="safety_btn"></a>
+              <a href="https://adr.ttac.ir" target="_blank" rel="noopener noreferrer" class="btn-outline inline-flex items-center gap-1.5 px-3.5 py-2 text-xs border-[#FCA5A5] text-[#991B1B]" data-i18n="adr_national_short"></a>
             </div>
           </div>
         </div>
-        <div id="tab-downloads" class="tab-panel hidden space-y-3">
-          <a id="modalLiveUrl" href="#" target="_blank" rel="noopener noreferrer" class="ddp-card p-4 flex items-center justify-between gap-4 hover:border-[#0052CC]">
-            <div>
-              <div class="font-bold text-sm text-[#0A2540]" data-i18n="dl_live_t"></div>
-              <div class="text-xs text-[#475569] mt-0.5" data-i18n="dl_live_d"></div>
-            </div>
-            <span class="text-xs font-semibold text-[#0052CC] shrink-0" data-i18n="dl_open"></span>
-          </a>
-          <div class="p-4 rounded-xl border border-dashed border-[#CBD5E1] bg-[#F4F7FA] flex items-center justify-between gap-4">
-            <div>
-              <div class="font-semibold text-sm text-[#334155]" data-i18n="dl_leaflet_t"></div>
-              <div id="modalLeafletStatus" class="text-xs text-[#475569] mt-0.5" data-i18n="dl_leaflet_d"></div>
-            </div>
-          </div>
-        </div>
-        <div id="tab-inquiry" class="tab-panel hidden">
+        <div id="tab-inquiry" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabBtn-inquiry" tabindex="0">
+          <div class="mb-4 p-3 rounded-lg bg-[#FFFBEB] border border-[#F59E0B] text-xs text-[#92400E] leading-relaxed" data-i18n="form_demo_banner"></div>
           <form id="scientificInquiryForm" class="space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
@@ -561,9 +546,9 @@
               <textarea id="inqMsg" name="message" rows="3" required maxlength="1000" class="ddp-input w-full px-3 py-2"></textarea>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <button type="submit" class="btn-primary px-5 py-2.5 text-sm" data-i18n="form_submit"></button>
-              <span id="inquiryFeedback" class="text-xs font-semibold text-[#0F766E]" role="status"></span>
+              <button type="submit" class="btn-primary px-5 py-2.5 text-sm" data-i18n="form_submit_demo"></button>
             </div>
+            <div id="inquiryFeedback" class="hidden form-demo-warning" role="status"></div>
           </form>
         </div>
       </div>
@@ -584,11 +569,12 @@
     <div class="ddp-modal-panel w-full max-w-lg overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b border-[#E2E8F0] bg-[#F4F7FA]">
         <h2 id="partnerModalTitle" class="font-extrabold text-[#0A2540]" data-i18n="part_modal_title"></h2>
-        <button id="closePartnerModal" type="button" class="p-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[#475569]" aria-label="بستن پنجره" data-tooltip="بستن پنجره">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button id="closePartnerModal" type="button" class="p-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[#475569]" aria-label="بستن پنجره">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <form id="partnerForm" class="p-5 space-y-4">
+        <div class="p-3 rounded-lg bg-[#FFFBEB] border border-[#F59E0B] text-xs text-[#92400E] leading-relaxed" data-i18n="form_demo_banner"></div>
         <div>
           <label for="partOrg" class="block text-xs font-semibold text-[#475569] mb-1" data-i18n="part_org"></label>
           <input id="partOrg" name="organization" type="text" required maxlength="120" class="ddp-input w-full px-3 py-2" />
@@ -620,9 +606,9 @@
           <textarea id="partMsg" name="message" rows="3" required maxlength="1000" class="ddp-input w-full px-3 py-2"></textarea>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <button type="submit" class="btn-primary px-5 py-2.5 text-sm" data-i18n="form_submit"></button>
-          <span id="partnerFeedback" class="text-xs font-semibold text-[#0F766E]" role="status"></span>
+          <button type="submit" class="btn-primary px-5 py-2.5 text-sm" data-i18n="form_submit_demo"></button>
         </div>
+        <div id="partnerFeedback" class="hidden form-demo-warning" role="status"></div>
       </form>
     </div>
   </div>

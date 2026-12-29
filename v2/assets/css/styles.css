@@ -4,6 +4,23 @@
  *             Roche (sticky split-screen scrollytelling), Pfizer (instant trust & safety access).
  */
 
+/* Self-hosted Vazirmatn Font (Local woff2 — fast loading inside Iran) */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Core Brand & Contrast Banding Tokens */
   --ddp-abyss: #06182b;         /* Deep cinematic dark band (Hero, R&D, Footer) */
@@ -33,7 +50,7 @@
 
   /* Typography */
   --font-fa: "Vazirmatn", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-en: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-en: system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
 
   /* Radii & Shadows */
   --radius-sm: 0.5rem;
@@ -767,21 +784,76 @@ html[dir="ltr"] [data-tooltip].tooltip-center:focus-visible::before {
 }
 
 .scrolly-dot-btn {
-  height: 6px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.22);
-  transition: width 0.25s ease, background-color 0.25s ease;
-  width: 24px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 3px;
+  background: transparent;
   cursor: pointer;
 }
 
-.scrolly-dot-btn.is-active {
-  width: 48px;
+.scrolly-dot-btn::before {
+  content: "";
+  display: block;
+  height: 6px;
+  width: 22px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.25);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.scrolly-dot-btn.is-active::before {
+  width: 44px;
   background: #14b8a6;
 }
 
-.scrolly-dot-btn.is-active.is-safety {
+.scrolly-dot-btn.is-active.is-safety::before {
   background: #ef4444;
+}
+
+.ddp-modal-tabs {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ddp-modal-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ddp-dose-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.45rem;
+  border-radius: 0.4rem;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0f172a;
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+.form-demo-warning {
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.65rem;
+  background-color: #fffbeb;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.adr-step-chip:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
 }
 
 /* ============================================================
