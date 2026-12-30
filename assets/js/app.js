@@ -1279,7 +1279,7 @@
           </svg>
         </div>
         <div>
-          <h3 class="font-extrabold text-base text-[#0A2540] group-hover:text-[#0052CC] transition-colors">${esc(t("path_hcp_title"))}</h3>
+          <h2 class="font-extrabold text-base text-[#0A2540] group-hover:text-[#0052CC] transition-colors">${esc(t("path_hcp_title"))}</h2>
           <p class="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">${esc(t("path_hcp_desc"))}</p>
         </div>
       </a>
@@ -1291,7 +1291,7 @@
           </svg>
         </div>
         <div>
-          <h3 class="font-extrabold text-base text-[#0A2540] group-hover:text-[#B91C1C] transition-colors">${esc(t("path_patient_title"))}</h3>
+          <h2 class="font-extrabold text-base text-[#0A2540] group-hover:text-[#B91C1C] transition-colors">${esc(t("path_patient_title"))}</h2>
           <p class="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">${esc(t("path_patient_desc"))}</p>
         </div>
       </a>
@@ -1304,7 +1304,7 @@
           </svg>
         </div>
         <div>
-          <h3 class="font-extrabold text-base text-[#0A2540] group-hover:text-[#0F766E] transition-colors">${esc(t("path_partner_title"))}</h3>
+          <h2 class="font-extrabold text-base text-[#0A2540] group-hover:text-[#0F766E] transition-colors">${esc(t("path_partner_title"))}</h2>
           <p class="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">${esc(t("path_partner_desc"))}</p>
         </div>
       </a>`;
@@ -2148,21 +2148,29 @@
 
   function openHistoryModal() {
     const about = STATIC.about || {};
-    const items = currentLang === "en" ? (EN.about.timeline || []) : (about.timeline || []);
+    const faItems = about.timeline || [];
+    const items = currentLang === "en" ? (EN.about.timeline || []) : faItems;
+    const mgmtLabel = currentLang === "fa" ? "نیازمند بازبینی مدیریت" : "Pending Management Review";
     openReader({
       badges: `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full badge-teal">${esc(t("about_timeline_t"))}</span>`,
       title: `${currentLang === "en" ? EN.about.title : (about.title || t("nav_about"))} — ${t("about_timeline_t")}`,
       bodyHtml: `
         <div class="modal-timeline-spine">
-          ${items.map((it) => `
-            <div class="modal-tl-item p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
-              <span class="modal-tl-dot"></span>
+          ${items.map((it, idx) => {
+            const rawFa = faItems[idx] || {};
+            const needsRev = Boolean(it.needs_management_review || rawFa.needs_management_review);
+            const revNote = rawFa.review_note || "";
+            return `
+            <div class="modal-tl-item p-4 rounded-xl border ${needsRev ? "border-[#FDBA74] bg-[#FFF7ED]" : "border-[#E2E8F0] bg-[#F8FAFC]"}">
+              <span class="modal-tl-dot ${needsRev ? "is-review" : ""}"></span>
               <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full text-white bg-[#0A2540]">${esc(it.year)}</span>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full text-white ${needsRev ? "bg-[#C2410C]" : "bg-[#0A2540]"}">${esc(it.year)}</span>
                 <span class="text-sm font-bold text-[#0A2540]">${esc(currentLang === "en" ? it.title : (TIMELINE_TITLES_FA[it.year] || ""))}</span>
+                ${needsRev ? `<span class="badge-mgmt" title="${esc(revNote || mgmtLabel)}"><span class="w-1.5 h-1.5 rounded-full bg-[#C2410C] shrink-0"></span>${esc(mgmtLabel)}</span>` : ""}
               </div>
               <p class="text-xs sm:text-sm leading-7 text-[#334155]">${esc(it.text)}</p>
-            </div>`).join("")}
+            </div>`;
+          }).join("")}
         </div>`,
       footerHtml: `<a href="#/page/about" class="text-xs font-bold text-[#0052CC] hover:underline">${esc(t("about_full_btn"))}</a>`
     });
@@ -2576,6 +2584,7 @@
     document.documentElement.dir = currentLang === "en" ? "ltr" : "rtl";
     document.title = t("page_title");
     els.langToggle.textContent = currentLang === "fa" ? "EN" : "فارسی";
+    els.langToggle.setAttribute("aria-label", currentLang === "fa" ? "EN — تغییر زبان سایت" : "فارسی — Switch Language");
     els.search.placeholder = t("search_placeholder");
     setMetaDescription(currentLang === "en" ? EN.meta.home_meta_description : (META.home_meta_description || ""));
 

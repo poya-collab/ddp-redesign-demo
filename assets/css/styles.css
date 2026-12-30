@@ -811,17 +811,27 @@ html[dir="ltr"] [data-tooltip].tooltip-center:focus-visible::before {
 
 .scrolly-step {
   border-radius: var(--radius-xl);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 41, 70, 0.72);
   padding: 1.75rem;
-  transition: border-color 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease, opacity 0.28s ease;
-  opacity: 0.64;
+  transition: border-color 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+  opacity: 1;
   cursor: pointer;
 }
 
 .scrolly-step:hover {
-  opacity: 0.9;
-  border-color: rgba(94, 234, 212, 0.4);
+  background: rgba(18, 50, 84, 0.88);
+  border-color: rgba(94, 234, 212, 0.48);
+}
+
+.scrolly-step .btn-primary {
+  background-color: #0052cc;
+  color: #ffffff;
+}
+
+.scrolly-step .btn-safety {
+  background-color: #b91c1c;
+  color: #ffffff;
 }
 
 .scrolly-step.is-active {
