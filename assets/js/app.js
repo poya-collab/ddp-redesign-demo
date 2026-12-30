@@ -331,7 +331,7 @@
       footer_about_note: "تولیدکننده داروهای تخصصی شیمیایی و گیاهی، زیرمجموعه گروه دارویی اوین.",
       tab_overview: "نمای کلی",
       tab_specs: "مشخصات فنی",
-      tab_clinical: "اطلاعات بالینی",
+      tab_clinical: "خلاصه اطلاعات علمی",
       tab_safety: "اطلاعات ایمنی",
       tab_inquiry: "درخواست اطلاعات علمی",
       lbl_generic: "نام ژنریک",
@@ -340,7 +340,9 @@
       lbl_form: "شکل دارویی",
       lbl_dose: "دوز",
       lbl_class: "دسته دارویی",
-      missing_public: "در حال تکمیل",
+      lbl_review_status: "وضعیت تأیید علمی",
+      pending_scientific: "در انتظار تأیید علمی",
+      missing_public: "در انتظار تأیید علمی",
       view_details: "مشاهده جزئیات",
       read_full: "مطالعه متن کامل ←",
       samples_heading: "نمونه محصولات این حوزه:",
@@ -370,6 +372,7 @@
       adr_genders: ["نامشخص", "زن", "مرد"],
       adr_pregnancy: ["نامشخص / غیرمرتبط", "باردار", "شیرده", "هیچ‌کدام"],
       adr_routes: ["خوراکی", "زیرزبانی", "تزریقی", "موضعی", "استنشاقی", "سایر"],
+      adr_select_placeholder: "— انتخاب کنید —",
       adr_seriousness: ["غیرجدی", "جدی — بستری یا طولانی‌شدن بستری", "جدی — تهدیدکننده حیات", "جدی — ناتوانی یا آسیب ماندگار", "جدی — فوت", "جدی — ناهنجاری مادرزادی", "جدی — سایر موارد با اهمیت پزشکی"],
       adr_outcomes: ["در حال بهبود", "بهبودی کامل", "بهبود با عارضه ماندگار", "نیازمند مراجعه یا بستری", "بدون تغییر", "فوت", "نامشخص"],
       adr_lbl: {
@@ -383,9 +386,10 @@
         sumReporter: "گزارشگر:", sumContact: "تماس:", sumPatient: "بیمار:", sumDrug: "داروی مشکوک:", sumSerious: "شدت / جدی‌بودن:", sumOutcome: "سرانجام عارضه:", sumDesc: "شرح عارضه:"
       },
       adr_err_1: "نام، نام خانوادگی و شماره تماس گزارشگر را وارد کنید.",
-      adr_err_2: "سن معتبر بیمار (۰ تا ۱۲۵) را وارد کنید.",
+      adr_err_2: (unit, maxVal) => `سن معتبر بیمار (۰ تا ${toFaDigits(maxVal)} ${unit}) را وارد کنید.`,
       adr_err_3: "نام داروی مشکوک را انتخاب یا وارد کنید.",
       adr_err_4: "شرح عارضه مشاهده‌شده را وارد کنید.",
+      adr_err_seriousness: "لطفاً جدی‌بودن عارضه را انتخاب کنید.",
       adr_err_consent: "برای نمایش خلاصه پیش‌نمایش، گزینه تأیید مطالعه اطلاعیه محرمانگی را علامت بزنید.",
       adr_confirm_discard: "اطلاعات واردشده در فرم پیش‌نمایش پاک می‌شود. آیا مایل به بستن هستید؟",
       clinical_heading: "خلاصه اطلاعات علمی و رده درمانی",
@@ -537,7 +541,7 @@
       footer_about_note: "Specialty chemical and herbal pharmaceutical manufacturer, Avin Darou Group.",
       tab_overview: "Overview",
       tab_specs: "Specifications",
-      tab_clinical: "Clinical Info",
+      tab_clinical: "Scientific Summary",
       tab_safety: "Safety Info",
       tab_inquiry: "Scientific Inquiry",
       lbl_generic: "Generic Name",
@@ -546,7 +550,9 @@
       lbl_form: "Dosage Form",
       lbl_dose: "Strength",
       lbl_class: "Drug Class",
-      missing_public: "Pending Update",
+      lbl_review_status: "Scientific Review Status",
+      pending_scientific: "Pending Scientific Approval",
+      missing_public: "Pending Scientific Approval",
       view_details: "View Details",
       read_full: "Read Full Article →",
       samples_heading: "Sample products in this area:",
@@ -576,6 +582,7 @@
       adr_genders: ["Unspecified", "Female", "Male"],
       adr_pregnancy: ["Unknown / N/A", "Pregnant", "Breastfeeding", "Neither"],
       adr_routes: ["Oral", "Sublingual", "Injection", "Topical", "Inhalation", "Other"],
+      adr_select_placeholder: "— Select —",
       adr_seriousness: ["Non-serious", "Serious — Hospitalization", "Serious — Life-threatening", "Serious — Persistent disability", "Serious — Fatal", "Serious — Congenital anomaly", "Serious — Other medically important"],
       adr_outcomes: ["Recovering", "Recovered completely", "Recovered with sequelae", "Hospitalization required", "Not recovered", "Fatal", "Unknown"],
       adr_lbl: {
@@ -589,9 +596,10 @@
         sumReporter: "Reporter:", sumContact: "Contact:", sumPatient: "Patient:", sumDrug: "Suspected Drug:", sumSerious: "Seriousness:", sumOutcome: "Outcome:", sumDesc: "Event Description:"
       },
       adr_err_1: "Enter the reporter's first name, last name, and phone number.",
-      adr_err_2: "Enter a valid patient age (0 to 125).",
+      adr_err_2: (unit, maxVal) => `Enter a valid patient age (0 to ${maxVal} ${unit}).`,
       adr_err_3: "Select or enter the suspected medicine.",
       adr_err_4: "Enter a description of the adverse event.",
+      adr_err_seriousness: "Please select the seriousness of the adverse event.",
       adr_err_consent: "Check the privacy acknowledgment box to view the preview summary.",
       adr_confirm_discard: "Entered preview data will be cleared. Close this window?",
       clinical_heading: "Scientific Summary & Drug Class",
@@ -705,7 +713,7 @@
         patient_age: "", patient_age_unit: t("adr_age_units")[0], patient_gender: t("adr_genders")[0], patient_pregnancy: t("adr_pregnancy")[0], patient_history: "",
         drug_name: preselect || "", drug_other: "", drug_dose: "", drug_route: t("adr_routes")[0], drug_indication: "",
         drug_batch: "", drug_start: "", drug_stop: "", drug_concurrent: "",
-        adr_desc: "", adr_start: "", adr_seriousness: t("adr_seriousness")[0], adr_outcome: t("adr_outcomes")[0], adr_treatment: "", adr_consent: false
+        adr_desc: "", adr_start: "", adr_seriousness: "", adr_outcome: t("adr_outcomes")[0], adr_treatment: "", adr_consent: false
       }
     };
   }
@@ -933,15 +941,40 @@
     return true;
   }
 
-  function closeAllModals() {
+  function getAgeMax(unit) {
+    const u = String(unit || "");
+    if (u === "ماه" || u === "Months") return 1500;
+    if (u === "روز" || u === "Days") return 45000;
+    return 125;
+  }
+
+  function isValidPatientAge(ageVal, unit) {
+    if (ageVal === "" || ageVal === null || ageVal === undefined) return false;
+    const n = Number(ageVal);
+    return Number.isFinite(n) && n >= 0 && n <= getAgeMax(unit);
+  }
+
+  function resetAllFilters(keepArea = "") {
+    els.search.value = "";
+    els.filterArea.value = keepArea;
+    els.filterActive.value = "";
+    els.filterForm.value = "";
+    els.filterDose.value = "";
+    visibleLimit = PAGE_SIZE;
+    applyFilters();
+  }
+
+  function closeAllModals(askAdrConfirm = false) {
     const wasAdrOpen = !els.readerModal.classList.contains("hidden") && Boolean(document.getElementById("adrWizardRoot"));
-    if (wasAdrOpen) clearAdrPiiIfDoneOrDiscard(false);
+    if (wasAdrOpen && !clearAdrPiiIfDoneOrDiscard(askAdrConfirm)) return false;
     els.productModal.classList.add("hidden");
     els.readerModal.classList.add("hidden");
     els.partnerModal.classList.add("hidden");
+    document.getElementById("readerBody").innerHTML = "";
     closeMegaMenus();
     closeMobileMenu();
     syncBodyLockAndRestore();
+    return true;
   }
 
   /* 1. Reading Progress Bar */
@@ -974,7 +1007,7 @@
     if (heroCanvasObserver) heroCanvasObserver.disconnect();
 
     const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let width = 0, height = 0, dpr = 1, lastResizeWidth = 0, nodes = [];
+    let width = 0, height = 0, dpr = 1, lastResizeWidth = 0, lastResizeHeight = 0, nodes = [];
 
     const seedNodes = () => {
       const count = width < 640 ? 18 : 42;
@@ -989,13 +1022,17 @@
       const rect = canvas.parentElement.getBoundingClientRect();
       const nextW = Math.max(300, Math.round(rect.width));
       const nextH = Math.max(300, Math.round(rect.height));
-      if (!forceSeed && Math.abs(nextW - lastResizeWidth) < 2) return;
-      width = nextW; height = nextH; lastResizeWidth = nextW;
+      const wChanged = Math.abs(nextW - lastResizeWidth) >= 2;
+      const hChanged = Math.abs(nextH - lastResizeHeight) >= 2;
+      if (!forceSeed && !wChanged && !hChanged) return false;
+      width = nextW; height = nextH; lastResizeWidth = nextW; lastResizeHeight = nextH;
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      seedNodes();
+      if (forceSeed || wChanged || !nodes.length) seedNodes();
+      else nodes.forEach((n) => { if (n.y > height) n.y = height - 4; if (n.x > width) n.x = width - 4; });
+      return true;
     };
 
     const drawFrame = (advance) => {
@@ -1024,9 +1061,7 @@
 
     resize(true); drawFrame(false);
     window.addEventListener("resize", () => {
-      const prevW = lastResizeWidth;
-      resize(false);
-      if (Math.abs(lastResizeWidth - prevW) >= 2) drawFrame(false);
+      if (resize(false)) drawFrame(false);
     }, { passive: true });
 
     if (prefersReduced || window.innerWidth < 640) return;
@@ -1113,10 +1148,9 @@
         const area = btn.getAttribute("data-mega-area");
         closeMegaMenus(); hideGalleryRouteView();
         if (location.hash.startsWith("#/")) history.pushState(null, "", "#products-archive");
-        els.filterArea.value = area;
         selectedBentoArea = area;
-        visibleLimit = PAGE_SIZE;
-        applyFilters(); renderBentoAreas();
+        resetAllFilters(area);
+        renderBentoAreas();
         document.getElementById("products-archive").scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
@@ -1124,9 +1158,7 @@
     els.megaProductsPanel.querySelector("[data-mega-all]")?.addEventListener("click", () => {
       closeMegaMenus(); hideGalleryRouteView();
       if (location.hash.startsWith("#/")) history.pushState(null, "", "#products-archive");
-      els.filterArea.value = "";
-      visibleLimit = PAGE_SIZE;
-      applyFilters();
+      resetAllFilters("");
       document.getElementById("products-archive").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
@@ -1471,9 +1503,7 @@
 
     attachFallbacks(panel);
     document.getElementById("bentoFilterArchiveBtn")?.addEventListener("click", () => {
-      els.filterArea.value = meta.name;
-      visibleLimit = PAGE_SIZE;
-      applyFilters();
+      resetAllFilters(meta.name);
       document.getElementById("products-archive").scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
@@ -1718,6 +1748,7 @@
       <a href="#/products/${encodeURIComponent(p.slug)}" class="ddp-card ddp-card-interactive overflow-hidden flex flex-col">
         <div class="product-thumb relative">
           <img src="${esc(safeImgSrc(p.featured_image, fb))}" alt="${esc(`${pName(p)} (${actText})`)}" width="320" height="240" loading="lazy" data-fallback="${esc(fb)}" />
+          ${p.needs_scientific_review ? `<span class="badge-review absolute top-2.5 end-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#92400E] shrink-0"></span>${esc(t("pending_scientific"))}</span>` : ""}
         </div>
         <div class="p-4 flex flex-col flex-1">
           <span class="text-[11px] font-semibold text-[#0052CC] truncate mb-1">${esc(pAreaLabel(f.therapeutic_area))}</span>
@@ -2228,9 +2259,10 @@
 
   function validateAdrAllSteps(d) {
     if (!d.reporter_first || !d.reporter_last || !d.reporter_mobile) return { step: 1, msg: t("adr_err_1") };
-    if (!d.patient_age || Number(d.patient_age) < 0 || Number(d.patient_age) > 125) return { step: 2, msg: t("adr_err_2") };
+    if (!isValidPatientAge(d.patient_age, d.patient_age_unit)) return { step: 2, msg: t("adr_err_2")(d.patient_age_unit, getAgeMax(d.patient_age_unit)) };
     if (!d.drug_name || (d.drug_name === "__other__" && !d.drug_other)) return { step: 3, msg: t("adr_err_3") };
     if (!d.adr_desc) return { step: 4, msg: t("adr_err_4") };
+    if (!d.adr_seriousness) return { step: 4, msg: t("adr_err_seriousness") };
     if (!d.adr_consent) return { step: 4, msg: t("adr_err_consent") };
     return null;
   }
@@ -2303,7 +2335,7 @@
       </div>`;
     } else if (s === 2) {
       fieldsHtml = `<div class="grid sm:grid-cols-2 gap-3">
-        <div><label for="adrAge" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.age)} <span class="text-[#B91C1C]">*</span></label><div class="flex gap-2"><input id="adrAge" name="patient_age" type="number" min="0" max="125" value="${esc(d.patient_age)}" class="ddp-input w-full px-3 py-2 font-latin" placeholder="45" /><select id="adrAgeUnit" name="patient_age_unit" class="ddp-select w-28 px-2 py-2" aria-label="${esc(L.ageUnit)}">${t("adr_age_units").map((u) => `<option value="${esc(u)}" ${d.patient_age_unit === u ? "selected" : ""}>${esc(u)}</option>`).join("")}</select></div></div>
+        <div><label for="adrAge" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.age)} <span class="text-[#B91C1C]">*</span></label><div class="flex gap-2"><input id="adrAge" name="patient_age" type="number" min="0" max="${getAgeMax(d.patient_age_unit)}" value="${esc(d.patient_age)}" class="ddp-input w-full px-3 py-2 font-latin" placeholder="45" /><select id="adrAgeUnit" name="patient_age_unit" class="ddp-select w-28 px-2 py-2" aria-label="${esc(L.ageUnit)}">${t("adr_age_units").map((u) => `<option value="${esc(u)}" ${d.patient_age_unit === u ? "selected" : ""}>${esc(u)}</option>`).join("")}</select></div></div>
         <div><label for="adrGender" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.gender)}</label><select id="adrGender" name="patient_gender" class="ddp-select w-full px-3 py-2">${t("adr_genders").map((g) => `<option value="${esc(g)}" ${d.patient_gender === g ? "selected" : ""}>${esc(g)}</option>`).join("")}</select></div>
         <div class="sm:col-span-2"><label for="adrPregnancy" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.preg)}</label><select id="adrPregnancy" name="patient_pregnancy" class="ddp-select w-full px-3 py-2">${t("adr_pregnancy").map((o) => `<option value="${esc(o)}" ${d.patient_pregnancy === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></div>
         <div class="sm:col-span-2"><label for="adrHistory" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.history)}</label><textarea id="adrHistory" name="patient_history" rows="2" maxlength="500" class="ddp-input w-full px-3 py-2">${esc(d.patient_history)}</textarea></div>
@@ -2313,7 +2345,7 @@
       fieldsHtml = `<div class="grid sm:grid-cols-2 gap-3">
         <div class="sm:col-span-2"><label for="adrDrug" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.drug)} <span class="text-[#B91C1C]">*</span></label><select id="adrDrug" name="drug_name" class="ddp-select w-full px-3 py-2"><option value="">${esc(L.drugPlaceholder)}</option>${sortedOpts.map((nm) => `<option value="${esc(nm)}" ${d.drug_name === nm ? "selected" : ""}>${esc(nm)}</option>`).join("")}<option value="__other__" ${d.drug_name === "__other__" ? "selected" : ""}>${esc(L.drugOptOther)}</option></select></div>
         <div id="adrDrugOtherWrap" class="${d.drug_name === "__other__" ? "" : "hidden"} sm:col-span-2"><label for="adrDrugOther" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.drugOther)}</label><input id="adrDrugOther" name="drug_other" type="text" maxlength="100" value="${esc(d.drug_other)}" class="ddp-input w-full px-3 py-2" /></div>
-        <div><label for="adrDose" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.dose)}</label><input id="adrDose" name="drug_dose" type="text" maxlength="60" value="${esc(d.drug_dose)}" class="ddp-input w-full px-3 py-2" placeholder="${esc(L.dosePh)}" /></div>
+        <div><label for="adrDose" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.dose)}</label><input id="adrDose" name="drug_dose" type="text" dir="auto" maxlength="60" value="${esc(d.drug_dose)}" class="ddp-input w-full px-3 py-2" placeholder="${esc(L.dosePh)}" /></div>
         <div><label for="adrRoute" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.route)}</label><select id="adrRoute" name="drug_route" class="ddp-select w-full px-3 py-2">${t("adr_routes").map((r) => `<option value="${esc(r)}" ${d.drug_route === r ? "selected" : ""}>${esc(r)}</option>`).join("")}</select></div>
         <div class="sm:col-span-2"><label for="adrIndication" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.indication)}</label><input id="adrIndication" name="drug_indication" type="text" maxlength="120" value="${esc(d.drug_indication)}" class="ddp-input w-full px-3 py-2" placeholder="${esc(L.indicationPh)}" /></div>
         <div><label for="adrDrugStart" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.drugStart)}</label><input id="adrDrugStart" name="drug_start" type="text" maxlength="30" value="${esc(d.drug_start)}" class="ddp-input w-full px-3 py-2" /></div>
@@ -2325,7 +2357,7 @@
       fieldsHtml = `<div class="grid sm:grid-cols-2 gap-3">
         <div class="sm:col-span-2"><label for="adrDesc" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.desc)} <span class="text-[#B91C1C]">*</span></label><textarea id="adrDesc" name="adr_desc" rows="2" maxlength="1000" class="ddp-input w-full px-3 py-2">${esc(d.adr_desc)}</textarea></div>
         <div><label for="adrEventStart" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.eventStart)}</label><input id="adrEventStart" name="adr_start" type="text" maxlength="30" value="${esc(d.adr_start)}" class="ddp-input w-full px-3 py-2" /></div>
-        <div><label for="adrSeriousness" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.serious)}</label><select id="adrSeriousness" name="adr_seriousness" class="ddp-select w-full px-3 py-2">${t("adr_seriousness").map((o) => `<option value="${esc(o)}" ${d.adr_seriousness === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></div>
+        <div><label for="adrSeriousness" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.serious)} <span class="text-[#B91C1C]">*</span></label><select id="adrSeriousness" name="adr_seriousness" class="ddp-select w-full px-3 py-2"><option value="">${esc(t("adr_select_placeholder"))}</option>${t("adr_seriousness").map((o) => `<option value="${esc(o)}" ${d.adr_seriousness === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></div>
         <div><label for="adrOutcome" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.outcome)}</label><select id="adrOutcome" name="adr_outcome" class="ddp-select w-full px-3 py-2">${t("adr_outcomes").map((o) => `<option value="${esc(o)}" ${d.adr_outcome === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></div>
         <div><label for="adrTreat" class="block text-xs font-semibold text-[#334155] mb-1">${esc(L.treat)}</label><input id="adrTreat" name="adr_treatment" type="text" maxlength="300" value="${esc(d.adr_treatment)}" class="ddp-input w-full px-3 py-2" /></div>
         <label class="sm:col-span-2 flex items-start gap-2.5 p-3 rounded-lg border border-[#CBD5E1] bg-white text-xs text-[#334155] cursor-pointer leading-6">
@@ -2367,6 +2399,11 @@
       if (consent) adrWizardState.data.adr_consent = Boolean(consent.checked);
     };
 
+    const ageUnitEl = document.getElementById("adrAgeUnit");
+    const ageInputEl = document.getElementById("adrAge");
+    if (ageUnitEl && ageInputEl) {
+      ageUnitEl.addEventListener("change", () => ageInputEl.setAttribute("max", String(getAgeMax(ageUnitEl.value))));
+    }
     const drugSelect = document.getElementById("adrDrug");
     if (drugSelect) drugSelect.addEventListener("change", () => document.getElementById("adrDrugOtherWrap")?.classList.toggle("hidden", drugSelect.value !== "__other__"));
     root.querySelectorAll("[data-adr-jump]").forEach((btn) => btn.addEventListener("click", () => {
@@ -2381,7 +2418,7 @@
       e.preventDefault(); saveCurrentFields();
       const dd = adrWizardState.data;
       if (s === 1 && (!dd.reporter_first || !dd.reporter_last || !dd.reporter_mobile)) { adrWizardState.error = t("adr_err_1"); renderAdrWizardStep(); return; }
-      if (s === 2 && (!dd.patient_age || Number(dd.patient_age) < 0 || Number(dd.patient_age) > 125)) { adrWizardState.error = t("adr_err_2"); renderAdrWizardStep(); return; }
+      if (s === 2 && !isValidPatientAge(dd.patient_age, dd.patient_age_unit)) { adrWizardState.error = t("adr_err_2")(dd.patient_age_unit, getAgeMax(dd.patient_age_unit)); renderAdrWizardStep(); return; }
       if (s === 3 && (!dd.drug_name || (dd.drug_name === "__other__" && !dd.drug_other))) { adrWizardState.error = t("adr_err_3"); renderAdrWizardStep(); return; }
       if (s === 4) {
         const fail = validateAdrAllSteps(dd);
@@ -2411,6 +2448,13 @@
     document.getElementById("modalProductName").textContent = nm;
     document.getElementById("modalGenericSubtitle").textContent = `${gen !== t("missing_public") ? gen + " — " : ""}${act}`;
     document.getElementById("modalCategoryBadge").textContent = pAreaLabel(f.therapeutic_area);
+    const revBadge = document.getElementById("modalReviewBadge");
+    if (revBadge) {
+      if (p.needs_scientific_review) {
+        revBadge.textContent = t("pending_scientific");
+        revBadge.classList.remove("hidden");
+      } else revBadge.classList.add("hidden");
+    }
 
     const fb = fallbackSvg(nm);
     const modalImg = document.getElementById("modalImage");
@@ -2427,9 +2471,16 @@
       [t("lbl_class"), pClass(p)], [t("lbl_form"), pForm(f.dosage_form)]
     ];
     const doseHtml = renderDoseChips(f.dosage);
+    const reviewStatusRow = p.needs_scientific_review
+      ? `<tr><th class="w-36 sm:w-52 bg-[#F4F7FA] text-start px-4 py-3 font-semibold text-[#475569]">${esc(t("lbl_review_status"))}</th><td class="px-4 py-3 bg-[#FFFBEB] text-[#92400E] font-bold">${esc(t("pending_scientific"))}</td></tr>`
+      : "";
     document.getElementById("modalSpecsTable").innerHTML =
-      specsRows.map(([k, v]) => `<tr><th class="w-36 sm:w-52 bg-[#F4F7FA] text-start px-4 py-3 font-semibold text-[#475569]">${esc(k)}</th><td class="px-4 py-3 text-[#0F172A] font-medium ${k === t("lbl_active") && /^[A-Za-z]/.test(String(v)) ? "font-latin" : ""}">${esc(v)}</td></tr>`).join("") +
-      `<tr><th class="w-36 sm:w-52 bg-[#F4F7FA] text-start px-4 py-3 font-semibold text-[#475569]">${esc(t("lbl_dose"))}</th><td class="px-4 py-3"><div class="flex flex-wrap gap-1.5">${doseHtml}</div></td></tr>`;
+      specsRows.map(([k, v]) => {
+        const isPending = v === t("pending_scientific");
+        return `<tr><th class="w-36 sm:w-52 bg-[#F4F7FA] text-start px-4 py-3 font-semibold text-[#475569]">${esc(k)}</th><td class="px-4 py-3 ${isPending ? "text-[#92400E] font-bold bg-[#FFFBEB]" : "text-[#0F172A] font-medium"} ${k === t("lbl_active") && !isPending && /^[A-Za-z]/.test(String(v)) ? "font-latin" : ""}">${esc(v)}</td></tr>`;
+      }).join("") +
+      `<tr><th class="w-36 sm:w-52 bg-[#F4F7FA] text-start px-4 py-3 font-semibold text-[#475569]">${esc(t("lbl_dose"))}</th><td class="px-4 py-3"><div class="flex flex-wrap gap-1.5">${doseHtml}</div></td></tr>` +
+      reviewStatusRow;
 
     document.getElementById("modalClinicalText").textContent = pSummary(p);
     const highAlertBox = document.getElementById("modalSafetyHighAlert");
@@ -2475,7 +2526,10 @@
   /* Hash Router */
   function handleHashRoute() {
     const raw = location.hash || "";
-    closeAllModals();
+    if (!closeAllModals(true)) {
+      if (location.hash !== "#/page/adr") history.pushState({ modal: "adr" }, "", "#/page/adr");
+      return;
+    }
     if (!raw.startsWith("#/")) { hideGalleryRouteView(); return; }
     let decoded = "";
     try { decoded = decodeURIComponent(raw.slice(2)); }
@@ -2564,10 +2618,7 @@
   els.filterForm.addEventListener("change", () => { visibleLimit = PAGE_SIZE; applyFilters(); });
   els.filterDose.addEventListener("change", () => { visibleLimit = PAGE_SIZE; applyFilters(); });
   els.loadMoreBtn.addEventListener("click", () => { visibleLimit += PAGE_SIZE; applyFilters(); });
-  els.resetBtn.addEventListener("click", () => {
-    els.search.value = ""; els.filterArea.value = ""; els.filterActive.value = ""; els.filterForm.value = ""; els.filterDose.value = "";
-    visibleLimit = PAGE_SIZE; applyFilters();
-  });
+  els.resetBtn.addEventListener("click", () => resetAllFilters(""));
 
   els.langToggle.addEventListener("click", () => applyLanguage(currentLang === "fa" ? "en" : "fa"));
   els.mobileMenuBtn.addEventListener("click", () => {

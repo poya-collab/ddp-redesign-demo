@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- DEMO ONLY: remove noindex, nofollow on production WordPress (or guard with WP Settings -> Reading / DDP_IS_DEMO) -->
   <meta name="robots" content="noindex, nofollow" />
   <title>شرکت داروسازی دارو درمان پارس (DDP)</title>
-  <meta id="metaDescriptionTag" name="description" content="" />
+  <!-- WP: header.php -> Output server-side meta description dynamically per singular/archive/home view -->
+  <meta id="metaDescriptionTag" name="description" content="شرکت داروسازی دارو درمان پارس (DDP)، زیرمجموعه گروه دارویی اوین؛ تأمین‌کننده ۳۸ داروی تخصصی شیمیایی و گیاهی در ۱۱ حوزه درمانی با تمرکز بر کیفیت، پژوهش و ایمنی بیمار." />
 
   <!-- Official DDP Favicons -->
   <link rel="icon" href="favicon.ico" sizes="any" />
@@ -99,7 +101,7 @@
 
         <button id="headerPartnerCta" type="button" class="btn-primary hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm whitespace-nowrap" data-i18n="nav_cta"></button>
 
-        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg border border-[#E2E8F0] text-[#0A2540]" aria-label="باز کردن منوی ناوبری" aria-expanded="false">
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg border border-[#E2E8F0] text-[#0A2540]" aria-label="باز کردن منوی ناوبری" aria-expanded="false" aria-controls="mobileMenu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
@@ -431,6 +433,7 @@
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2 mb-1">
             <span id="modalCategoryBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full badge-blue"></span>
+            <span id="modalReviewBadge" class="hidden badge-review"></span>
           </div>
           <h2 id="modalProductName" class="text-xl sm:text-2xl font-extrabold text-[#0A2540]"></h2>
           <p id="modalGenericSubtitle" class="text-sm text-[#475569] mt-0.5"></p>
