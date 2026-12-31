@@ -169,23 +169,32 @@ body {
 .ddp-search-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.9rem;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  padding: 0.52rem 1rem;
   min-width: 40px;
   border-radius: 9999px;
   border: 1px solid var(--ddp-border);
   background-color: var(--ddp-surface);
   color: var(--ddp-muted);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 500;
+  line-height: 1.4;
   transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
   white-space: nowrap;
+  overflow: visible;
 }
 
 @media (min-width: 640px) {
   .ddp-search-pill {
-    min-width: 175px;
+    min-width: 210px;
   }
+}
+
+.ddp-search-pill span {
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .ddp-search-pill:hover {
@@ -341,20 +350,46 @@ body {
 }
 
 /* ============================================================
-   3. Clean Editorial Hero (Full-Bleed Real Photo)
+   3. Hero Banner Carousel (Editable Multi-Slide, Auto-Advance)
    ============================================================ */
 .ddp-hero {
   position: relative;
   min-height: 540px;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   background-color: var(--ddp-navy);
   overflow: hidden;
 }
 
 @media (max-width: 767px) {
   .ddp-hero {
-    min-height: 460px;
+    min-height: 480px;
+  }
+}
+
+.ddp-hero-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+  z-index: 1;
+}
+
+.ddp-hero-slide.is-active {
+  position: relative;
+  width: 100%;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+@media (max-width: 767px) {
+  .ddp-hero-slide {
     align-items: flex-end;
   }
 }
@@ -373,31 +408,143 @@ body {
   inset: 0;
   background: linear-gradient(
     to left,
-    rgba(7, 26, 46, 0.86) 0%,
-    rgba(7, 26, 46, 0.62) 48%,
-    rgba(7, 26, 46, 0.18) 100%
+    rgba(7, 26, 46, 0.92) 0%,
+    rgba(7, 26, 46, 0.72) 42%,
+    rgba(7, 26, 46, 0.12) 100%
+  );
+}
+
+.ddp-hero-slide-soft-teal .ddp-hero-scrim {
+  background: linear-gradient(
+    to left,
+    rgba(10, 37, 64, 0.92) 0%,
+    rgba(15, 118, 110, 0.62) 44%,
+    rgba(10, 37, 64, 0.08) 100%
   );
 }
 
 html[dir="ltr"] .ddp-hero-scrim {
   background: linear-gradient(
     to right,
-    rgba(7, 26, 46, 0.86) 0%,
-    rgba(7, 26, 46, 0.62) 48%,
-    rgba(7, 26, 46, 0.18) 100%
+    rgba(7, 26, 46, 0.88) 0%,
+    rgba(7, 26, 46, 0.64) 48%,
+    rgba(7, 26, 46, 0.16) 100%
+  );
+}
+
+html[dir="ltr"] .ddp-hero-slide-soft-teal .ddp-hero-scrim {
+  background: linear-gradient(
+    to right,
+    rgba(10, 37, 64, 0.9) 0%,
+    rgba(15, 118, 110, 0.66) 46%,
+    rgba(10, 37, 64, 0.12) 100%
   );
 }
 
 @media (max-width: 767px) {
   .ddp-hero-scrim,
-  html[dir="ltr"] .ddp-hero-scrim {
+  html[dir="ltr"] .ddp-hero-scrim,
+  .ddp-hero-slide-soft-teal .ddp-hero-scrim,
+  html[dir="ltr"] .ddp-hero-slide-soft-teal .ddp-hero-scrim {
     background: linear-gradient(
       to top,
       rgba(7, 26, 46, 0.92) 0%,
-      rgba(7, 26, 46, 0.66) 55%,
-      rgba(7, 26, 46, 0.25) 100%
+      rgba(7, 26, 46, 0.66) 56%,
+      rgba(7, 26, 46, 0.22) 100%
     );
   }
+}
+
+.ddp-hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  z-index: 15;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.ddp-hero-arrow:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.ddp-hero-prev {
+  inset-inline-start: 1rem;
+}
+
+.ddp-hero-next {
+  inset-inline-end: 1rem;
+}
+
+@media (max-width: 639px) {
+  .ddp-hero-arrow {
+    display: none;
+  }
+}
+
+.ddp-hero-dots {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  z-index: 15;
+}
+
+.ddp-hero-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.45);
+  transition: width 0.25s ease, background-color 0.25s ease;
+  cursor: pointer;
+}
+
+.ddp-hero-dot.is-active {
+  width: 28px;
+  background-color: #ffffff;
+}
+
+/* Tabular digits for smooth count-up stats */
+.ddp-stat-value {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+/* Separate LTR dose chips (P1-7a) */
+.ddp-dose-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.6rem;
+  border-radius: 9999px;
+  background-color: var(--ddp-blue-soft);
+  color: var(--ddp-blue);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid #dbeafe;
+}
+
+.ddp-footer-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #93c5fd;
 }
 
 /* ============================================================

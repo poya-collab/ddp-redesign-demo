@@ -1,6 +1,6 @@
-/* Darou Darman Pars (DDP) — Minimal Editorial Multi-Page Demo v3.0
- * Bilingual (FA/EN), RTL/LTR, zero external CDN dependency, zero hardcoded duplicate data.
- * Routes: #/ | #/products | #/products/{slug} | #/about | #/quality-rd | #/news | #/articles/{slug} | #/news/{slug} | #/contact | #/adr
+/* Darou Darman Pars (DDP) — Minimal Editorial Multi-Page Demo v3.1
+ * Editable Home Config (heroSlides, aboutSection, animated stats, rdSection) via assets/js/home_config.js
+ * Reapplies applicable P0/P1/P2/SEC/UXW fixes from DDP_Redesign_v2_Audit_Checklist.xlsx.
  */
 (function () {
   "use strict";
@@ -12,6 +12,8 @@
   const NEWS_EVENTS = Array.isArray(SITE.news_events) ? SITE.news_events : [];
   const STATIC = SITE.static_pages || {};
   const EN = window.DDP_EN || { meta: {}, areas: {}, areaDescs: {}, forms: {}, doseLabels: {}, classes: {}, products: {}, article: {}, event: {}, about: { intros: [], policy: [], mission: [], vision: [], timeline: [], depts: [] } };
+  const HOME_CFG = window.DDP_HOME_CONFIG || { heroAutoplayMs: 6500, heroSlides: [], aboutSection: { stats: [] }, rdSection: {} };
+  const REDUCED_MOTION = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   const MISSING_RAW = "نیازمند تأیید علمی";
   const AREA_ORDER = [
@@ -34,41 +36,24 @@
       nav_home: "صفحه اصلی",
       nav_products: "محصولات",
       nav_about: "درباره ما",
-      nav_rd: "کیفیت و R&D",
+      nav_rd: "کیفیت و پژوهش",
       nav_news: "اخبار",
       nav_contact: "تماس با ما",
       adr_short: "گزارش عوارض دارویی",
-      search_pill: "جست‌وجوی دارو…",
+      search_pill: "جست‌وجوی داروها",
       search_placeholder: "نام تجاری، ژنریک، ماده مؤثره یا دوز…",
-      search_no_results: "دارویی با این عبارت یافت نشد.",
-      search_view_all: "مشاهده همه نتایج در صفحه محصولات ←",
-      hero_title_1: "داروهای تخصصی شیمیایی و گیاهی",
-      hero_title_2: "با تکیه بر دانش، کیفیت و ایمنی بیمار",
-      hero_lead: "دارو درمان پارس (زیرمجموعه گروه دارویی اوین)؛ همراه کادر درمان و بیماران در ۱۱ حوزه درمانی.",
-      hero_cta_products: "محصولات",
-      hero_cta_about: "درباره ما",
-      about_kicker: "معرفی شرکت",
-      about_home_title: "تعهد به دسترسی پایدار به داروهای تخصصی",
-      about_home_p: "شرکت داروسازی دارو درمان پارس (DDP) با بیش از دو دهه فعالیت در صنعت داروی ایران، سبدی متشکل از ۳۸ داروی تخصصی شیمیایی و گیاهی را با تمرکز بر کنترل کیفیت و نیازهای بالینی عرضه می‌کند.",
-      about_home_cta: "آشنایی بیشتر با DDP ←",
-      stat_products: "داروی تخصصی",
-      stat_areas: "حوزه درمانی",
-      stat_years: "دهه سابقه فعالیت",
-      stat_years_val: "۲+",
+      search_no_results: "محصولی پیدا نشد. عبارت را تغییر دهید یا فیلترها را پاک کنید.",
+      search_view_all: "مشاهده همه نتایج در فهرست محصولات ←",
       band_kicker: "بانک دارویی DDP",
       band_title: "دسترسی سریع به ۳۸ داروی تخصصی",
       band_sub: "بر اساس نام تجاری، نام ژنریک، ماده مؤثره یا دوز جست‌وجو کنید.",
       band_btn: "مشاهده همه ۳۸ محصول",
       areas_kicker: "سبد دارویی بر اساس بیماری",
       areas_title: "۱۱ حوزه درمانی دارو درمان پارس",
-      areas_sub: "با انتخاب هر حوزه درمانی، داروهای مرتبط را داخل کادر اسکرول کنید و برای مشخصات کامل روی هر محصول بزنید.",
+      areas_sub: "برای دیدن داروهای هر حوزه، یک گزینه را انتخاب کنید و داخل کادر اسکرول کنید.",
       areas_view_full: "مشاهده صفحه این حوزه ←",
       areas_unit: "دارو",
       areas_scroll_hint: "برای مشاهده همه داروها اسکرول کنید",
-      rd_kicker: "کیفیت و تحقیق و توسعه",
-      rd_home_title: "کیفیت، از فرمولاسیون تا پایش ایمنی پس از عرضه",
-      rd_home_p: "واحدهای کنترل کیفیت و تحقیق و توسعه در دارو درمان پارس بر آزمون‌های فیزیکوشیمیایی، مطالعات پایداری و مستندسازی علمی فرآورده‌ها تمرکز دارند تا اثربخشی و ایمنی هر دارو به‌صورت پیوسته پایش شود.",
-      rd_home_cta: "مشاهده صفحه کیفیت و R&D ←",
       news_kicker: "رسانه و مجله علمی",
       news_title: "اخبار، رویدادها و مطالب علمی",
       news_all_cta: "مشاهده همه اخبار ←",
@@ -76,19 +61,17 @@
       journal_note_title: "نقش کنترل کیفیت و مطالعات پایداری در داروهای تخصصی",
       journal_note_cat: "یادداشت علمی",
       journal_note_date: "۱۴۰۴/۱۰/۲۲",
-      journal_note_summary: "آشنایی کوتاه با آزمون‌های آنالیتیک، پایش پایداری و مستندسازی علمی در تضمین کیفیت داروهای شیمیایی و گیاهی.",
+      journal_note_summary: "آشنایی کوتاه با آزمون‌های آنالیز دستگاهی، پایش پایداری و مستندسازی علمی در تضمین کیفیت داروهای شیمیایی و گیاهی.",
       footer_about: "تولیدکننده داروهای تخصصی شیمیایی و گیاهی، زیرمجموعه گروه دارویی اوین.",
       footer_links: "دسترسی سریع",
       footer_contact: "راه‌های ارتباطی",
       footer_safety: "ایمنی دارو",
-      footer_safety_p: "در صورت مشاهده هرگونه عارضه ناخواسته دارویی، موضوع را از طریق فرم یا سامانه‌های رسمی گزارش دهید.",
+      footer_safety_p: "در صورت مشاهده هرگونه عارضه ناخواسته دارویی، موضوع را از طریق راهنما یا سامانه‌های رسمی گزارش دهید.",
       footer_wa_label: "واتساپ:",
-      pending_scientific: "در انتظار تأیید علمی",
-      pending_mgmt: "نیازمند بازبینی مدیریت",
       mega_title: "حوزه‌های درمانی DDP",
       mega_all: "مشاهده همه ۳۸ محصول ←",
-      products_title: "محصولات دارویی DDP",
-      products_sub: "فهرست کامل ۳۸ داروی تخصصی شیمیایی و گیاهی در ۱۱ حوزه درمانی.",
+      products_title: "فهرست محصولات",
+      products_sub: "جست‌وجو با نام تجاری، ماده مؤثره یا دوز",
       tab_categories: "دسته‌بندی‌ها",
       tab_az: "همه موارد (الفبا)",
       tab_latest: "جدیدترین",
@@ -99,31 +82,30 @@
       filter_dose: "دوز",
       filter_reset: "پاک کردن فیلترها",
       showing_count: (n, total) => `نمایش ${fmtNum(n)} از ${fmtNum(total)} محصول`,
-      back_products: "← بازگشت به همه محصولات",
+      back_products: "← بازگشت به فهرست محصولات",
       lbl_generic: "نام ژنریک",
       lbl_active: "ماده مؤثره",
       lbl_area: "حوزه درمانی",
       lbl_class: "دسته دارویی",
       lbl_form: "شکل دارویی",
       lbl_dose: "دوز",
-      lbl_review: "وضعیت تأیید علمی",
       lbl_summary: "خلاصه اطلاعات علمی",
       lbl_specs: "مشخصات فنی",
       lbl_safety: "اطلاعات ایمنی و فارماکوویژیلنس",
       lbl_safety_text: "اطلاعات اختصاصی هشدارها، تداخلات و موارد منع مصرف باید از بروشور رسمی محصول یا پزشک و داروساز استعلام شود.",
       lbl_downloads: "برگه راهنما",
-      lbl_downloads_none: "فایل PDF بروشور این محصول هنوز بارگذاری نشده است.",
+      lbl_downloads_none: "برگه راهنما هنوز منتشر نشده؛ برای دریافت آن درخواست دهید.",
+      lbl_downloads_req: "درخواست برگه راهنما ←",
       lbl_inquiry_title: "درخواست اطلاعات علمی",
       lbl_adr_link: "ثبت گزارش عوارض جانبی",
       lbl_high_alert: "توجه: این فرآورده نیازمند پایش دقیق پزشک معالج و استناد به بروشور رسمی تجویز است.",
-      form_demo_note: "نسخه دمو: اطلاعات این فرم ذخیره یا ارسال نمی‌شود. برای پیگیری واقعی با 021-88610479 تماس بگیرید.",
+      form_demo_note: "این نسخه آزمایشی است و پیام شما ارسال یا ذخیره نمی‌شود. برای ارتباط واقعی با \u2066021-88610479\u2069 تماس بگیرید.",
       form_name: "نام و نام خانوادگی",
-      form_org: "نام سازمان / شرکت",
       form_phone: "شماره تماس",
       form_email: "ایمیل",
       form_msg: "شرح پیام / درخواست",
-      form_submit: "ثبت آزمایشی (دمو)",
-      form_sent_demo: "این نسخه نمایشی است؛ پیام شما ارسال نشد.",
+      form_submit: "مشاهده پیش‌نمایش (ارسال نمی‌شود)",
+      form_sent_demo: "این نسخه آزمایشی است؛ پیام شما ارسال نشده است.",
       about_page_title: "درباره دارو درمان پارس",
       about_page_sub: "هویت، مأموریت، چشم‌انداز، تاریخچه و دپارتمان‌های تخصصی",
       about_policy: "خط‌مشی کیفیت",
@@ -131,8 +113,8 @@
       about_vision: "چشم‌انداز ما",
       about_timeline: "تاریخچه و نقاط عطف",
       about_depts: "دپارتمان‌های تخصصی",
-      rd_page_title: "تحقیق و توسعه (R&D) و کنترل کیفیت",
-      rd_page_sub: "تمرکز بر فرمولاسیون تخصصی، آزمون‌های تحلیلی، مطالعات پایداری و پایش ایمنی پس از عرضه.",
+      rd_page_title: "کیفیت و پژوهش",
+      rd_page_sub: "تمرکز بر فرمولاسیون تخصصی، آزمون‌های آنالیز دستگاهی، مطالعات پایداری و پایش ایمنی پس از عرضه.",
       news_page_title: "اخبار، رویدادها و مجله علمی",
       news_page_sub: "گزارش حضور در کنگره‌های علمی، مقالات آموزشی و تازه‌های سلامت.",
       news_filter_all: "همه مطالب",
@@ -152,18 +134,20 @@
         { k: "cmo", t: "تولید قراردادی و انتقال فناوری", d: "مشارکت در توسعه و تولید اشکال دارویی تخصصی با استانداردهای کنترل کیفیت یکپارچه." },
         { k: "export", t: "بازارهای منطقه‌ای و صادرات", d: "توسعه حضور بین‌المللی و آماده‌سازی مستندات رگولاتوری برای بازارهای هدف." }
       ],
-      adr_title: "ثبت گزارش عوارض ناخواسته دارویی (ADR)",
-      adr_sub: "این فرم برای ارزیابی علمی ایمنی دارو در واحد فارماکوویژیلنس طراحی شده است. در موارد اورژانسی با اورژانس (۱۱۵) تماس بگیرید.",
-      adr_official: "مسیرهای رسمی سازمان غذا و دارو:",
+      adr_title: "راهنمای گزارش عوارض ناخواسته دارویی (ADR)",
+      adr_sub: "این پیش‌نمایش برای ارزیابی ایمنی دارو در واحد فارماکوویژیلنس طراحی شده است. در موارد اورژانسی با اورژانس (۱۱۵) تماس بگیرید.",
+      adr_official: "مسیرهای رسمی سازمان غذا و دارو (فرم زرد):",
       adr_step_of: (n) => `مرحله ${fmtNum(n)} از ۴`,
       adr_steps: ["مشخصات گزارشگر", "مشخصات بیمار", "داروی مشکوک", "شرح عارضه و پیامد"],
       adr_prev: "مرحله قبل",
       adr_next: "مرحله بعد",
-      adr_finish: "تأیید و ثبت آزمایشی",
+      adr_finish: "مشاهده پیش‌نمایش (ارسال نمی‌شود)",
+      adr_clear: "پاک‌سازی فرم",
       adr_first: "نام *",
       adr_last: "نام خانوادگی *",
       adr_role: "سمت / نسبت",
       adr_mobile: "شماره تماس *",
+      adr_email: "ایمیل (اختیاری)",
       adr_age: "سن بیمار *",
       adr_age_unit: "واحد سن",
       adr_gender: "جنسیت",
@@ -171,16 +155,25 @@
       adr_drug: "نام تجاری یا ژنریک دارو *",
       adr_dose_in: "دوز مصرفی",
       adr_route: "روش مصرف",
+      adr_indication: "علت تجویز (اختیاری)",
+      adr_start: "تاریخ شروع مصرف",
+      adr_stop: "تاریخ قطع مصرف",
       adr_desc: "شرح کامل عارضه ناخواسته *",
       adr_serious: "جدی‌بودن عارضه *",
       adr_outcome: "پیامد فعلی",
       adr_choose: "انتخاب کنید",
       adr_consent: "تأیید می‌کنم این اطلاعات صرفاً جهت ارزیابی ایمنی دارو در واحد فارماکوویژیلنس به کار می‌رود.",
-      adr_demo_done: "این پیش‌نمایش نمایشی است و هیچ اطلاعاتی ذخیره یا به سرور ارسال نشده است. برای ثبت واقعی از سامانه adr.ttac.ir یا تلفن ۱۹۰ استفاده کنید.",
-      adr_unsaved: "اطلاعات واردشده در فرم گزارش عوارض ثبت نشده است. آیا از خروج اطمینان دارید؟",
+      adr_demo_done: "گزارش ارسال نشده است؛ این نسخه آزمایشی است و هیچ اطلاعاتی ذخیره یا به سرور ارسال نمی‌شود. برای ثبت واقعی از سامانه adr.ttac.ir یا تلفن ۱۹۰ استفاده کنید.",
+      adr_unsaved: "اطلاعات واردشده در فرم گزارش عوارض ارسال نشده است. با خروج، همه داده‌ها پاک می‌شوند. ادامه می‌دهید؟",
+      adr_err_age: "لطفاً سن معتبر را بر اساس واحد انتخابی وارد کنید.",
+      adr_err_required: "لطفاً تمام فیلدهای الزامی را کامل کنید.",
       not_found_t: "صفحه یا محتوای مورد نظر پیدا نشد",
       not_found_b: "ممکن است آدرس تغییر کرده باشد. می‌توانید به صفحه اصلی یا فهرست محصولات بازگردید.",
-      back_home: "بازگشت به صفحه اصلی"
+      back_home: "بازگشت به صفحه اصلی",
+      not_found_title: "یافت نشد — DDP",
+      slide_prev: "بنر قبلی",
+      slide_next: "بنر بعدی",
+      slide_label: (i) => `رفتن به بنر ${fmtNum(i)}`
     },
     en: {
       site_title: "Darou Darman Pars Pharmaceutical Co. (DDP)",
@@ -191,37 +184,20 @@
       nav_news: "News",
       nav_contact: "Contact",
       adr_short: "Report Adverse Event",
-      search_pill: "Search medicines…",
+      search_pill: "Search medicines",
       search_placeholder: "Brand name, generic, active ingredient, or dose…",
-      search_no_results: "No medicines matched your search.",
-      search_view_all: "View all results in Products →",
-      hero_title_1: "Specialty Chemical & Herbal Medicines",
-      hero_title_2: "Driven by Science, Quality & Patient Safety",
-      hero_lead: "Darou Darman Pars (Avin Darou Group) — supporting clinicians and patients across 11 therapeutic areas.",
-      hero_cta_products: "Products",
-      hero_cta_about: "About Us",
-      about_kicker: "About DDP",
-      about_home_title: "Committed to Reliable Access to Specialty Medicines",
-      about_home_p: "With over two decades of presence in Iran's pharmaceutical sector, Darou Darman Pars (DDP) provides 38 specialty chemical and herbal medicines focused on quality control and clinical needs.",
-      about_home_cta: "Learn more about DDP →",
-      stat_products: "Specialty Medicines",
-      stat_areas: "Therapeutic Areas",
-      stat_years: "Decades of Experience",
-      stat_years_val: "2+",
+      search_no_results: "No products found. Try another term or reset filters.",
+      search_view_all: "View all results in Product List →",
       band_kicker: "DDP Portfolio",
       band_title: "Quick Search Across 38 Specialty Medicines",
       band_sub: "Search by brand name, generic name, active ingredient, or strength.",
       band_btn: "View All 38 Products",
       areas_kicker: "Medicines by Condition",
       areas_title: "11 Therapeutic Areas",
-      areas_sub: "Select any therapeutic area to scroll through its medicines and click any card for full scientific details.",
+      areas_sub: "Select a therapeutic area to scroll through its medicines and open full product details.",
       areas_view_full: "Open full category →",
       areas_unit: "items",
       areas_scroll_hint: "Scroll to explore all medicines",
-      rd_kicker: "Quality & R&D",
-      rd_home_title: "Quality from Formulation to Post-Market Safety",
-      rd_home_p: "DDP's Quality Control and R&D teams focus on physicochemical testing, stability studies, and scientific documentation to safeguard medicine efficacy and patient safety.",
-      rd_home_cta: "Explore Quality & R&D →",
       news_kicker: "Media & Scientific Journal",
       news_title: "News, Events & Scientific Insights",
       news_all_cta: "View all news →",
@@ -229,19 +205,17 @@
       journal_note_title: "Quality Control & Stability Studies in Specialty Medicines",
       journal_note_cat: "Scientific Note",
       journal_note_date: "2026-01-12",
-      journal_note_summary: "A concise overview of analytical testing, stability monitoring, and scientific documentation behind chemical and herbal formulations.",
+      journal_note_summary: "A concise overview of instrumental analysis, stability monitoring, and scientific documentation behind chemical and herbal formulations.",
       footer_about: "Specialty chemical and herbal pharmaceutical company, subsidiary of Avin Darou Group.",
       footer_links: "Quick Links",
       footer_contact: "Contact Info",
       footer_safety: "Drug Safety",
       footer_safety_p: "Report any suspected adverse drug reaction via our reporting guide or official health authority channels.",
       footer_wa_label: "WhatsApp:",
-      pending_scientific: "Pending Scientific Approval",
-      pending_mgmt: "Pending Management Review",
       mega_title: "DDP Therapeutic Areas",
       mega_all: "View all 38 medicines →",
-      products_title: "DDP Pharmaceutical Portfolio",
-      products_sub: "Complete catalog of 38 specialty chemical and herbal medicines across 11 therapeutic areas.",
+      products_title: "Product List",
+      products_sub: "Search by brand name, active ingredient, or strength",
       tab_categories: "Categories",
       tab_az: "All (A–Z)",
       tab_latest: "Latest",
@@ -252,30 +226,29 @@
       filter_dose: "Strength",
       filter_reset: "Reset Filters",
       showing_count: (n, total) => `Showing ${n} of ${total} products`,
-      back_products: "← Back to all products",
+      back_products: "← Back to Product List",
       lbl_generic: "Generic Name",
       lbl_active: "Active Ingredient",
       lbl_area: "Therapeutic Area",
       lbl_class: "Drug Class",
       lbl_form: "Dosage Form",
       lbl_dose: "Strength / Dose",
-      lbl_review: "Scientific Review Status",
       lbl_summary: "Scientific Summary",
       lbl_specs: "Specifications",
       lbl_safety: "Safety & Pharmacovigilance",
       lbl_safety_text: "Specific warnings, contraindications, and interactions must be verified against the official prescribing leaflet or a healthcare professional.",
       lbl_downloads: "Leaflet / Documents",
-      lbl_downloads_none: "Official PDF leaflet is not uploaded yet.",
+      lbl_downloads_none: "The official leaflet has not been published yet; please request it.",
+      lbl_downloads_req: "Request leaflet →",
       lbl_inquiry_title: "Scientific Information Request",
       lbl_adr_link: "Report Adverse Event",
       lbl_high_alert: "Note: This medicine requires close clinician monitoring and adherence to official prescribing information.",
-      form_demo_note: "Demo mode: submissions are not saved or transmitted. For real inquiries call 021-88610479.",
+      form_demo_note: "Demo preview: your message is not saved or transmitted. For real inquiries call 021-88610479.",
       form_name: "Full Name",
-      form_org: "Organization / Company",
       form_phone: "Phone Number",
       form_email: "Email",
       form_msg: "Message / Inquiry",
-      form_submit: "Test Submit (Demo)",
+      form_submit: "Preview Only (Not Sent)",
       form_sent_demo: "Demo preview: your message was not sent.",
       about_page_title: "About Darou Darman Pars",
       about_page_sub: "Identity, mission, vision, milestones, and specialized departments",
@@ -284,8 +257,8 @@
       about_vision: "Our Vision",
       about_timeline: "History & Milestones",
       about_depts: "Specialized Departments",
-      rd_page_title: "Research & Development & Quality Control",
-      rd_page_sub: "Specialized formulation, analytical testing, stability studies, and post-market safety monitoring.",
+      rd_page_title: "Quality & R&D",
+      rd_page_sub: "Specialized formulation, instrumental analysis, stability studies, and post-market safety monitoring.",
       news_page_title: "News, Events & Scientific Journal",
       news_page_sub: "Medical congress reports, educational articles, and health science updates.",
       news_filter_all: "All",
@@ -305,18 +278,20 @@
         { k: "cmo", t: "Contract Manufacturing & Tech Transfer", d: "Collaborative formulation and manufacturing under unified quality standards." },
         { k: "export", t: "Regional Markets & Export", d: "International expansion and regulatory dossier readiness for target markets." }
       ],
-      adr_title: "Adverse Drug Reaction (ADR) Report",
+      adr_title: "Adverse Drug Reaction (ADR) Guide",
       adr_sub: "Designed for pharmacovigilance safety evaluation. For emergencies call local emergency services (115).",
-      adr_official: "Official Iran FDA channels:",
+      adr_official: "Official Iran FDA channels (Yellow Card):",
       adr_step_of: (n) => `Step ${n} of 4`,
       adr_steps: ["Reporter", "Patient", "Suspected Drug", "Event & Outcome"],
       adr_prev: "Previous",
       adr_next: "Next",
-      adr_finish: "Confirm Demo Submission",
+      adr_finish: "Preview Only (Not Sent)",
+      adr_clear: "Clear Form",
       adr_first: "First Name *",
       adr_last: "Last Name *",
       adr_role: "Role / Relationship",
       adr_mobile: "Phone Number *",
+      adr_email: "Email (Optional)",
       adr_age: "Patient Age *",
       adr_age_unit: "Age Unit",
       adr_gender: "Gender",
@@ -324,22 +299,30 @@
       adr_drug: "Brand or Generic Drug Name *",
       adr_dose_in: "Dose",
       adr_route: "Route of Administration",
+      adr_indication: "Indication (Optional)",
+      adr_start: "Start Date",
+      adr_stop: "Stop Date",
       adr_desc: "Adverse Event Description *",
       adr_serious: "Seriousness *",
       adr_outcome: "Outcome",
       adr_choose: "Select…",
       adr_consent: "I confirm this information is submitted solely for pharmacovigilance safety evaluation.",
-      adr_demo_done: "Demo preview only: no data was stored or transmitted. Use adr.ttac.ir or call 190 for official reporting.",
-      adr_unsaved: "You have unsaved entries in the ADR form. Leave this page?",
+      adr_demo_done: "Report was not sent: this is a demo preview and no data was saved. Use adr.ttac.ir or call 190 for official reporting.",
+      adr_unsaved: "You have unsaved entries in the ADR form. Leaving clears all entered data. Continue?",
+      adr_err_age: "Please enter a valid age for the selected unit.",
+      adr_err_required: "Please complete all required fields.",
       not_found_t: "Page or content not found",
-      not_found_b: "The requested route may have moved. Return to the homepage or browse all products.",
-      back_home: "Back to Home"
+      not_found_b: "The requested route may have moved. Return to the homepage or browse the product list.",
+      back_home: "Back to Home",
+      not_found_title: "Not Found — DDP",
+      slide_prev: "Previous slide",
+      slide_next: "Next slide",
+      slide_label: (i) => `Go to slide ${i}`
     }
   };
 
   const HIGH_ALERT_SLUGS = new Set(["متادون", "بوپرنورفین", "فلریتم", "کاردلا", "اپینکسا", "تاکسوکین", "زایولید", "ریلوکا"]);
 
-  /* Minimal line-art SVG medical icons (Abidi-inspired clarity) */
   const AREA_ICONS = {
     "قلبی و عروقی": '<path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>',
     "سیستم گوارشی": '<path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"/>',
@@ -359,8 +342,12 @@
   let selectedHomeArea = AREA_ORDER[0];
   let archiveState = { area: "", q: "", mode: "categories", active: "", form: "", dose: "", showMore: false };
   let newsFilter = "all";
-  let adrState = { step: 1, dirty: false, done: false, data: {} };
+  let adrState = { step: 1, maxStep: 1, dirty: false, done: false, data: {} };
   let lastRoute = "#/";
+  let lastFocusedEl = null;
+  let heroSlideIdx = 0;
+  let heroTimer = null;
+  let statsObserver = null;
 
   /* DOM refs */
   const appRoot = document.getElementById("appRoot");
@@ -384,9 +371,13 @@
     const s = String(u || "").trim();
     return /^(https?:|mailto:|tel:|#)/i.test(s) ? s : "#/";
   };
+  /* SEC-1: strict allowlist (local assets/img/, inline SVG fallback, or https://ddp-group.com/) */
   const safeImgSrc = (u, fb) => {
     const s = String(u || "").trim();
-    return /^(https?:|assets\/|\.\/assets\/|data:image\/svg\+xml)/i.test(s) ? s : fb;
+    if (/^(\.\/)?assets\/img\//i.test(s)) return s;
+    if (/^data:image\/svg\+xml/i.test(s)) return s;
+    if (/^https:\/\/(www\.)?ddp-group\.com\//i.test(s)) return s;
+    return fb;
   };
   const toFaDigits = (s) => String(s ?? "").replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
   const fmtNum = (n) => (currentLang === "fa" ? toFaDigits(n) : String(n));
@@ -397,17 +388,35 @@
     .replace(/[\u200c\u200f\u064b-\u065f\u0640/\-_+(),®]/g, " ")
     .toLowerCase().replace(/\s+/g, " ").trim();
 
+  /* UXW-15: format working hours consistently */
+  const formatWorkingHours = (raw) => {
+    if (currentLang === "en") return EN.meta.working_hours || "Saturday to Wednesday, 8:00 AM – 5:00 PM";
+    return toFaDigits(String(raw || "شنبه تا چهارشنبه ساعت ۸ تا ۱۷").replace(/\s*الی\s*/g, " تا "));
+  };
+
+  /* UXW-16: parse WhatsApp number dynamically from META.whatsapp_href */
+  const getWhatsappDisplay = () => {
+    const digits = String(META.whatsapp_href || "").replace(/\D/g, "");
+    if (!digits) return "09042804953";
+    return digits.startsWith("98") ? "0" + digits.slice(2) : digits;
+  };
+
+  /* Clean inline icons for Footer & Contact */
+  const phoneIconSvg = (cls = "w-4 h-4") => `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>`;
+  const emailIconSvg = (cls = "w-4 h-4") => `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`;
+  const locationIconSvg = (cls = "w-4 h-4") => `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`;
+  const whatsappSvg = (cls = "w-5 h-5") => `<svg class="${cls} shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4C9.4 4 4 9.2 4 15.7c0 2.3.7 4.4 1.9 6.2L4.2 28l6.4-1.7c1.6.9 3.5 1.3 5.4 1.3 6.6 0 12-5.2 12-11.7C28 9.2 22.6 4 16 4z" fill="#25D366" stroke="#FFFFFF" stroke-width="1.5"/><path d="M21.9 19.3c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5-.1-.1-.6-1.6-.9-2.1-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z" fill="#FFFFFF"/></svg>`;
+
   function fallbackSvg(label) {
     const short = String(label || "DDP").slice(0, 14);
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210"><rect width="280" height="210" fill="#F4F7FA"/><rect x="98" y="48" width="84" height="84" rx="22" fill="#EBF2FF"/><path d="M140 72v36M122 90h36" stroke="#0052CC" stroke-width="5" stroke-linecap="round"/><text x="140" y="164" text-anchor="middle" fill="#0A2540" font-family="sans-serif" font-size="14" font-weight="700">${esc(short)}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210"><rect width="280" height="210" fill="#F4F7FA"/><rect x="98" y="48" width="84" height="84" rx="22" fill="#EEF4FF"/><path d="M140 72v36M122 90h36" stroke="#0052CC" stroke-width="5" stroke-linecap="round"/><text x="140" y="164" text-anchor="middle" fill="#0A2540" font-family="sans-serif" font-size="14" font-weight="700">${esc(short)}</text></svg>`;
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
   }
 
-  function whatsappSvg(cls = "w-5 h-5") {
-    return `<svg class="${cls} shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4C9.4 4 4 9.2 4 15.7c0 2.3.7 4.4 1.9 6.2L4.2 28l6.4-1.7c1.6.9 3.5 1.3 5.4 1.3 6.6 0 12-5.2 12-11.7C28 9.2 22.6 4 16 4z" fill="#25D366" stroke="#FFFFFF" stroke-width="1.5"/><path d="M21.9 19.3c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5-.1-.1-.6-1.6-.9-2.1-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z" fill="#FFFFFF"/></svg>`;
-  }
+  /* Strip internal audit notes from public UI (P0-7) */
+  const cleanPublicText = (s) => String(s || "").replace(/\s*\(نیازمند ارائه گواهی معتبر\)/g, "").replace(/\s*نیازمند تأیید علمی/g, "").trim();
 
-  /* Product Accessors (Localized) */
+  /* Product Accessors (Localized, P0-7 clean) */
   const splitVals = (v) => String(v || "").split("|").map((x) => x.trim()).filter(Boolean);
   const pEn = (p) => EN.products[p.slug] || {};
   const pName = (p) => (currentLang === "en" && pEn(p).name) ? pEn(p).name : p.name;
@@ -415,17 +424,17 @@
   const pAreaList = (p) => splitVals(p.acf_fields?.therapeutic_area);
   const pGeneric = (p) => {
     const raw = p.acf_fields?.generic_name;
-    if (!raw || raw === MISSING_RAW) return t("pending_scientific");
+    if (!raw || raw === MISSING_RAW) return "—";
     return (currentLang === "en" && pEn(p).generic) ? pEn(p).generic : raw;
   };
   const pActive = (p) => {
     const raw = p.acf_fields?.active_ingredient;
-    if (!raw || raw === MISSING_RAW) return t("pending_scientific");
+    if (!raw || raw === MISSING_RAW) return "—";
     return (currentLang === "en" && pEn(p).active) ? pEn(p).active : raw;
   };
   const pForm = (p) => {
     const raw = p.acf_fields?.dosage_form;
-    if (!raw || raw === MISSING_RAW) return t("pending_scientific");
+    if (!raw || raw === MISSING_RAW) return "—";
     return (currentLang === "en" ? (EN.forms[raw] || raw) : raw);
   };
   const pClass = (p) => {
@@ -433,19 +442,17 @@
     if (!raw) return "—";
     return (currentLang === "en" ? (EN.classes[raw] || raw) : raw);
   };
-  const pDoseRaw = (p) => {
+  const pDoseParts = (p) => {
     const raw = p.acf_fields?.dosage;
-    if (!raw || raw === MISSING_RAW) return "";
-    return raw;
+    if (!raw || raw === MISSING_RAW) return [];
+    return splitVals(raw).filter((x) => x && x !== MISSING_RAW);
   };
-  const pDoseShort = (p) => {
-    const parts = splitVals(pDoseRaw(p));
-    if (!parts.length) return t("pending_scientific");
+  const pDoseFirst = (p) => {
+    const parts = pDoseParts(p);
+    if (!parts.length) return "—";
     let first = parts[0];
     if (currentLang === "en") first = first.replace("قرص", "Tablet").replace("شربت", "Syrup");
-    return parts.length > 1
-      ? (currentLang === "fa" ? `${first} (${toFaDigits(parts.length)} دوز)` : `${first} (${parts.length} doses)`)
-      : first;
+    return first;
   };
   const pSummary = (p) => (currentLang === "en" && pEn(p).summary) ? pEn(p).summary : (p.summary || "");
 
@@ -463,30 +470,30 @@
     });
   }
 
-  /* Minimal CinnaGen-inspired Product Card (#F4F7FA frame + Brand / Generic / Dose ONLY) */
+  /* Minimal CinnaGen-inspired Product Card (P0-7 clean, P1-7a clean dose text) */
   function renderProductCard(p) {
     const nm = pName(p);
     const gen = pGeneric(p);
-    const dose = pDoseShort(p);
+    const parts = pDoseParts(p);
+    const doseFirst = pDoseFirst(p);
     const fb = fallbackSvg(nm);
     const imgSrc = safeImgSrc(p.featured_image, fb);
     const genCls = /^[A-Za-z]/.test(gen) ? "font-latin" : "";
-    const isPending = p.needs_scientific_review;
     return `
       <a href="#/products/${encodeURIComponent(p.slug)}" class="ddp-product-card group">
         <div class="ddp-product-thumb">
           <img src="${esc(imgSrc)}" data-fb="${esc(fb)}" alt="${esc(nm)}" width="280" height="210" loading="lazy" />
-          ${isPending ? `<span class="ddp-review-dot">${esc(t("pending_scientific"))}</span>` : ""}
         </div>
         <div class="pt-3 px-0.5 space-y-0.5 min-w-0">
           <div class="text-[15px] font-bold text-[#0A2540] group-hover:text-[#0052CC] transition-colors truncate">${esc(nm)}</div>
           <div class="text-xs text-[#475569] truncate ${genCls}">${esc(gen)}</div>
-          <div class="text-[12px] font-semibold ${dose === t("pending_scientific") ? "text-[#92400E]" : "text-[#0F766E]"} pt-0.5 truncate">${dose === t("pending_scientific") ? esc(dose) : `<bdi dir="ltr" class="font-latin">${esc(splitVals(pDoseRaw(p))[0].replace(currentLang === "en" ? "قرص" : "__NO__", "Tablet").replace(currentLang === "en" ? "شربت" : "__NO__", "Syrup"))}</bdi>${splitVals(pDoseRaw(p)).length > 1 ? ` <span class="text-[#475569] font-normal">(${esc(fmtNum(splitVals(pDoseRaw(p)).length))} ${currentLang === "fa" ? "دوز" : "doses"})</span>` : ""}`}</div>
+          <div class="text-[12px] font-semibold text-[#0F766E] pt-0.5 truncate">
+            ${parts.length ? `<bdi dir="ltr" class="font-latin">${esc(doseFirst)}</bdi>${parts.length > 1 ? ` <span class="text-[#475569] font-normal">(${esc(fmtNum(parts.length))} ${currentLang === "fa" ? "دوز" : "doses"})</span>` : ""}` : "—"}
+          </div>
         </div>
       </a>`;
   }
 
-  /* Unified News/Journal Data (3 Distinct Real/Editorial Items) */
   function getNewsItems() {
     const items = [];
     const realEv = NEWS_EVENTS.find((e) => e.slug === "کنگره-قلب-عروق");
@@ -528,7 +535,7 @@
     return items;
   }
 
-  /* Header, Mega Menu & Footer */
+  /* Header, Mega Menu & Footer (with Phone, WhatsApp, Email, Location icons) */
   function renderChrome() {
     document.documentElement.lang = currentLang;
     document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
@@ -544,7 +551,6 @@
     });
     quickSearchInput.placeholder = t("search_placeholder");
 
-    // Mega menu (11 therapeutic areas)
     megaProductsPanel.innerHTML = `
       <div class="text-xs font-bold text-[#475569] pb-2.5 mb-2.5 border-b border-[#E7E9ED]">${esc(t("mega_title"))}</div>
       <div class="grid grid-cols-2 gap-1.5">
@@ -560,8 +566,7 @@
         <a href="#/products" class="text-xs font-bold text-[#0052CC] hover:underline">${esc(t("mega_all"))}</a>
       </div>`;
 
-    // Footer
-    const waNum = "09042804953";
+    const waNum = getWhatsappDisplay();
     const addr = currentLang === "fa" ? META.address : (EN.meta.address || META.address);
     const copy = currentLang === "fa" ? META.copyright_fa : (EN.meta.copyright || META.copyright_en);
     footerMount.innerHTML = `
@@ -583,10 +588,28 @@
         <div>
           <h3 class="text-white font-bold text-sm mb-4">${esc(t("footer_contact"))}</h3>
           <ul class="space-y-3 text-sm text-slate-200">
-            <li><a href="${esc(safeUrl(META.phone_href))}" class="hover:text-white transition-colors font-latin"><bdi dir="ltr">${esc(META.phone_display || "021-88610479")}</bdi></a></li>
-            <li><a href="${esc(safeUrl(META.whatsapp_href))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-white transition-colors">${whatsappSvg("w-5 h-5")}<span>${esc(t("footer_wa_label"))} <bdi class="font-latin" dir="ltr">${esc(waNum)}</bdi></span></a></li>
-            <li><a href="mailto:${esc(META.email || "info@ddp-group.com")}" class="hover:text-white transition-colors font-latin"><bdi dir="ltr">${esc(META.email || "info@ddp-group.com")}</bdi></a></li>
-            <li class="text-xs text-slate-300 leading-6">${esc(addr)}</li>
+            <li>
+              <a href="${esc(safeUrl(META.phone_href))}" class="inline-flex items-center gap-2.5 hover:text-white transition-colors">
+                <span class="ddp-footer-icon">${phoneIconSvg("w-4 h-4")}</span>
+                <bdi dir="ltr" class="font-latin">${esc(META.phone_display || "021-88610479")}</bdi>
+              </a>
+            </li>
+            <li>
+              <a href="${esc(safeUrl(META.whatsapp_href))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 hover:text-white transition-colors">
+                <span class="ddp-footer-icon">${whatsappSvg("w-5 h-5")}</span>
+                <span>${esc(t("footer_wa_label"))} <bdi class="font-latin" dir="ltr">${esc(waNum)}</bdi></span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:${esc(META.email || "info@ddp-group.com")}" class="inline-flex items-center gap-2.5 hover:text-white transition-colors">
+                <span class="ddp-footer-icon">${emailIconSvg("w-4 h-4")}</span>
+                <bdi dir="ltr" class="font-latin break-all">${esc(META.email || "info@ddp-group.com")}</bdi>
+              </a>
+            </li>
+            <li class="flex items-start gap-2.5 text-xs text-slate-300 leading-6">
+              <span class="ddp-footer-icon mt-0.5">${locationIconSvg("w-4 h-4")}</span>
+              <span>${esc(addr)}</span>
+            </li>
           </ul>
         </div>
         <div>
@@ -607,64 +630,201 @@
     megaProductsBtn.classList.toggle("is-active", routePath.startsWith("/products"));
   }
 
+  /* Hero Carousel Controller */
+  function stopHeroAutoplay() {
+    if (heroTimer) {
+      window.clearInterval(heroTimer);
+      heroTimer = null;
+    }
+  }
+
+  function initHeroCarousel(totalSlides) {
+    stopHeroAutoplay();
+    const heroEl = document.getElementById("heroCarousel");
+    if (!heroEl || totalSlides <= 1) return;
+
+    const slides = Array.from(heroEl.querySelectorAll(".ddp-hero-slide"));
+    const dots = Array.from(heroEl.querySelectorAll(".ddp-hero-dot"));
+    const showSlide = (idx) => {
+      heroSlideIdx = ((idx % totalSlides) + totalSlides) % totalSlides;
+      slides.forEach((s, i) => {
+        const active = i === heroSlideIdx;
+        s.classList.toggle("is-active", active);
+        s.setAttribute("aria-hidden", String(!active));
+      });
+      dots.forEach((d, i) => {
+        const active = i === heroSlideIdx;
+        d.classList.toggle("is-active", active);
+        d.setAttribute("aria-current", active ? "true" : "false");
+      });
+    };
+
+    const startAuto = () => {
+      if (REDUCED_MOTION) return;
+      stopHeroAutoplay();
+      heroTimer = window.setInterval(() => showSlide(heroSlideIdx + 1), HOME_CFG.heroAutoplayMs || 6500);
+    };
+
+    heroEl.querySelector(".ddp-hero-prev")?.addEventListener("click", () => { showSlide(heroSlideIdx - 1); startAuto(); });
+    heroEl.querySelector(".ddp-hero-next")?.addEventListener("click", () => { showSlide(heroSlideIdx + 1); startAuto(); });
+    dots.forEach((dot, i) => dot.addEventListener("click", () => { showSlide(i); startAuto(); }));
+
+    heroEl.addEventListener("mouseenter", stopHeroAutoplay);
+    heroEl.addEventListener("mouseleave", startAuto);
+    heroEl.addEventListener("focusin", stopHeroAutoplay);
+    heroEl.addEventListener("focusout", startAuto);
+
+    let touchX = 0;
+    heroEl.addEventListener("touchstart", (e) => { touchX = e.changedTouches[0]?.clientX || 0; }, { passive: true });
+    heroEl.addEventListener("touchend", (e) => {
+      const dx = (e.changedTouches[0]?.clientX || 0) - touchX;
+      if (Math.abs(dx) > 45) {
+        const dirFactor = currentLang === "fa" ? 1 : -1;
+        showSlide(heroSlideIdx + (dx * dirFactor > 0 ? 1 : -1));
+        startAuto();
+      }
+    }, { passive: true });
+
+    showSlide(heroSlideIdx);
+    startAuto();
+  }
+
+  /* Animated KPI Counter (0 -> target on scroll into view) */
+  function initStatCounters() {
+    if (statsObserver) { statsObserver.disconnect(); statsObserver = null; }
+    const nodes = Array.from(document.querySelectorAll("[data-count-target]"));
+    if (!nodes.length) return;
+
+    const formatStat = (val, prefix, suffix) => {
+      const numStr = fmtNum(Math.round(val));
+      return `${prefix || ""}${numStr}${suffix || ""}`;
+    };
+
+    const runCounter = (el) => {
+      if (el.dataset.counted === "1") return;
+      el.dataset.counted = "1";
+      const target = Number(el.dataset.countTarget || 0);
+      const prefix = el.dataset.countPrefix || "";
+      const suffix = el.dataset.countSuffix || "";
+      if (REDUCED_MOTION || target <= 0) {
+        el.textContent = formatStat(target, prefix, suffix);
+        return;
+      }
+      const duration = 1200;
+      const start = window.performance.now();
+      const tick = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = formatStat(target * eased, prefix, suffix);
+        if (progress < 1) window.requestAnimationFrame(tick);
+        else el.textContent = formatStat(target, prefix, suffix);
+      };
+      window.requestAnimationFrame(tick);
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      nodes.forEach(runCounter);
+      return;
+    }
+
+    statsObserver = new window.IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          runCounter(entry.target);
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
+
+    nodes.forEach((n) => statsObserver.observe(n));
+  }
+
   /* ============================================================
-     ROUTE 1: Clean Home (#/) — Target ~4,000–4,500px Desktop
+     ROUTE 1: Clean Home (#/) — Editable Config, Hero Slider, Counters
      ============================================================ */
   function renderHome() {
     document.title = t("site_title");
     if (metaDesc) metaDesc.setAttribute("content", currentLang === "fa" ? META.home_meta_description : EN.meta.home_meta_description);
 
+    const slides = Array.isArray(HOME_CFG.heroSlides) ? HOME_CFG.heroSlides : [];
+    const abCfg = HOME_CFG.aboutSection || {};
+    const rdCfg = HOME_CFG.rdSection || {};
+    const stats = Array.isArray(abCfg.stats) ? abCfg.stats : [];
     const activeAreaProducts = productsByArea(selectedHomeArea);
     const newsItems = getNewsItems();
 
+    const prevArrowPath = currentLang === "fa" ? "M9 5l7 7-7 7" : "M15 19l-7-7 7-7";
+    const nextArrowPath = currentLang === "fa" ? "M15 19l-7-7 7-7" : "M9 5l7 7-7 7";
+
     appRoot.innerHTML = `
-      <!-- 1. Hero (Full-Bleed Natural Photo, 2 Buttons Only) -->
-      <section class="ddp-hero">
-        <img src="assets/img/hero-pharma-team.jpg" alt="${esc(t("site_title"))}" width="1600" height="900" class="ddp-hero-media" />
-        <div class="ddp-hero-scrim" aria-hidden="true"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 sm:py-20 relative z-10">
-          <div class="max-w-2xl space-y-5 text-white">
-            <h1 class="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-[1.38] sm:leading-[1.32] tracking-tight">
-              <span class="block">${esc(t("hero_title_1"))}</span>
-              <span class="block text-[#BFDBFE] mt-1">${esc(t("hero_title_2"))}</span>
-            </h1>
-            <p class="text-sm sm:text-base lg:text-lg text-slate-100 leading-8 max-w-xl">${esc(t("hero_lead"))}</p>
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#/products" class="ddp-btn-primary">${esc(t("hero_cta_products"))}</a>
-              <a href="#/about" class="ddp-btn-ghost-light">${esc(t("hero_cta_about"))}</a>
+      <!-- 1. Editable Multi-Banner Hero Carousel -->
+      <section id="heroCarousel" class="ddp-hero" aria-roledescription="carousel" aria-label="${esc(t("site_title"))}">
+        ${slides.map((s, idx) => {
+          const isAct = idx === (heroSlideIdx % Math.max(1, slides.length));
+          const title1 = currentLang === "fa" ? s.title1_fa : s.title1_en;
+          const title2 = currentLang === "fa" ? s.title2_fa : s.title2_en;
+          const title2Ltr = s.title2_ltr || "";
+          const lead = currentLang === "fa" ? s.lead_fa : s.lead_en;
+          const badge = currentLang === "fa" ? s.badge_fa : s.badge_en;
+          const cta1 = currentLang === "fa" ? s.cta1_fa : s.cta1_en;
+          const cta2 = currentLang === "fa" ? s.cta2_fa : s.cta2_en;
+          const headingTag = idx === 0 ? "h1" : "h2";
+          return `<div class="ddp-hero-slide ${s.variant === "soft-teal" ? "ddp-hero-slide-soft-teal" : ""} ${isAct ? "is-active" : ""}" aria-hidden="${String(!isAct)}">
+            <img src="${esc(safeImgSrc(s.image, ""))}" alt="${esc(title1)}" width="1600" height="900" class="ddp-hero-media" style="object-position:${esc(s.imagePosition || "center center")}" />
+            <div class="ddp-hero-scrim" aria-hidden="true"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 sm:py-20 relative z-10">
+              <div class="max-w-xl lg:max-w-[44rem] space-y-5 text-white">
+                ${badge ? `<span class="inline-flex items-center px-3.5 py-1 rounded-full bg-white/15 border border-white/30 text-xs font-bold text-white backdrop-blur-sm">${esc(badge)}</span>` : ""}
+                <${headingTag} class="text-2xl sm:text-4xl lg:text-[2.65rem] font-extrabold leading-[1.38] sm:leading-[1.32] tracking-tight">
+                  <span class="block">${esc(title1)}</span>
+                  <span class="block text-[#BFDBFE] mt-1">${esc(title2)}${title2Ltr ? ` <bdi dir="ltr" class="font-latin whitespace-nowrap">${esc(title2Ltr)}</bdi>` : ""}</span>
+                </${headingTag}>
+                <p class="text-sm sm:text-base lg:text-lg text-slate-100 leading-8 max-w-xl">${esc(lead)}</p>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <a href="${esc(safeUrl(s.cta1_href))}" class="ddp-btn-primary">${esc(cta1)}</a>
+                  <a href="${esc(safeUrl(s.cta2_href))}" class="ddp-btn-ghost-light">${esc(cta2)}</a>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          </div>`;
+        }).join("")}
+        ${slides.length > 1 ? `
+          <button type="button" class="ddp-hero-arrow ddp-hero-prev" aria-label="${esc(t("slide_prev"))}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="${prevArrowPath}"/></svg>
+          </button>
+          <button type="button" class="ddp-hero-arrow ddp-hero-next" aria-label="${esc(t("slide_next"))}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="${nextArrowPath}"/></svg>
+          </button>
+          <div class="ddp-hero-dots">
+            ${slides.map((_, i) => `<button type="button" class="ddp-hero-dot ${i === (heroSlideIdx % slides.length) ? "is-active" : ""}" aria-label="${esc(t("slide_label")(i + 1))}"></button>`).join("")}
+          </div>` : ""}
       </section>
 
-      <!-- 2. Short Brand Intro + 3 Real Numbers (Clean, No Box Clutter) -->
+      <!-- 2. Editable Brand Intro + Animated Count-Up KPIs -->
       <section class="py-14 sm:py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div class="lg:col-span-6 space-y-5">
-            <span class="text-xs font-bold text-[#0052CC]">${esc(t("about_kicker"))}</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] leading-[1.4]">${esc(t("about_home_title"))}</h2>
-            <p class="text-sm sm:text-[15px] text-[#475569] leading-8">${esc(t("about_home_p"))}</p>
+            <span class="text-xs font-bold text-[#0052CC]">${esc(currentLang === "fa" ? abCfg.kicker_fa : abCfg.kicker_en)}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] leading-[1.4]">${esc(currentLang === "fa" ? abCfg.title_fa : abCfg.title_en)}</h2>
+            <p class="text-sm sm:text-[15px] text-[#475569] leading-8">${esc(currentLang === "fa" ? abCfg.body_fa : abCfg.body_en)}</p>
             <div class="grid grid-cols-3 gap-4 pt-5 border-t border-[#E7E9ED]">
-              <div>
-                <div class="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">${esc(fmtNum(PRODUCTS.length))}</div>
-                <div class="text-xs text-[#475569] mt-1">${esc(t("stat_products"))}</div>
-              </div>
-              <div class="border-s border-[#E7E9ED] ps-4">
-                <div class="text-2xl sm:text-3xl font-extrabold text-[#0052CC]">${esc(fmtNum(AREA_ORDER.length))}</div>
-                <div class="text-xs text-[#475569] mt-1">${esc(t("stat_areas"))}</div>
-              </div>
-              <div class="border-s border-[#E7E9ED] ps-4">
-                <div class="text-2xl sm:text-3xl font-extrabold text-[#0F766E]">${esc(t("stat_years_val"))}</div>
-                <div class="text-xs text-[#475569] mt-1">${esc(t("stat_years"))}</div>
-              </div>
+              ${stats.map((st, idx) => {
+                const pref = currentLang === "fa" ? (st.prefix_fa || "") : (st.prefix_en || "");
+                const suff = currentLang === "fa" ? (st.suffix_fa || "") : (st.suffix_en || "");
+                const lbl = currentLang === "fa" ? st.label_fa : st.label_en;
+                return `<div class="${idx > 0 ? "border-s border-[#E7E9ED] ps-4" : ""}">
+                  <div class="ddp-stat-value text-2xl sm:text-3xl font-extrabold" style="color:${esc(st.color || "#0A2540")}" data-count-target="${esc(st.target)}" data-count-prefix="${esc(pref)}" data-count-suffix="${esc(suff)}">${esc(pref + fmtNum(0) + suff)}</div>
+                  <div class="text-xs text-[#475569] mt-1">${esc(lbl)}</div>
+                </div>`;
+              }).join("")}
             </div>
             <div class="pt-1">
-              <a href="#/about" class="text-sm font-bold text-[#0052CC] hover:underline">${esc(t("about_home_cta"))}</a>
+              <a href="${esc(safeUrl(abCfg.cta_href || "#/about"))}" class="text-sm font-bold text-[#0052CC] hover:underline">${esc(currentLang === "fa" ? abCfg.cta_fa : abCfg.cta_en)}</a>
             </div>
           </div>
           <div class="lg:col-span-6">
             <figure class="rounded-2xl overflow-hidden border border-[#E7E9ED] bg-[#F4F7FA] aspect-[4/3]">
-              <img src="assets/img/about-qc-brand.jpg" alt="${esc(t("about_home_title"))}" width="1200" height="900" class="w-full h-full object-cover" />
+              <img src="${esc(safeImgSrc(abCfg.image, "assets/img/about-qc-brand.jpg"))}" alt="${esc(currentLang === "fa" ? abCfg.title_fa : abCfg.title_en)}" width="1200" height="900" class="w-full h-full object-cover" />
             </figure>
           </div>
         </div>
@@ -689,15 +849,12 @@
       <!-- 4. 11 Therapeutic Areas + Scrolling Medicine Frame -->
       <section id="areas" class="py-14 sm:py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <span class="text-xs font-bold text-[#0052CC]">${esc(t("areas_kicker"))}</span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1">${esc(t("areas_title"))}</h2>
-              <p class="text-sm text-[#475569] mt-1.5 max-w-2xl">${esc(t("areas_sub"))}</p>
-            </div>
+          <div>
+            <span class="text-xs font-bold text-[#0052CC]">${esc(t("areas_kicker"))}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1">${esc(t("areas_title"))}</h2>
+            <p class="text-sm text-[#475569] mt-1.5 max-w-2xl">${esc(t("areas_sub"))}</p>
           </div>
 
-          <!-- Mobile Horizontal Snap Tabs -->
           <div class="lg:hidden ddp-area-tabs-mobile" role="tablist" aria-label="${esc(t("areas_title"))}">
             ${AREA_ORDER.map((area) => `
               <button type="button" role="tab" aria-selected="${area === selectedHomeArea}" data-home-area="${esc(area)}" class="ddp-chip ${area === selectedHomeArea ? "is-active" : ""}">
@@ -707,7 +864,6 @@
           </div>
 
           <div class="grid lg:grid-cols-12 gap-6 items-start">
-            <!-- Desktop Vertical List (Right in RTL) -->
             <div class="hidden lg:block lg:col-span-4 space-y-1 border border-[#E7E9ED] rounded-2xl p-3 bg-white" role="tablist" aria-label="${esc(t("areas_title"))}">
               ${AREA_ORDER.map((area) => {
                 const active = area === selectedHomeArea;
@@ -722,7 +878,6 @@
               }).join("")}
             </div>
 
-            <!-- Scrolling Medicine Frame (Left in RTL; Horizontal Snap Carousel on Mobile) -->
             <div class="lg:col-span-8 border border-[#E7E9ED] rounded-2xl bg-white overflow-hidden">
               <div class="px-5 py-3.5 bg-[#F4F7FA] border-b border-[#E7E9ED] flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -742,26 +897,26 @@
         </div>
       </section>
 
-      <!-- 5. Quality & R&D Teaser (Reversed 2-Col Editorial) -->
+      <!-- 5. Editable Quality & Research Teaser -->
       <section class="py-14 sm:py-20 bg-[#F4F7FA] border-y border-[#E7E9ED]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div class="lg:col-span-6 order-2 lg:order-1">
             <figure class="rounded-2xl overflow-hidden border border-[#E7E9ED] bg-white aspect-[4/3]">
-              <img src="assets/img/rd-glassware.jpg" alt="${esc(t("rd_home_title"))}" width="1200" height="900" class="w-full h-full object-cover" />
+              <img src="${esc(safeImgSrc(rdCfg.image, "assets/img/rd-glassware.jpg"))}" alt="${esc(currentLang === "fa" ? rdCfg.title_fa : rdCfg.title_en)}" width="1200" height="900" class="w-full h-full object-cover" />
             </figure>
           </div>
           <div class="lg:col-span-6 order-1 lg:order-2 space-y-5">
-            <span class="text-xs font-bold text-[#0F766E]">${esc(t("rd_kicker"))}</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] leading-[1.4]">${esc(t("rd_home_title"))}</h2>
-            <p class="text-sm sm:text-[15px] text-[#475569] leading-8">${esc(t("rd_home_p"))}</p>
+            <span class="text-xs font-bold text-[#0F766E]">${esc(currentLang === "fa" ? rdCfg.kicker_fa : rdCfg.kicker_en)}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] leading-[1.4]">${esc(currentLang === "fa" ? rdCfg.title_fa : rdCfg.title_en)}</h2>
+            <p class="text-sm sm:text-[15px] text-[#475569] leading-8">${esc(currentLang === "fa" ? rdCfg.body_fa : rdCfg.body_en)}</p>
             <div class="pt-1">
-              <a href="#/quality-rd" class="ddp-btn-outline">${esc(t("rd_home_cta"))}</a>
+              <a href="${esc(safeUrl(rdCfg.cta_href || "#/quality-rd"))}" class="ddp-btn-outline">${esc(currentLang === "fa" ? rdCfg.cta_fa : rdCfg.cta_en)}</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 6. News & Scientific Journal (3 Cards with Real/Editorial Photos & Date Badges) -->
+      <!-- 6. News & Scientific Journal -->
       <section class="py-14 sm:py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
@@ -790,6 +945,8 @@
       </section>`;
 
     bindImageFallbacks(appRoot);
+    initHeroCarousel(slides.length);
+    initStatCounters();
 
     document.getElementById("homeBandSearchForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -819,7 +976,7 @@
   }
 
   /* ============================================================
-     ROUTE 2: Products Archive (#/products) — CinnaGen-inspired
+     ROUTE 2: Products Archive (#/products)
      ============================================================ */
   function uniqueField(fn) {
     const set = new Set();
@@ -843,7 +1000,6 @@
               <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">${esc(t("products_title"))}</h1>
               <p class="text-sm text-[#475569] mt-1.5">${esc(t("products_sub"))}</p>
             </div>
-            <!-- CinnaGen-inspired Display Mode Tabs -->
             <div class="inline-flex items-center p-1 rounded-full bg-white border border-[#E7E9ED] self-start">
               ${[["categories", t("tab_categories")], ["az", t("tab_az")], ["latest", t("tab_latest")]].map(([m, lbl]) => `
                 <button type="button" data-mode="${m}" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${archiveState.mode === m ? "bg-[#0052CC] text-white" : "text-[#475569] hover:text-[#0A2540]"}">${esc(lbl)}</button>`).join("")}
@@ -871,7 +1027,6 @@
             </select>
           </div>
 
-          <!-- Pill Chips Bar -->
           <div class="flex flex-wrap gap-2 pt-1" role="tablist" aria-label="${esc(t("areas_title"))}">
             <button type="button" data-arch-area="" class="ddp-chip ${!archiveState.area ? "is-active" : ""}">
               <span>${esc(t("filter_all"))}</span>
@@ -910,7 +1065,14 @@
       document.getElementById("archCount").textContent = t("showing_count")(filtered.length, PRODUCTS.length);
       const mount = document.getElementById("archGrid");
       if (!filtered.length) {
-        mount.innerHTML = `<div class="rounded-2xl border border-dashed border-[#CBD5E1] py-16 text-center text-sm text-[#475569]">${esc(t("search_no_results"))}</div>`;
+        mount.innerHTML = `<div class="rounded-2xl border border-dashed border-[#CBD5E1] py-14 px-4 text-center space-y-4">
+          <p class="text-sm text-[#475569]">${esc(t("search_no_results"))}</p>
+          <button type="button" id="emptyResetBtn" class="ddp-btn-outline text-xs">${esc(t("filter_reset"))}</button>
+        </div>`;
+        document.getElementById("emptyResetBtn")?.addEventListener("click", () => {
+          archiveState = { area: "", q: "", mode: "categories", active: "", form: "", dose: "", showMore: false };
+          renderProductsArchive();
+        });
         return;
       }
 
@@ -966,6 +1128,7 @@
 
   /* ============================================================
      ROUTE 3: Single Product (#/products/{slug})
+     P1-7a separate <bdi dir="ltr"> dose chips, P2-2 / UXW-14 leaflet request
      ============================================================ */
   function renderSingleProduct(slug) {
     const p = PRODUCTS.find((x) => x.slug === slug);
@@ -975,14 +1138,13 @@
     const gen = pGeneric(p);
     const act = pActive(p);
     const form = pForm(p);
-    const dose = pDoseRaw(p) ? splitVals(pDoseRaw(p)).join(" | ") : t("pending_scientific");
+    const doses = pDoseParts(p);
+    const doseHtml = doses.length
+      ? `<div class="flex flex-wrap gap-1.5">${doses.map((d) => `<span class="ddp-dose-chip"><bdi dir="ltr" class="font-latin">${esc(currentLang === "en" ? d.replace("قرص", "Tablet").replace("شربت", "Syrup") : d)}</bdi></span>`).join("")}</div>`
+      : "—";
     const fb = fallbackSvg(nm);
     document.title = `${nm} — DDP`;
     if (metaDesc) metaDesc.setAttribute("content", `${nm} (${act}) — ${pSummary(p).slice(0, 140)}`);
-
-    const reviewRow = p.needs_scientific_review
-      ? `<tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold w-44">${esc(t("lbl_review"))}</th><td class="px-4 py-3 bg-[#FFFBEB] text-[#92400E] font-bold">${esc(t("pending_scientific"))}</td></tr>`
-      : "";
 
     appRoot.innerHTML = `
       <section class="py-10 sm:py-14 bg-[#F4F7FA] border-b border-[#E7E9ED]">
@@ -990,15 +1152,14 @@
           <a href="#/products" class="text-xs font-bold text-[#0052CC] hover:underline">${esc(t("back_products"))}</a>
           <div class="bg-white border border-[#E7E9ED] rounded-2xl p-6 sm:p-8 grid md:grid-cols-12 gap-8 items-center">
             <div class="md:col-span-5 aspect-[4/3] rounded-xl bg-[#F4F7FA] border border-[#E7E9ED] p-6 flex items-center justify-center">
-              <img src="${esc(safeImgSrc(p.featured_image, fb))}" data-fb="${esc(fb)}" alt="${esc(nm)}" class="max-w-full max-h-full object-contain" />
+              <img src="${esc(safeImgSrc(p.featured_image, fb))}" data-fb="${esc(fb)}" alt="${esc(nm)}" width="400" height="300" class="max-w-full max-h-full object-contain" />
             </div>
             <div class="md:col-span-7 space-y-4">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#EEF4FF] text-[#0052CC]">${esc(pAreaList(p).map(pAreaLabel).join(" | "))}</span>
-                ${p.needs_scientific_review ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-[#FFFBEB] text-[#92400E] border border-[#FCD34D]">${esc(t("pending_scientific"))}</span>` : ""}
               </div>
               <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">${esc(nm)}</h1>
-              <p class="text-sm text-[#475569] ${/^[A-Za-z]/.test(act) ? "font-latin" : ""}">${esc(gen !== t("pending_scientific") ? `${gen} — ${act}` : act)}</p>
+              <p class="text-sm text-[#475569]">${gen !== "—" ? `${esc(gen)} — ` : ""}<bdi dir="ltr" class="${/^[A-Za-z]/.test(act) ? "font-latin" : ""}">${esc(act)}</bdi></p>
               <div class="pt-2">
                 <h2 class="text-sm font-bold text-[#0A2540] mb-1.5">${esc(t("lbl_summary"))}</h2>
                 <p class="text-sm text-[#334155] leading-8">${esc(pSummary(p))}</p>
@@ -1016,12 +1177,11 @@
               <table class="w-full text-sm">
                 <tbody class="divide-y divide-[#E7E9ED]">
                   <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold w-44">${esc(t("lbl_generic"))}</th><td class="px-4 py-3">${esc(gen)}</td></tr>
-                  <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold">${esc(t("lbl_active"))}</th><td class="px-4 py-3 font-latin">${esc(act)}</td></tr>
+                  <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold">${esc(t("lbl_active"))}</th><td class="px-4 py-3"><bdi dir="ltr" class="${/^[A-Za-z]/.test(act) ? "font-latin" : ""}">${esc(act)}</bdi></td></tr>
                   <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold">${esc(t("lbl_class"))}</th><td class="px-4 py-3">${esc(pClass(p))}</td></tr>
                   <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold">${esc(t("lbl_form"))}</th><td class="px-4 py-3">${esc(form)}</td></tr>
-                  <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold">${esc(t("lbl_dose"))}</th><td class="px-4 py-3 ${pDoseRaw(p) ? "font-latin" : "text-[#92400E] font-bold"}"><bdi dir="${pDoseRaw(p) ? "ltr" : "auto"}">${esc(dose)}</bdi></td></tr>
-                  <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold">${esc(t("lbl_downloads"))}</th><td class="px-4 py-3 text-[#475569]">${esc(t("lbl_downloads_none"))}</td></tr>
-                  ${reviewRow}
+                  <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold">${esc(t("lbl_dose"))}</th><td class="px-4 py-3">${doseHtml}</td></tr>
+                  <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold">${esc(t("lbl_downloads"))}</th><td class="px-4 py-3 text-[#475569]">${esc(t("lbl_downloads_none"))} <button type="button" id="reqLeafletBtn" class="font-bold text-[#0052CC] hover:underline ms-1">${esc(t("lbl_downloads_req"))}</button></td></tr>
                 </tbody>
               </table>
             </div>
@@ -1042,15 +1202,21 @@
                 <input name="full_name" required maxlength="100" class="ddp-input" placeholder="${esc(t("form_name"))}" />
                 <input name="email" type="email" required maxlength="120" class="ddp-input font-latin" placeholder="${esc(t("form_email"))}" />
               </div>
-              <textarea name="message" rows="3" required maxlength="1000" class="ddp-input" placeholder="${esc(t("form_msg"))}"></textarea>
+              <textarea id="singleInqMsg" name="message" rows="3" required maxlength="1000" class="ddp-input" placeholder="${esc(t("form_msg"))}"></textarea>
               <button type="submit" class="ddp-btn-primary">${esc(t("form_submit"))}</button>
-              <div id="singleInqFb" class="hidden text-xs font-bold text-[#92400E]"></div>
+              <div id="singleInqFb" class="hidden text-xs font-bold text-[#92400E]" role="status"></div>
             </form>
           </div>
         </div>
       </section>`;
 
     bindImageFallbacks(appRoot);
+    document.getElementById("reqLeafletBtn")?.addEventListener("click", () => {
+      const msg = document.getElementById("singleInqMsg");
+      if (msg) msg.value = currentLang === "fa" ? `درخواست دریافت برگه راهنمای رسمی داروی ${nm}` : `Requesting the official leaflet for ${nm}`;
+      document.getElementById("singleInquiryForm")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => msg?.focus(), 350);
+    });
     document.getElementById("singleInquiryForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const fbEl = document.getElementById("singleInqFb");
@@ -1060,27 +1226,22 @@
   }
 
   /* ============================================================
-     ROUTE 4: About & History (#/about)
+     ROUTE 4: About & History (#/about) — P0-7 clean (no internal leaks or duplicated dept)
      ============================================================ */
   function renderAbout() {
     document.title = `${t("about_page_title")} — DDP`;
+    if (metaDesc) metaDesc.setAttribute("content", t("about_page_sub"));
     const ab = STATIC.about || {};
-    const intros = currentLang === "en" ? (EN.about.intros || []) : (ab.intro_paragraphs || []);
-    const policyArr = currentLang === "en"
-      ? (EN.about.policy || [])
-      : [].concat(ab.policy?.intro || [], ab.policy?.bullets || []);
-    const missionArr = currentLang === "en"
-      ? (EN.about.mission || [])
-      : (ab.mission?.paragraphs || []);
-    const visionArr = currentLang === "en"
-      ? (EN.about.vision || [])
-      : (ab.vision?.paragraphs || []);
-    const timeline = ab.timeline || [];
-    const depts = ab.departments || [];
+    const intros = (currentLang === "en" ? (EN.about.intros || []) : (ab.intro_paragraphs || [])).map(cleanPublicText);
+    const policyArr = (currentLang === "en" ? (EN.about.policy || []) : [].concat(ab.policy?.intro || [], ab.policy?.bullets || [])).map(cleanPublicText);
+    const missionArr = (currentLang === "en" ? (EN.about.mission || []) : (ab.mission?.paragraphs || [])).map(cleanPublicText);
+    const visionArr = (currentLang === "en" ? (EN.about.vision || []) : (ab.vision?.paragraphs || [])).map(cleanPublicText);
+    const timeline = (ab.timeline || []).filter((it) => !it.needs_management_review);
+    const depts = (ab.departments || []).filter((d) => !d.needs_management_review);
 
     appRoot.innerHTML = `
       <section class="relative bg-[#0A2540] text-white overflow-hidden">
-        <img src="assets/img/about-qc-brand.jpg" alt="${esc(t("about_page_title"))}" class="w-full h-[300px] sm:h-[360px] object-cover opacity-35" />
+        <img src="assets/img/about-qc-brand.jpg" alt="${esc(t("about_page_title"))}" width="1200" height="900" class="w-full h-[300px] sm:h-[360px] object-cover opacity-35" />
         <div class="absolute inset-0 flex items-center">
           <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-2">
             <h1 class="text-3xl sm:text-4xl font-extrabold">${esc(t("about_page_title"))}</h1>
@@ -1115,16 +1276,14 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <h2 class="text-2xl font-extrabold text-[#0A2540]">${esc(t("about_timeline"))}</h2>
           <div class="space-y-3">
-            ${timeline.map((it, idx) => {
-              const enIt = (EN.about.timeline || [])[idx] || {};
-              const txt = currentLang === "en" ? (enIt.text || it.text) : it.text;
+            ${timeline.map((it) => {
+              const rawIdx = (ab.timeline || []).indexOf(it);
+              const enIt = (EN.about.timeline || [])[rawIdx] || {};
+              const txt = cleanPublicText(currentLang === "en" ? (enIt.text || it.text) : it.text);
               const yr = currentLang === "en" ? (enIt.year || it.year) : it.year;
-              return `<div class="rounded-xl border ${it.needs_management_review ? "border-[#FCD34D] bg-[#FFFBEB]" : "border-[#E7E9ED] bg-white"} p-5 flex flex-col sm:flex-row gap-3 sm:gap-6 items-start">
+              return `<div class="rounded-xl border border-[#E7E9ED] bg-white p-5 flex flex-col sm:flex-row gap-3 sm:gap-6 items-start">
                 <span class="px-3 py-1 rounded-full bg-[#0A2540] text-white text-xs font-bold shrink-0">${esc(yr)}</span>
-                <div class="space-y-1.5 min-w-0">
-                  ${it.needs_management_review ? `<span class="inline-block text-[11px] font-bold text-[#92400E] bg-white border border-[#FCD34D] px-2.5 py-0.5 rounded-full">${esc(t("pending_mgmt"))}</span>` : ""}
-                  <p class="text-sm text-[#334155] leading-7">${esc(txt)}</p>
-                </div>
+                <p class="text-sm text-[#334155] leading-7">${esc(txt)}</p>
               </div>`;
             }).join("")}
           </div>
@@ -1135,15 +1294,13 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <h2 class="text-2xl font-extrabold text-[#0A2540]">${esc(t("about_depts"))}</h2>
           <div class="grid sm:grid-cols-2 gap-4">
-            ${depts.map((d, idx) => {
-              const enD = (EN.about.depts || [])[idx] || {};
-              const title = currentLang === "en" ? (enD.name || enD.title || d.name || d.title || "") : (d.name || d.title || "");
-              const body = currentLang === "en" ? (enD.description || enD.body || d.description || d.body || "") : (d.description || d.body || "");
-              return `<div class="rounded-2xl border ${d.needs_management_review ? "border-[#FCD34D] bg-[#FFFBEB]" : "border-[#E7E9ED] bg-[#F4F7FA]"} p-5 space-y-2">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="font-bold text-[#0A2540]">${esc(title)}</h3>
-                  ${d.needs_management_review ? `<span class="text-[11px] font-bold text-[#92400E]">${esc(t("pending_mgmt"))}</span>` : ""}
-                </div>
+            ${depts.map((d) => {
+              const rawIdx = (ab.departments || []).indexOf(d);
+              const enD = (EN.about.depts || [])[rawIdx] || {};
+              const title = currentLang === "en" ? (enD.name || enD.title || d.name || "") : (d.name || "");
+              const body = cleanPublicText(currentLang === "en" ? (enD.description || enD.body || d.description || "") : (d.description || ""));
+              return `<div class="rounded-2xl border border-[#E7E9ED] bg-[#F4F7FA] p-5 space-y-2">
+                <h3 class="font-bold text-[#0A2540]">${esc(title)}</h3>
                 <p class="text-xs sm:text-sm text-[#475569] leading-7">${esc(body)}</p>
               </div>`;
             }).join("")}
@@ -1153,17 +1310,18 @@
   }
 
   /* ============================================================
-     ROUTE 5: Quality & R&D (#/quality-rd)
+     ROUTE 5: Quality & Research (#/quality-rd)
      ============================================================ */
   function renderQualityRd() {
     document.title = `${t("rd_page_title")} — DDP`;
+    if (metaDesc) metaDesc.setAttribute("content", t("rd_page_sub"));
     const blocks = currentLang === "fa" ? [
-      { img: "assets/img/rd-glassware.jpg", tag: "تحقیق و توسعه", title: "فرمولاسیون تخصصی و انتقال فناوری", body: "طراحی و بهینه‌سازی اشکال دارویی روکش‌دار، دولایه، پیوسته‌رهش، بازشونده در دهان و فرآورده‌های گیاهی با تکیه بر داده‌های علمی و مستندسازی دقیق." },
-      { img: "assets/img/placeholder-lab-qc.jpg", tag: "کنترل کیفیت (QC)", title: "آزمون‌های تحلیلی و تضمین کیفیت", body: "اجرای آزمون‌های فیزیکوشیمیایی، میکروبی و آنالیز دستگاهی مواد اولیه و محصول نهایی در تمام مراحل تولید و پیش از آزادسازی." },
+      { img: "assets/img/rd-glassware.jpg", tag: "پژوهش و فرمولاسیون", title: "فرمولاسیون تخصصی و انتقال فناوری", body: "طراحی و بهینه‌سازی اشکال دارویی روکش‌دار، دولایه، پیوسته‌رهش، بازشونده در دهان و فرآورده‌های گیاهی با تکیه بر داده‌های علمی و مستندسازی دقیق." },
+      { img: "assets/img/placeholder-lab-qc.jpg", tag: "کنترل کیفیت (QC)", title: "آزمون‌های آنالیز دستگاهی و تضمین کیفیت", body: "اجرای آزمون‌های فیزیکوشیمیایی، میکروبی و آنالیز دستگاهی مطابق ضوابط برای سری‌های منتخب و دوره‌ای پیش از آزادسازی." },
       { img: "assets/img/placeholder-stability-study.jpg", tag: "مطالعات پایداری", title: "پایش پیوسته پایداری و ایمنی", body: "نگهداری و پایش نمونه‌ها در شرایط کنترل‌شده دمایی و رطوبتی جهت تضمین حفظ کیفیت و اثربخشی دارو تا پایان عمر قفسه‌ای." }
     ] : [
-      { img: "assets/img/rd-glassware.jpg", tag: "R&D", title: "Specialized Formulation & Tech Transfer", body: "Development and optimization of film-coated, bilayer, extended-release, ODT, and herbal dosage forms guided by scientific documentation." },
-      { img: "assets/img/placeholder-lab-qc.jpg", tag: "Quality Control", title: "Analytical Testing & Quality Assurance", body: "Physicochemical, microbiological, and instrumental testing of raw materials and finished products prior to batch release." },
+      { img: "assets/img/rd-glassware.jpg", tag: "Research & Formulation", title: "Specialized Formulation & Tech Transfer", body: "Development and optimization of film-coated, bilayer, extended-release, ODT, and herbal dosage forms guided by scientific documentation." },
+      { img: "assets/img/placeholder-lab-qc.jpg", tag: "Quality Control", title: "Instrumental Analysis & Quality Assurance", body: "Physicochemical, microbiological, and compliant instrumental testing on selected and periodic production batches prior to release." },
       { img: "assets/img/placeholder-stability-study.jpg", tag: "Stability", title: "Ongoing Stability & Safety Monitoring", body: "Controlled temperature and humidity testing ensuring consistent potency, safety, and efficacy across shelf life." }
     ];
 
@@ -1179,7 +1337,7 @@
           ${blocks.map((b, i) => `
             <div class="grid md:grid-cols-12 gap-8 items-center">
               <div class="md:col-span-6 ${i % 2 === 1 ? "md:order-2" : ""}">
-                <img src="${esc(b.img)}" alt="${esc(b.title)}" class="w-full aspect-[4/3] object-cover rounded-2xl border border-[#E7E9ED]" />
+                <img src="${esc(b.img)}" alt="${esc(b.title)}" width="1200" height="900" class="w-full aspect-[4/3] object-cover rounded-2xl border border-[#E7E9ED]" />
               </div>
               <div class="md:col-span-6 space-y-3 ${i % 2 === 1 ? "md:order-1" : ""}">
                 <span class="text-xs font-bold text-[#0F766E]">${esc(b.tag)}</span>
@@ -1199,10 +1357,11 @@
   }
 
   /* ============================================================
-     ROUTE 6: News Hub (#/news) + Readers (#/articles/{slug}, #/news/{slug})
+     ROUTE 6: News Hub (#/news) + Readers
      ============================================================ */
   function renderNewsHub() {
     document.title = `${t("news_page_title")} — DDP`;
+    if (metaDesc) metaDesc.setAttribute("content", t("news_page_sub"));
     const all = getNewsItems();
     const list = newsFilter === "all" ? all : all.filter((x) => x.type === newsFilter);
 
@@ -1222,7 +1381,7 @@
           ${list.map((n) => `
             <a href="${esc(n.href)}" class="ddp-news-card group">
               <div class="relative aspect-[16/9] bg-[#F4F7FA] overflow-hidden">
-                <img src="${esc(n.img)}" alt="${esc(n.title)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
+                <img src="${esc(n.img)}" alt="${esc(n.title)}" width="1280" height="720" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
                 <span class="ddp-date-badge">${esc(n.date)}</span>
               </div>
               <div class="p-5 flex flex-col flex-1 gap-2">
@@ -1252,6 +1411,7 @@
     const paras = currentLang === "en" ? (enObj.paragraphs || src.paragraphs || []) : (src.paragraphs || []);
     const img = kind === "article" ? "assets/img/article-diabetes-ckd.jpg" : "assets/img/congress-cardio-25.jpg";
     document.title = `${title} — DDP`;
+    if (metaDesc) metaDesc.setAttribute("content", src.meta_description || title);
 
     appRoot.innerHTML = `
       <article class="py-10 sm:py-14 bg-[#F4F7FA]">
@@ -1265,7 +1425,7 @@
               </div>
               <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] leading-[1.45]">${esc(title)}</h1>
             </header>
-            <img src="${esc(img)}" alt="${esc(title)}" class="w-full aspect-[16/9] object-cover rounded-xl border border-[#E7E9ED]" />
+            <img src="${esc(img)}" alt="${esc(title)}" width="1280" height="720" class="w-full aspect-[16/9] object-cover rounded-xl border border-[#E7E9ED]" />
             <div class="space-y-4 text-sm sm:text-[15px] text-[#1E293B] leading-8">
               ${paras.map((p) => `<p>${esc(p)}</p>`).join("")}
             </div>
@@ -1279,8 +1439,10 @@
      ============================================================ */
   function renderContact() {
     document.title = `${t("contact_page_title")} — DDP`;
+    if (metaDesc) metaDesc.setAttribute("content", t("contact_page_sub"));
     const addr = currentLang === "fa" ? META.address : (EN.meta.address || META.address);
-    const hrs = currentLang === "fa" ? META.working_hours : (EN.meta.working_hours || META.working_hours);
+    const hrs = formatWorkingHours(META.working_hours);
+    const waNum = getWhatsappDisplay();
 
     appRoot.innerHTML = `
       <section class="bg-[#F4F7FA] border-b border-[#E7E9ED] py-10 sm:py-12">
@@ -1292,25 +1454,42 @@
       <section class="py-12 bg-white space-y-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8">
           <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
-            <div class="border border-[#E7E9ED] rounded-2xl p-5 space-y-1">
-              <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_phone"))}</div>
-              <a href="${esc(safeUrl(META.phone_href))}" class="text-[15px] font-bold text-[#0A2540] hover:text-[#0052CC] font-latin"><bdi dir="ltr">${esc(META.phone_display)}</bdi></a>
+            <div class="border border-[#E7E9ED] rounded-2xl p-5 flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-full bg-[#0A2540] text-white inline-flex items-center justify-center shrink-0">${phoneIconSvg("w-4 h-4")}</span>
+              <div>
+                <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_phone"))}</div>
+                <a href="${esc(safeUrl(META.phone_href))}" class="text-[15px] font-bold text-[#0A2540] hover:text-[#0052CC] font-latin"><bdi dir="ltr">${esc(META.phone_display)}</bdi></a>
+              </div>
             </div>
-            <div class="border border-[#E7E9ED] rounded-2xl p-5 space-y-1">
-              <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_wa"))}</div>
-              <a href="${esc(safeUrl(META.whatsapp_href))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-[15px] font-bold text-[#0A2540] hover:text-[#0052CC] font-latin">${whatsappSvg("w-5 h-5")}<bdi dir="ltr">09042804953</bdi></a>
+            <div class="border border-[#E7E9ED] rounded-2xl p-5 flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-full inline-flex items-center justify-center shrink-0">${whatsappSvg("w-10 h-10")}</span>
+              <div>
+                <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_wa"))}</div>
+                <a href="${esc(safeUrl(META.whatsapp_href))}" target="_blank" rel="noopener noreferrer" class="text-[15px] font-bold text-[#0A2540] hover:text-[#0052CC] font-latin"><bdi dir="ltr">${esc(waNum)}</bdi></a>
+              </div>
             </div>
-            <div class="border border-[#E7E9ED] rounded-2xl p-5 space-y-1">
-              <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_email"))}</div>
-              <a href="mailto:${esc(META.email)}" class="text-[15px] font-bold text-[#0A2540] hover:text-[#0052CC] font-latin break-all"><bdi dir="ltr">${esc(META.email)}</bdi></a>
+            <div class="border border-[#E7E9ED] rounded-2xl p-5 flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-full bg-[#0A2540] text-white inline-flex items-center justify-center shrink-0">${emailIconSvg("w-4 h-4")}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_email"))}</div>
+                <a href="mailto:${esc(META.email)}" class="text-[15px] font-bold text-[#0A2540] hover:text-[#0052CC] font-latin break-all"><bdi dir="ltr">${esc(META.email)}</bdi></a>
+              </div>
             </div>
-            <div class="border border-[#E7E9ED] rounded-2xl p-5 space-y-1">
-              <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_hours"))}</div>
-              <div class="text-sm font-bold text-[#0A2540]">${esc(hrs)}</div>
+            <div class="border border-[#E7E9ED] rounded-2xl p-5 flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-full bg-[#0A2540] text-white inline-flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </span>
+              <div>
+                <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_hours"))}</div>
+                <div class="text-sm font-bold text-[#0A2540]">${esc(hrs)}</div>
+              </div>
             </div>
-            <div class="border border-[#E7E9ED] bg-[#F4F7FA] rounded-2xl p-5 sm:col-span-2 space-y-1">
-              <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_address"))}</div>
-              <div class="text-sm font-bold text-[#0A2540] leading-7">${esc(addr)}</div>
+            <div class="border border-[#E7E9ED] bg-[#F4F7FA] rounded-2xl p-5 sm:col-span-2 flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-full bg-[#0A2540] text-white inline-flex items-center justify-center shrink-0">${locationIconSvg("w-4 h-4")}</span>
+              <div>
+                <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_address"))}</div>
+                <div class="text-sm font-bold text-[#0A2540] leading-7">${esc(addr)}</div>
+              </div>
             </div>
           </div>
           <div class="lg:col-span-6 border border-[#E7E9ED] bg-[#F4F7FA] rounded-2xl p-6 space-y-4">
@@ -1323,7 +1502,7 @@
               <input name="email" type="email" required maxlength="120" class="ddp-input font-latin" placeholder="${esc(t("form_email"))}" />
               <textarea name="message" rows="4" required maxlength="1000" class="ddp-input" placeholder="${esc(t("form_msg"))}"></textarea>
               <button type="submit" class="ddp-btn-primary">${esc(t("form_submit"))}</button>
-              <div id="contactPageFb" class="hidden text-xs font-bold text-[#92400E]"></div>
+              <div id="contactPageFb" class="hidden text-xs font-bold text-[#92400E]" role="status"></div>
             </form>
           </div>
         </div>
@@ -1350,10 +1529,11 @@
   }
 
   /* ============================================================
-     ROUTE 8: 4-Step ADR Reporting Wizard (#/adr) — Preserved
+     ROUTE 8: 4-Step ADR Wizard (#/adr) — P0-2, P0-3, P0-4, P1-13
      ============================================================ */
   function renderAdrPage() {
     document.title = `${t("adr_title")} — DDP`;
+    if (metaDesc) metaDesc.setAttribute("content", t("adr_sub"));
     const d = adrState.data;
     const step = adrState.step;
     const ageMax = d.age_unit === "ماه" ? 1500 : (d.age_unit === "روز" ? 45000 : 125);
@@ -1365,6 +1545,7 @@
         <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_last"))}</label><input data-adr="last" value="${esc(d.last || "")}" required maxlength="80" class="ddp-input" /></div>
         <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_role"))}</label><select data-adr="role" class="ddp-select">${["بیمار", "همراه بیمار", "پزشک", "داروساز", "کادر درمان"].map((v) => `<option value="${esc(v)}" ${d.role === v ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></div>
         <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_mobile"))}</label><input data-adr="mobile" type="tel" dir="ltr" value="${esc(d.mobile || "")}" required maxlength="20" class="ddp-input font-latin" /></div>
+        <div class="sm:col-span-2"><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_email"))}</label><input data-adr="email" type="email" dir="ltr" value="${esc(d.email || "")}" maxlength="120" class="ddp-input font-latin" /></div>
       </div>`;
     } else if (step === 2) {
       stepHtml = `<div class="grid sm:grid-cols-2 gap-4">
@@ -1374,17 +1555,20 @@
         <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_preg"))}</label><select data-adr="preg" class="ddp-select"><option value="نامشخص">نامشخص / کاربرد ندارد</option><option value="باردار" ${d.preg === "باردار" ? "selected" : ""}>باردار</option><option value="شیرده" ${d.preg === "شیرده" ? "selected" : ""}>شیرده</option></select></div>
       </div>`;
     } else if (step === 3) {
-      stepHtml = `<div class="grid sm:grid-cols-3 gap-4">
+      stepHtml = `<div class="grid sm:grid-cols-2 gap-4">
         <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_drug"))}</label><input data-adr="drug" value="${esc(d.drug || "")}" required maxlength="120" class="ddp-input" /></div>
         <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_dose_in"))}</label><input data-adr="dose" dir="auto" value="${esc(d.dose || "")}" maxlength="80" placeholder="500 mg" class="ddp-input" /></div>
         <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_route"))}</label><input data-adr="route" value="${esc(d.route || "")}" maxlength="80" class="ddp-input" /></div>
+        <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_indication"))}</label><input data-adr="indication" value="${esc(d.indication || "")}" maxlength="120" class="ddp-input" /></div>
+        <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_start"))}</label><input data-adr="drug_start" type="date" value="${esc(d.drug_start || "")}" class="ddp-input font-latin" /></div>
+        <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_stop"))}</label><input data-adr="drug_stop" type="date" value="${esc(d.drug_stop || "")}" class="ddp-input font-latin" /></div>
       </div>`;
     } else {
       stepHtml = `<div class="space-y-4">
         <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_desc"))}</label><textarea data-adr="desc" rows="4" required maxlength="2000" class="ddp-input">${esc(d.desc || "")}</textarea></div>
         <div class="grid sm:grid-cols-2 gap-4">
-          <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_serious"))}</label><select data-adr="serious" required class="ddp-select"><option value="">${esc(t("adr_choose"))}</option>${["غیرجدی", "نیاز به بستری", "تهدیدکننده حیات", "ناتوانی پایدار", "سایر موارد مهم"].map((v) => `<option value="${esc(v)}" ${d.serious === v ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></div>
-          <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_outcome"))}</label><select data-adr="outcome" class="ddp-select"><option value="">${esc(t("adr_choose"))}</option>${["بهبود یافته", "در حال بهبود", "بهبود نیافته", "نامشخص"].map((v) => `<option value="${esc(v)}" ${d.outcome === v ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></div>
+          <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_serious"))}</label><select data-adr="serious" required class="ddp-select"><option value="">${esc(t("adr_choose"))}</option>${["غیرجدی", "نیاز به بستری", "تهدیدکننده حیات", "ناتوانی پایدار", "فوت", "سایر موارد مهم"].map((v) => `<option value="${esc(v)}" ${d.serious === v ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></div>
+          <div><label class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("adr_outcome"))}</label><select data-adr="outcome" class="ddp-select"><option value="">${esc(t("adr_choose"))}</option>${["بهبود یافته", "در حال بهبود", "بهبود با عارضه ماندگار", "بهبود نیافته", "فوت", "نامشخص"].map((v) => `<option value="${esc(v)}" ${d.outcome === v ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></div>
         </div>
         <label class="flex items-start gap-2.5 text-xs text-[#7F1D1D] bg-[#FEF2F2] border border-[#FECACA] rounded-xl p-3.5 cursor-pointer">
           <input data-adr="consent" type="checkbox" required ${d.consent ? "checked" : ""} class="mt-0.5 accent-[#B91C1C]" />
@@ -1407,51 +1591,100 @@
         </div>
       </section>
       <section class="py-10 sm:py-14 bg-[#F4F7FA]">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-6">
-          <div class="flex items-center justify-between gap-2 text-xs font-bold text-[#475569]">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-5">
+          <!-- Stepper Locked to maxStep (P0-2) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#475569]">
             <span>${esc(t("adr_step_of")(step))} — ${esc(t("adr_steps")[step - 1])}</span>
-            <div class="flex gap-1.5">${[1, 2, 3, 4].map((n) => `<span class="w-8 h-1.5 rounded-full ${n <= step ? "bg-[#B91C1C]" : "bg-[#CBD5E1]"}"></span>`).join("")}</div>
+            <div class="flex gap-1.5">
+              ${[1, 2, 3, 4].map((n) => `<button type="button" data-adr-jump="${n}" ${n > adrState.maxStep ? "disabled" : ""} class="w-8 h-2 rounded-full transition-colors ${n <= step ? "bg-[#B91C1C]" : (n <= adrState.maxStep ? "bg-[#FCA5A5]" : "bg-[#CBD5E1] cursor-not-allowed")}" aria-label="${esc(t("adr_step_of")(n))}"></button>`).join("")}
+            </div>
           </div>
-          ${adrState.done ? `<div class="rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] p-5 text-sm text-[#065F46] font-semibold leading-7">${esc(t("adr_demo_done"))}</div>` : `
+          ${adrState.done ? `<div class="rounded-xl bg-[#FFFBEB] border border-[#FCD34D] p-5 space-y-3 text-sm text-[#92400E] font-semibold leading-7" role="status">
+            <p>${esc(t("adr_demo_done"))}</p>
+            <button type="button" id="adrResetAllBtn" class="ddp-btn-outline text-xs">${esc(t("adr_clear"))}</button>
+          </div>` : `
           <form id="adrWizardForm" class="bg-white border border-[#E7E9ED] rounded-2xl p-6 space-y-6">
+            <p class="text-xs text-[#92400E] bg-[#FFFBEB] border border-[#FCD34D] rounded-lg p-3">${esc(t("form_demo_note"))}</p>
             ${stepHtml}
-            <div class="flex items-center justify-between pt-4 border-t border-[#E7E9ED]">
-              <button id="adrPrevBtn" type="button" class="ddp-btn-outline ${step === 1 ? "invisible" : ""}">${esc(t("adr_prev"))}</button>
+            <div id="adrErrBox" class="hidden text-xs font-bold text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded-lg p-3" role="alert"></div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E7E9ED]">
+              <div class="flex items-center gap-2">
+                <button id="adrPrevBtn" type="button" class="ddp-btn-outline ${step === 1 ? "invisible" : ""}">${esc(t("adr_prev"))}</button>
+                <button id="adrClearBtn" type="button" class="ddp-btn-outline text-xs py-2 px-4 text-[#475569] hover:text-[#B91C1C] hover:border-[#FECACA]">${esc(t("adr_clear"))}</button>
+              </div>
               <button type="submit" class="${step === 4 ? "ddp-btn-safety" : "ddp-btn-primary"}">${esc(step === 4 ? t("adr_finish") : t("adr_next"))}</button>
             </div>
           </form>`}
         </div>
       </section>`;
 
-    if (!adrState.done) {
-      const form = document.getElementById("adrWizardForm");
-      form.querySelectorAll("[data-adr]").forEach((el) => {
-        el.addEventListener("input", () => { adrState.dirty = true; });
-        el.addEventListener("change", () => {
-          adrState.dirty = true;
-          if (el.id === "adrAgeUnit") {
-            const ageEl = document.getElementById("adrAgeIn");
-            if (ageEl) ageEl.max = el.value === "ماه" ? "1500" : (el.value === "روز" ? "45000" : "125");
-          }
-        });
-      });
-      document.getElementById("adrPrevBtn")?.addEventListener("click", () => {
-        saveAdrFields(form);
-        adrState.step = Math.max(1, adrState.step - 1);
+    if (adrState.done) {
+      document.getElementById("adrResetAllBtn")?.addEventListener("click", () => {
+        adrState = { step: 1, maxStep: 1, dirty: false, done: false, data: {} };
         renderAdrPage();
       });
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        saveAdrFields(form);
-        if (adrState.step < 4) {
-          adrState.step += 1;
-        } else {
-          adrState.done = true;
-          adrState.dirty = false;
-        }
-        renderAdrPage();
-      });
+      return;
     }
+
+    const form = document.getElementById("adrWizardForm");
+    const errBox = document.getElementById("adrErrBox");
+    form.querySelectorAll("[data-adr]").forEach((el) => {
+      el.addEventListener("input", () => { adrState.dirty = true; });
+      el.addEventListener("change", () => {
+        adrState.dirty = true;
+        if (el.id === "adrAgeUnit") {
+          const ageEl = document.getElementById("adrAgeIn");
+          if (ageEl) ageEl.max = el.value === "ماه" ? "1500" : (el.value === "روز" ? "45000" : "125");
+        }
+      });
+    });
+    appRoot.querySelectorAll("[data-adr-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = Number(btn.getAttribute("data-adr-jump"));
+        if (target <= adrState.maxStep) {
+          saveAdrFields(form);
+          adrState.step = target;
+          renderAdrPage();
+        }
+      });
+    });
+    document.getElementById("adrPrevBtn")?.addEventListener("click", () => {
+      saveAdrFields(form);
+      adrState.step = Math.max(1, adrState.step - 1);
+      renderAdrPage();
+    });
+    document.getElementById("adrClearBtn")?.addEventListener("click", () => {
+      adrState = { step: 1, maxStep: 1, dirty: false, done: false, data: {} };
+      renderAdrPage();
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      saveAdrFields(form);
+      const dAll = adrState.data;
+      if (adrState.step === 2) {
+        const max = dAll.age_unit === "ماه" ? 1500 : (dAll.age_unit === "روز" ? 45000 : 125);
+        const ageNum = Number(dAll.age);
+        if (dAll.age === "" || Number.isNaN(ageNum) || ageNum < 0 || ageNum > max) {
+          errBox.textContent = t("adr_err_age");
+          errBox.classList.remove("hidden");
+          return;
+        }
+      }
+      if (adrState.step < 4) {
+        adrState.step += 1;
+        adrState.maxStep = Math.max(adrState.maxStep, adrState.step);
+      } else {
+        const max = dAll.age_unit === "ماه" ? 1500 : (dAll.age_unit === "روز" ? 45000 : 125);
+        const ageNum = Number(dAll.age);
+        if (!dAll.first || !dAll.last || !dAll.mobile || !dAll.drug || !dAll.desc || !dAll.serious || !dAll.consent || Number.isNaN(ageNum) || ageNum < 0 || ageNum > max) {
+          errBox.textContent = t("adr_err_required");
+          errBox.classList.remove("hidden");
+          return;
+        }
+        adrState = { step: 1, maxStep: 1, dirty: false, done: true, data: {} }; // Wipe PII immediately (P1-13)
+      }
+      renderAdrPage();
+    });
   }
 
   function saveAdrFields(form) {
@@ -1462,6 +1695,7 @@
   }
 
   function renderNotFound() {
+    document.title = t("not_found_title");
     appRoot.innerHTML = `<section class="py-24 text-center px-4 space-y-4">
       <div class="text-6xl font-extrabold text-[#0052CC] font-latin">404</div>
       <h1 class="text-2xl font-extrabold text-[#0A2540]">${esc(t("not_found_t"))}</h1>
@@ -1470,15 +1704,18 @@
     </section>`;
   }
 
-  /* Quick Search Overlay */
+  /* Quick Search Overlay with Focus Trap & Restore Focus (P1-2) */
   function openQuickSearch() {
+    lastFocusedEl = document.activeElement;
     quickSearchOverlay.classList.remove("hidden");
     quickSearchInput.value = "";
     renderQuickResults("");
     setTimeout(() => quickSearchInput.focus(), 40);
   }
   function closeQuickSearchOverlay() {
+    if (quickSearchOverlay.classList.contains("hidden")) return;
     quickSearchOverlay.classList.add("hidden");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") lastFocusedEl.focus();
   }
   function renderQuickResults(rawQ) {
     const q = norm(rawQ);
@@ -1493,7 +1730,7 @@
           <div class="text-sm font-bold text-[#0A2540] truncate">${esc(pName(p))}</div>
           <div class="text-xs text-[#475569] truncate">${esc(pGeneric(p))}</div>
         </div>
-        <span class="text-xs font-semibold text-[#0F766E] font-latin shrink-0">${esc(pDoseShort(p))}</span>
+        <span class="text-xs font-semibold text-[#0F766E] font-latin shrink-0">${esc(pDoseFirst(p))}</span>
       </a>`).join("") +
       `<div class="border-t border-[#E7E9ED] mt-1 pt-2 px-3 pb-1"><a href="#/products${rawQ.trim() ? "?q=" + encodeURIComponent(rawQ.trim()) : ""}" class="text-xs font-bold text-[#0052CC] hover:underline">${esc(t("search_view_all"))}</a></div>`;
     quickSearchResults.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeQuickSearchOverlay));
@@ -1511,9 +1748,10 @@
         history.pushState(null, "", "#/adr");
         return;
       }
-      adrState = { step: 1, dirty: false, done: false, data: {} };
+      adrState = { step: 1, maxStep: 1, dirty: false, done: false, data: {} }; // Wipe PII on confirm leave (P1-13)
     }
     lastRoute = raw;
+    stopHeroAutoplay();
 
     megaProductsPanel.classList.add("hidden");
     megaProductsBtn.setAttribute("aria-expanded", "false");
@@ -1572,8 +1810,21 @@
   quickSearchOverlay.addEventListener("click", (e) => { if (e.target === quickSearchOverlay) closeQuickSearchOverlay(); });
   quickSearchInput.addEventListener("input", (e) => renderQuickResults(e.target.value));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeQuickSearchOverlay(); megaProductsPanel.classList.add("hidden"); }
+    if (e.key === "Escape") {
+      closeQuickSearchOverlay();
+      megaProductsPanel.classList.add("hidden");
+      megaProductsBtn.setAttribute("aria-expanded", "false");
+      mobileMenu.classList.add("hidden");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+    }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openQuickSearch(); }
+    if (e.key === "Tab" && !quickSearchOverlay.classList.contains("hidden")) {
+      const f = Array.from(quickSearchOverlay.querySelectorAll("a[href], button:not([disabled]), input"));
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
   window.addEventListener("hashchange", () => route(true));
 
