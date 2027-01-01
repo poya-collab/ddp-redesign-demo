@@ -18,8 +18,8 @@
   <link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Local Compiled Styles (Zero External CDN Dependency) -->
-  <link rel="stylesheet" href="assets/css/tailwind.min.css?v=3.2" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=3.2" />
+  <link rel="stylesheet" href="assets/css/tailwind.min.css?v=4.0" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=4.0" />
 </head>
 <body class="bg-white text-[#0F172A] antialiased">
 
@@ -108,6 +108,9 @@
     </div>
   </div>
 
+  <!-- Subtle Reading Progress Bar (Articles / About / Long Editorial Pages; hidden on ADR) -->
+  <div id="ddpReadProgress" class="ddp-read-progress" aria-hidden="true"></div>
+
   <!-- WP: front-page.php / Multi-page Route Mount -->
   <main id="appRoot" class="min-h-[65vh]"></main>
 
@@ -116,12 +119,13 @@
     <div id="footerMount" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8"></div>
   </footer>
 
-  <!-- Datasets & Editable Home / About Config (Direct ACF equivalent) -->
-  <script src="assets/js/data.js?v=3.2"></script>
-  <script src="assets/js/site_content.js?v=3.2"></script>
-  <script src="assets/js/translations_en.js?v=3.2"></script>
-  <script src="assets/js/home_config.js?v=3.2"></script>
-  <script src="assets/js/about_content.js?v=3.2"></script>
-  <script src="assets/js/app.js?v=3.2"></script>
+  <!-- Datasets & Editable WP-Ready Configs (Direct ACF equivalent) -->
+  <script src="assets/js/data.js?v=4.0"></script>
+  <script src="assets/js/site_content.js?v=4.0"></script>
+  <script src="assets/js/translations_en.js?v=4.0"></script>
+  <script src="assets/js/media_config.js?v=4.0"></script>
+  <script src="assets/js/home_config.js?v=4.0"></script>
+  <script src="assets/js/about_content.js?v=4.0"></script>
+  <script src="assets/js/app.js?v=4.0"></script>
 </body>
 </html>

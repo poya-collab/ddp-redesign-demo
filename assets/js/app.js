@@ -13,7 +13,17 @@
   const EN = window.DDP_EN || { meta: {}, areas: {}, areaDescs: {}, forms: {}, doseLabels: {}, classes: {}, products: {}, article: {}, event: {}, about: { intros: [], policy: [], mission: [], vision: [], timeline: [], depts: [] } };
   const HOME_CFG = window.DDP_HOME_CONFIG || { heroAutoplayMs: 6500, heroSlides: [], aboutSection: { stats: [] }, rdSection: {} };
   const ABOUT_CFG = window.DDP_ABOUT_CONTENT || {};
+  const MEDIA = window.DDP_MEDIA_CONFIG || { motion: {}, heroes: {}, quality_rd_blocks: {}, journal: {}, areaThemes: {} };
+  const MOTION = MEDIA.motion || {};
   const REDUCED_MOTION = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const MOTION_ON = MOTION.enabled !== false && !(MOTION.respectReducedMotion !== false && REDUCED_MOTION);
+  if (!MOTION_ON) document.body.classList.add("ddp-no-reveal", "ddp-no-kenburns");
+  else {
+    if (MOTION.heroKenBurns === false) document.body.classList.add("ddp-no-kenburns");
+    if (MOTION.scrollReveal === false) document.body.classList.add("ddp-no-reveal");
+  }
+  let revealObserver = null;
+  let activeScrollCleanup = null;
 
   const MISSING_RAW = "نیازمند تأیید علمی";
   const AREA_ORDER = [
@@ -467,7 +477,7 @@
     });
   }
 
-  /* Minimal CinnaGen-inspired Product Card (P0-7 clean, P1-7a clean dose text) */
+  /* Minimal CinnaGen-inspired Product Card (P0-7 clean, semantic H3, P1-7a clean dose text) */
   function renderProductCard(p) {
     const nm = pName(p);
     const gen = pGeneric(p);
@@ -476,13 +486,15 @@
     const fb = fallbackSvg(nm);
     const imgSrc = safeImgSrc(p.featured_image, fb);
     const genCls = /^[A-Za-z]/.test(gen) ? "font-latin" : "";
+    const firstArea = pAreaList(p)[0] || "";
+    const theme = (MEDIA.areaThemes || {})[firstArea] || {};
     return `
-      <a href="#/products/${encodeURIComponent(p.slug)}" class="ddp-product-card group">
+      <a href="#/products/${encodeURIComponent(p.slug)}" class="ddp-product-card group" style="--card-accent:${esc(theme.accent || "#0052CC")}">
         <div class="ddp-product-thumb">
-          <img src="${esc(imgSrc)}" data-fb="${esc(fb)}" alt="${esc(nm)}" width="280" height="210" loading="lazy" />
+          <img src="${esc(imgSrc)}" data-fb="${esc(fb)}" alt="${esc(nm)}" width="280" height="210" loading="lazy" class="ddp-news-img-zoom" />
         </div>
         <div class="pt-3 px-0.5 space-y-0.5 min-w-0">
-          <div class="text-[15px] font-bold text-[#0A2540] group-hover:text-[#0052CC] transition-colors truncate">${esc(nm)}</div>
+          <h3 class="text-[15px] font-bold text-[#0A2540] group-hover:text-[#0052CC] transition-colors truncate">${esc(nm)}</h3>
           <div class="text-xs text-[#475569] truncate ${genCls}">${esc(gen)}</div>
           <div class="text-[12px] font-semibold text-[#0F766E] pt-0.5 truncate">
             ${parts.length ? `<bdi dir="ltr" class="font-latin">${esc(doseFirst)}</bdi>${parts.length > 1 ? ` <span class="text-[#475569] font-normal">(${esc(fmtNum(parts.length))} ${currentLang === "fa" ? "دوز" : "doses"})</span>` : ""}` : "—"}
@@ -491,7 +503,126 @@
       </a>`;
   }
 
+  /* Reusable Breadcrumb Bar */
+  function renderBreadcrumbs(items, dark = true) {
+    const cls = dark ? "ddp-breadcrumb-light" : "ddp-breadcrumb-dark";
+    const label = currentLang === "fa" ? "مسیر صفحه" : "Breadcrumb";
+    const sep = currentLang === "fa" ? "‹" : "›";
+    return `<nav aria-label="${esc(label)}" class="ddp-breadcrumb ${cls}">
+      ${items.map((it, i) => {
+        const last = i === items.length - 1;
+        return `${i > 0 ? `<span aria-hidden="true" class="opacity-60">${sep}</span>` : ""}${last || !it.href ? `<span aria-current="page" class="font-semibold">${esc(it.label)}</span>` : `<a href="${esc(safeUrl(it.href))}">${esc(it.label)}</a>`}`;
+      }).join("")}
+    </nav>`;
+  }
+
+  /* Reusable Photographic Internal Page Hero (WP Media Library + Video + Mobile Crop Blueprint) */
+  function renderPageHero(opts) {
+    const slot = (MEDIA.heroes || {})[opts.slot] || {};
+    const desktopImg = safeImgSrc(slot.desktopImage || opts.fallbackImg || "", "");
+    const mobileImg = slot.mobileImage ? safeImgSrc(slot.mobileImage, desktopImg) : "";
+    const focal = slot.focalPoint || "30% 40%";
+    const alt = (currentLang === "fa" ? slot.alt_fa : slot.alt_en) || opts.title || "";
+    const videoUrl = slot.videoUrl && /^(\.\/)?assets\/|^https:\/\//i.test(slot.videoUrl) ? slot.videoUrl : "";
+    const poster = safeImgSrc(slot.poster || desktopImg, desktopImg);
+    const mediaHtml = (videoUrl && MOTION_ON && window.innerWidth >= 768)
+      ? `<video class="ddp-page-hero-media" autoplay muted loop playsinline poster="${esc(poster)}" aria-hidden="true"><source src="${esc(videoUrl)}" type="video/mp4" /></video>`
+      : (mobileImg
+        ? `<picture><source media="(max-width: 767px)" srcset="${esc(mobileImg)}" /><img src="${esc(desktopImg)}" alt="${esc(alt)}" width="1600" height="900" class="ddp-page-hero-media" style="object-position:${esc(focal)}" /></picture>`
+        : `<img src="${esc(desktopImg)}" alt="${esc(alt)}" width="1600" height="900" class="ddp-page-hero-media" style="object-position:${esc(focal)}" />`);
+
+    return `<section class="ddp-page-hero text-white">
+      ${mediaHtml}
+      <div class="ddp-page-hero-scrim" aria-hidden="true"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 sm:py-16 relative z-10">
+        <div class="max-w-2xl space-y-4">
+          ${opts.breadcrumbs ? renderBreadcrumbs(opts.breadcrumbs, true) : ""}
+          ${opts.kicker ? `<span class="inline-flex items-center px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold text-[#BFDBFE] backdrop-blur-sm">${esc(opts.kicker)}</span>` : ""}
+          <h1 class="text-2xl sm:text-4xl lg:text-[2.5rem] font-extrabold leading-[1.38] tracking-tight">${esc(opts.title || "")}</h1>
+          ${opts.subtitle ? `<p class="text-sm sm:text-base text-slate-100 leading-8 max-w-xl">${esc(opts.subtitle)}</p>` : ""}
+          ${Array.isArray(opts.anchors) && opts.anchors.length ? `<div class="flex flex-wrap gap-2 pt-1">${opts.anchors.map((a) => `<button type="button" data-page-scroll="${esc(a.id)}" class="ddp-about-anchor">${esc(a.label)}</button>`).join("")}</div>` : ""}
+          ${opts.extraHtml || ""}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  /* Reusable Motion Engine (Scroll Reveals, Reading Progress, Timeline Spine Draw) */
+  function initMotionEngine(opts = {}) {
+    if (typeof activeScrollCleanup === "function") {
+      activeScrollCleanup();
+      activeScrollCleanup = null;
+    }
+    if (revealObserver) {
+      revealObserver.disconnect();
+      revealObserver = null;
+    }
+
+    // Wire anchor buttons
+    appRoot.querySelectorAll("[data-page-scroll]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.getAttribute("data-page-scroll"));
+        if (target) target.scrollIntoView({ behavior: MOTION_ON ? "smooth" : "auto", block: "start" });
+      });
+    });
+
+    // Scroll-reveal elements
+    const reveals = Array.from(appRoot.querySelectorAll(".ddp-reveal"));
+    if (reveals.length) {
+      if (!MOTION_ON || MOTION.scrollReveal === false || !("IntersectionObserver" in window)) {
+        reveals.forEach((el) => el.classList.add("is-in"));
+      } else {
+        revealObserver = new window.IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+        reveals.forEach((el) => revealObserver.observe(el));
+      }
+    }
+
+    // Reading Progress Bar & Timeline Spine Progress (strictly disabled on ADR)
+    const bar = document.getElementById("ddpReadProgress");
+    const useProgress = Boolean(opts.readingProgress && MOTION_ON && MOTION.readingProgress !== false && bar);
+    const tlWrap = opts.timelineProgress && MOTION_ON && MOTION.timelineProgress !== false ? document.querySelector(".ddp-tl-wrap") : null;
+    if (bar && !useProgress) {
+      bar.classList.remove("is-visible");
+      bar.style.width = "0%";
+    }
+    if (!useProgress && !tlWrap) return;
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        if (useProgress) {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+          bar.style.width = `${pct}%`;
+          bar.classList.toggle("is-visible", scrollTop > 120);
+        }
+        if (tlWrap) {
+          const rect = tlWrap.getBoundingClientRect();
+          const vh = window.innerHeight || 900;
+          const total = Math.max(1, rect.height - vh * 0.25);
+          const prog = Math.min(1, Math.max(0, (vh * 0.65 - rect.top) / total));
+          tlWrap.style.setProperty("--tl-progress", prog.toFixed(3));
+        }
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    activeScrollCleanup = () => window.removeEventListener("scroll", onScroll);
+  }
+
   function getNewsItems() {
+    const jMedia = MEDIA.journal || {};
     const items = [];
     const realEv = NEWS_EVENTS.find((e) => e.slug === "کنگره-قلب-عروق");
     if (realEv) {
@@ -499,10 +630,11 @@
         id: "ev-" + realEv.slug,
         type: "event",
         date: currentLang === "fa" ? "۱۴۰۴/۱۱/۲۸" : "2026-02-17",
+        readTime: currentLang === "fa" ? "۳ دقیقه مطالعه" : "3 min read",
         cat: currentLang === "fa" ? "رویداد و کنگره" : "Congress & Event",
         title: currentLang === "en" ? (EN.event.title || realEv.title) : realEv.title,
         summary: currentLang === "en" ? (EN.event.summary || realEv.summary) : realEv.summary,
-        img: "assets/img/congress-cardio-25.jpg",
+        img: safeImgSrc(jMedia.congress_event, "assets/img/congress-cardio-25.jpg"),
         href: `#/news/${encodeURIComponent(realEv.slug)}`
       });
     }
@@ -512,10 +644,11 @@
         id: "art-" + realArt.slug,
         type: "article",
         date: currentLang === "fa" ? "۱۴۰۴/۰۸/۱۴" : "2025-11-05",
+        readTime: currentLang === "fa" ? "۵ دقیقه مطالعه" : "5 min read",
         cat: currentLang === "fa" ? "مجله علمی" : "Scientific Journal",
         title: currentLang === "en" ? (EN.article.title || realArt.title) : realArt.title,
         summary: currentLang === "en" ? (EN.article.summary || realArt.summary) : realArt.summary,
-        img: "assets/img/article-diabetes-ckd.jpg",
+        img: safeImgSrc(jMedia.diabetes_article, "assets/img/article-diabetes-ckd.jpg"),
         href: `#/articles/${encodeURIComponent(realArt.slug)}`
       });
     }
@@ -523,10 +656,11 @@
       id: "note-qc",
       type: "article",
       date: t("journal_note_date"),
+      readTime: currentLang === "fa" ? "۲ دقیقه مطالعه" : "2 min read",
       cat: t("journal_note_cat"),
       title: t("journal_note_title"),
       summary: t("journal_note_summary"),
-      img: "assets/img/news-medical-research.jpg",
+      img: safeImgSrc(jMedia.scientific_note, "assets/img/journal-science-editorial.jpg"),
       href: "#/quality-rd"
     });
     return items;
@@ -923,20 +1057,42 @@
             </div>
             <a href="#/news" class="text-sm font-bold text-[#0052CC] hover:underline whitespace-nowrap">${esc(t("news_all_cta"))}</a>
           </div>
-          <div class="grid md:grid-cols-3 gap-6">
-            ${newsItems.map((n) => `
-              <a href="${esc(n.href)}" class="ddp-news-card group">
+          <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+            ${newsItems.length ? `
+              <a href="${esc(newsItems[0].href)}" class="lg:col-span-7 flex flex-col ddp-news-featured ddp-reveal group">
                 <div class="relative aspect-[16/9] bg-[#F4F7FA] overflow-hidden">
-                  <img src="${esc(n.img)}" alt="${esc(n.title)}" width="1280" height="720" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
-                  <span class="ddp-date-badge">${esc(n.date)}</span>
+                  <img src="${esc(newsItems[0].img)}" alt="${esc(newsItems[0].title)}" width="1280" height="720" loading="lazy" class="w-full h-full object-cover ddp-news-img-zoom" />
+                  <span class="ddp-date-badge">${esc(newsItems[0].date)}</span>
                 </div>
-                <div class="p-5 flex flex-col flex-1 gap-2">
-                  <span class="text-[11px] font-bold text-[#0052CC]">${esc(n.cat)}</span>
-                  <h3 class="font-bold text-base text-[#0A2540] leading-snug group-hover:text-[#0052CC] transition-colors">${esc(n.title)}</h3>
-                  <p class="text-xs text-[#475569] leading-6 line-clamp-2 flex-1">${esc(n.summary)}</p>
-                  <span class="text-xs font-bold text-[#0052CC] pt-2">${esc(t("read_more"))}</span>
+                <div class="p-6 flex flex-col flex-1 gap-2.5">
+                  <div class="flex items-center gap-2 text-[11px] font-bold">
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#EEF4FF] text-[#0052CC]">${esc(newsItems[0].cat)}</span>
+                    <span class="text-[#475569] font-medium">${esc(newsItems[0].readTime || "")}</span>
+                  </div>
+                  <h3 class="font-extrabold text-xl text-[#0A2540] leading-snug group-hover:text-[#0052CC] transition-colors">${esc(newsItems[0].title)}</h3>
+                  <p class="text-sm text-[#475569] leading-7 line-clamp-3 flex-1">${esc(newsItems[0].summary)}</p>
+                  <span class="text-xs font-bold text-[#0052CC] pt-1">${esc(t("read_more"))}</span>
                 </div>
-              </a>`).join("")}
+              </a>` : ""}
+            <div class="lg:col-span-5 flex flex-col gap-5">
+              ${newsItems.slice(1).map((n, idx) => `
+                <a href="${esc(n.href)}" class="ddp-news-side ddp-reveal group flex-1" style="--ddp-delay:${(idx + 1) * 70}ms">
+                  <div class="relative sm:w-[44%] aspect-[16/10] sm:aspect-auto bg-[#F4F7FA] overflow-hidden shrink-0">
+                    <img src="${esc(n.img)}" alt="${esc(n.title)}" width="1280" height="720" loading="lazy" class="w-full h-full object-cover ddp-news-img-zoom" />
+                  </div>
+                  <div class="p-4 sm:p-5 flex flex-col justify-between flex-1 gap-2">
+                    <div class="space-y-1.5">
+                      <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                        <span class="font-bold text-[#0052CC]">${esc(n.cat)}</span>
+                        <span class="text-[#64748B]">${esc(n.date)}</span>
+                      </div>
+                      <h3 class="font-bold text-sm sm:text-[15px] text-[#0A2540] leading-snug group-hover:text-[#0052CC] transition-colors line-clamp-2">${esc(n.title)}</h3>
+                      <p class="text-xs text-[#475569] leading-6 line-clamp-2">${esc(n.summary)}</p>
+                    </div>
+                    <span class="text-xs font-bold text-[#0052CC]">${esc(t("read_more"))}</span>
+                  </div>
+                </a>`).join("")}
+            </div>
           </div>
         </div>
       </section>`;
@@ -944,6 +1100,7 @@
     bindImageFallbacks(appRoot);
     initHeroCarousel(slides.length);
     initStatCounters();
+    initMotionEngine();
 
     document.getElementById("homeBandSearchForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -973,7 +1130,7 @@
   }
 
   /* ============================================================
-     ROUTE 2: Products Archive (#/products)
+     ROUTE 2: Products Archive (#/products) — Photographic Hero + Mobile Filter Drawer
      ============================================================ */
   function uniqueField(fn) {
     const set = new Set();
@@ -988,43 +1145,67 @@
     const actives = uniqueField((p) => p.acf_fields?.active_ingredient);
     const forms = uniqueField((p) => p.acf_fields?.dosage_form);
     const doses = uniqueField((p) => p.acf_fields?.dosage);
+    const activeFilterCount = [archiveState.area, archiveState.active, archiveState.form, archiveState.dose].filter(Boolean).length;
 
     appRoot.innerHTML = `
-      <section class="bg-[#F4F7FA] border-b border-[#E7E9ED] py-10 sm:py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      ${renderPageHero({
+        slot: "products",
+        kicker: currentLang === "fa" ? `${fmtNum(PRODUCTS.length)} داروی تخصصی در ${fmtNum(AREA_ORDER.length)} حوزه درمانی` : `${PRODUCTS.length} Specialty Medicines · ${AREA_ORDER.length} Therapeutic Areas`,
+        title: t("products_title"),
+        subtitle: t("products_sub"),
+        breadcrumbs: [
+          { label: t("nav_home"), href: "#/" },
+          { label: t("nav_products") }
+        ]
+      })}
+
+      <!-- Desktop Filter Strip + Compact Mobile Search & Drawer Trigger -->
+      <section class="bg-[#F4F7FA] border-b border-[#E7E9ED] py-5 sm:py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-1 min-w-[220px] max-w-xl items-center gap-2">
+              <label for="archSearch" class="sr-only">${esc(t("search_placeholder"))}</label>
+              <input id="archSearch" type="search" maxlength="100" value="${esc(archiveState.q)}" placeholder="${esc(t("search_placeholder"))}" class="ddp-input flex-1 rounded-full px-5 py-2.5" />
+              <button id="openMobileFiltersBtn" type="button" class="md:hidden ddp-btn-outline px-4 py-2.5 text-xs shrink-0 whitespace-nowrap">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L14 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 018 21v-7.586L3.293 6.707A1 1 0 013 6V4z"/></svg>
+                <span>${esc(currentLang === "fa" ? "فیلترها" : "Filters")}${activeFilterCount ? ` (${esc(fmtNum(activeFilterCount))})` : ""}</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center p-1 rounded-full bg-white border border-[#E7E9ED]">
+                ${[["categories", t("tab_categories")], ["az", t("tab_az")], ["latest", t("tab_latest")]].map(([m, lbl]) => `
+                  <button type="button" data-mode="${m}" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${archiveState.mode === m ? "bg-[#0052CC] text-white" : "text-[#475569] hover:text-[#0A2540]"}">${esc(lbl)}</button>`).join("")}
+              </div>
+              <button id="toggleMoreFilters" type="button" class="hidden md:inline-flex ddp-btn-outline px-4 py-2 text-xs shrink-0">${esc(t("filter_more"))}</button>
+              <button id="archResetBtn" type="button" class="hidden md:inline-flex text-xs font-bold text-[#0052CC] hover:underline px-2 shrink-0">${esc(t("filter_reset"))}</button>
+            </div>
+          </div>
+
+          <div id="moreFiltersBar" class="hidden ${archiveState.showMore ? "md:grid" : ""} sm:grid-cols-3 gap-3 pt-1">
             <div>
-              <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">${esc(t("products_title"))}</h1>
-              <p class="text-sm text-[#475569] mt-1.5">${esc(t("products_sub"))}</p>
+              <label for="archActive" class="block text-[11px] font-semibold text-[#475569] mb-1">${esc(t("filter_active"))}</label>
+              <select id="archActive" class="ddp-select">
+                <option value="">${esc(currentLang === "fa" ? "همه موارد" : "All")}</option>
+                ${actives.map((v) => `<option value="${esc(v)}" ${archiveState.active === v ? "selected" : ""}>${esc(v)}</option>`).join("")}
+              </select>
             </div>
-            <div class="inline-flex items-center p-1 rounded-full bg-white border border-[#E7E9ED] self-start">
-              ${[["categories", t("tab_categories")], ["az", t("tab_az")], ["latest", t("tab_latest")]].map(([m, lbl]) => `
-                <button type="button" data-mode="${m}" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${archiveState.mode === m ? "bg-[#0052CC] text-white" : "text-[#475569] hover:text-[#0A2540]"}">${esc(lbl)}</button>`).join("")}
+            <div>
+              <label for="archForm" class="block text-[11px] font-semibold text-[#475569] mb-1">${esc(t("filter_form"))}</label>
+              <select id="archForm" class="ddp-select">
+                <option value="">${esc(currentLang === "fa" ? "همه موارد" : "All")}</option>
+                ${forms.map((v) => `<option value="${esc(v)}" ${archiveState.form === v ? "selected" : ""}>${esc(currentLang === "en" ? (EN.forms[v] || v) : v)}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label for="archDose" class="block text-[11px] font-semibold text-[#475569] mb-1">${esc(t("filter_dose"))}</label>
+              <select id="archDose" class="ddp-select">
+                <option value="">${esc(currentLang === "fa" ? "همه موارد" : "All")}</option>
+                ${doses.map((v) => `<option value="${esc(v)}" ${archiveState.dose === v ? "selected" : ""}>${esc(v)}</option>`).join("")}
+              </select>
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-            <input id="archSearch" type="search" maxlength="100" value="${esc(archiveState.q)}" placeholder="${esc(t("search_placeholder"))}" class="ddp-input flex-1 max-w-xl rounded-full px-5 py-2.5" />
-            <button id="toggleMoreFilters" type="button" class="ddp-btn-outline px-4 py-2 text-xs shrink-0">${esc(t("filter_more"))}</button>
-            <button id="archResetBtn" type="button" class="text-xs font-bold text-[#0052CC] hover:underline px-2 shrink-0">${esc(t("filter_reset"))}</button>
-          </div>
-
-          <div id="moreFiltersBar" class="${archiveState.showMore ? "" : "hidden"} grid sm:grid-cols-3 gap-3 pt-1">
-            <select id="archActive" class="ddp-select" aria-label="${esc(t("filter_active"))}">
-              <option value="">${esc(t("filter_active"))}: ${esc(t("filter_all"))}</option>
-              ${actives.map((v) => `<option value="${esc(v)}" ${archiveState.active === v ? "selected" : ""}>${esc(v)}</option>`).join("")}
-            </select>
-            <select id="archForm" class="ddp-select" aria-label="${esc(t("filter_form"))}">
-              <option value="">${esc(t("filter_form"))}: ${esc(t("filter_all"))}</option>
-              ${forms.map((v) => `<option value="${esc(v)}" ${archiveState.form === v ? "selected" : ""}>${esc(currentLang === "en" ? (EN.forms[v] || v) : v)}</option>`).join("")}
-            </select>
-            <select id="archDose" class="ddp-select" aria-label="${esc(t("filter_dose"))}">
-              <option value="">${esc(t("filter_dose"))}: ${esc(t("filter_all"))}</option>
-              ${doses.map((v) => `<option value="${esc(v)}" ${archiveState.dose === v ? "selected" : ""}>${esc(v)}</option>`).join("")}
-            </select>
-          </div>
-
-          <div class="flex flex-wrap gap-2 pt-1" role="tablist" aria-label="${esc(t("areas_title"))}">
+          <div class="hidden md:flex flex-wrap gap-2 pt-1" role="tablist" aria-label="${esc(t("areas_title"))}">
             <button type="button" data-arch-area="" class="ddp-chip ${!archiveState.area ? "is-active" : ""}">
               <span>${esc(t("filter_all"))}</span>
               <span class="ddp-chip-num">${esc(fmtNum(PRODUCTS.length))}</span>
@@ -1038,7 +1219,33 @@
         </div>
       </section>
 
-      <section class="py-10 sm:py-14 bg-white">
+      <!-- Mobile Filter Drawer Sheet -->
+      <div id="mobileFilterDrawer" class="ddp-filter-drawer hidden md:hidden" role="dialog" aria-modal="true" aria-label="${esc(currentLang === "fa" ? "فیلتر محصولات" : "Filter products")}">
+        <div class="ddp-filter-sheet space-y-5">
+          <div class="flex items-center justify-between border-b border-[#E7E9ED] pb-3">
+            <h2 class="text-base font-extrabold text-[#0A2540]">${esc(currentLang === "fa" ? "فیلتر محصولات" : "Filter Products")}</h2>
+            <button type="button" id="closeMobileFiltersBtn" class="text-xs font-bold px-3 py-1 rounded-full border border-[#E7E9ED] text-[#475569]">${esc(currentLang === "fa" ? "بستن" : "Close")}</button>
+          </div>
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-[#475569]">${esc(t("areas_title"))}</div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-arch-area="" class="ddp-chip ${!archiveState.area ? "is-active" : ""}"><span>${esc(t("filter_all"))}</span><span class="ddp-chip-num">${esc(fmtNum(PRODUCTS.length))}</span></button>
+              ${AREA_ORDER.map((a) => `<button type="button" data-arch-area="${esc(a)}" class="ddp-chip ${archiveState.area === a ? "is-active" : ""}"><span>${esc(pAreaLabel(a))}</span><span class="ddp-chip-num">${esc(fmtNum(productsByArea(a).length))}</span></button>`).join("")}
+            </div>
+          </div>
+          <div class="grid gap-3">
+            <div><label for="mobArchActive" class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("filter_active"))}</label><select id="mobArchActive" class="ddp-select"><option value="">${esc(currentLang === "fa" ? "همه موارد" : "All")}</option>${actives.map((v) => `<option value="${esc(v)}" ${archiveState.active === v ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></div>
+            <div><label for="mobArchForm" class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("filter_form"))}</label><select id="mobArchForm" class="ddp-select"><option value="">${esc(currentLang === "fa" ? "همه موارد" : "All")}</option>${forms.map((v) => `<option value="${esc(v)}" ${archiveState.form === v ? "selected" : ""}>${esc(currentLang === "en" ? (EN.forms[v] || v) : v)}</option>`).join("")}</select></div>
+            <div><label for="mobArchDose" class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("filter_dose"))}</label><select id="mobArchDose" class="ddp-select"><option value="">${esc(currentLang === "fa" ? "همه موارد" : "All")}</option>${doses.map((v) => `<option value="${esc(v)}" ${archiveState.dose === v ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></div>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button type="button" id="applyMobileFiltersBtn" class="ddp-btn-primary flex-1">${esc(currentLang === "fa" ? "اعمال فیلترها" : "Apply Filters")}</button>
+            <button type="button" id="mobResetFiltersBtn" class="ddp-btn-outline px-4">${esc(t("filter_reset"))}</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="py-8 sm:py-12 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div id="archCount" class="text-xs font-semibold text-[#475569]"></div>
           <div id="archGrid"></div>
@@ -1077,10 +1284,14 @@
         mount.innerHTML = AREA_ORDER.map((area) => {
           const list = filtered.filter((p) => pAreaList(p).includes(area));
           if (!list.length) return "";
+          const theme = (MEDIA.areaThemes || {})[area] || {};
           return `<div class="mb-12">
             <div class="flex items-center justify-between border-b border-[#E7E9ED] pb-2.5 mb-5">
-              <h2 class="text-lg font-extrabold text-[#0A2540]">${esc(pAreaLabel(area))}</h2>
-              <span class="text-xs font-bold text-[#0052CC]">${esc(fmtNum(list.length))} ${esc(t("areas_unit"))}</span>
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${esc(theme.accent || "#0052CC")}" aria-hidden="true"></span>
+                <h2 class="text-lg font-extrabold text-[#0A2540]">${esc(pAreaLabel(area))}</h2>
+              </div>
+              <span class="text-xs font-bold" style="color:${esc(theme.accent || "#0052CC")}">${esc(fmtNum(list.length))} ${esc(t("areas_unit"))}</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">${list.map(renderProductCard).join("")}</div>
           </div>`;
@@ -1095,19 +1306,40 @@
     };
 
     updateGrid();
+    initMotionEngine();
 
+    const drawer = document.getElementById("mobileFilterDrawer");
     document.getElementById("archSearch").addEventListener("input", (e) => { archiveState.q = e.target.value; updateGrid(); });
-    document.getElementById("toggleMoreFilters").addEventListener("click", () => {
+    document.getElementById("toggleMoreFilters")?.addEventListener("click", () => {
       archiveState.showMore = !archiveState.showMore;
-      document.getElementById("moreFiltersBar").classList.toggle("hidden", !archiveState.showMore);
+      const bar = document.getElementById("moreFiltersBar");
+      bar.classList.toggle("hidden", !archiveState.showMore);
+      bar.classList.toggle("md:grid", archiveState.showMore);
     });
-    document.getElementById("archActive").addEventListener("change", (e) => { archiveState.active = e.target.value; updateGrid(); });
-    document.getElementById("archForm").addEventListener("change", (e) => { archiveState.form = e.target.value; updateGrid(); });
-    document.getElementById("archDose").addEventListener("change", (e) => { archiveState.dose = e.target.value; updateGrid(); });
-    document.getElementById("archResetBtn").addEventListener("click", () => {
+    const bindSelect = (id, key) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", (e) => { archiveState[key] = e.target.value; updateGrid(); });
+    };
+    bindSelect("archActive", "active");
+    bindSelect("archForm", "form");
+    bindSelect("archDose", "dose");
+    bindSelect("mobArchActive", "active");
+    bindSelect("mobArchForm", "form");
+    bindSelect("mobArchDose", "dose");
+
+    document.getElementById("archResetBtn")?.addEventListener("click", () => {
       archiveState = { area: "", q: "", mode: "categories", active: "", form: "", dose: "", showMore: false };
       renderProductsArchive();
     });
+    document.getElementById("openMobileFiltersBtn")?.addEventListener("click", () => drawer?.classList.remove("hidden"));
+    document.getElementById("closeMobileFiltersBtn")?.addEventListener("click", () => drawer?.classList.add("hidden"));
+    document.getElementById("applyMobileFiltersBtn")?.addEventListener("click", () => { drawer?.classList.add("hidden"); renderProductsArchive(); });
+    document.getElementById("mobResetFiltersBtn")?.addEventListener("click", () => {
+      archiveState = { area: "", q: "", mode: "categories", active: "", form: "", dose: "", showMore: false };
+      renderProductsArchive();
+    });
+    drawer?.addEventListener("click", (e) => { if (e.target === drawer) drawer.classList.add("hidden"); });
+
     appRoot.querySelectorAll("[data-arch-area]").forEach((btn) => {
       btn.addEventListener("click", () => {
         archiveState.area = btn.getAttribute("data-arch-area");
@@ -1124,94 +1356,170 @@
   }
 
   /* ============================================================
-     ROUTE 3: Single Product (#/products/{slug})
-     P1-7a separate <bdi dir="ltr"> dose chips, P2-2 / UXW-14 leaflet request
+     ROUTE 3: Single Product (#/products/{slug}) — Editorial Pharmaceutical Showcase
+     Fixes duplicate generic/active subtitle, adds breadcrumbs, spec strip, related & prev/next.
      ============================================================ */
   function renderSingleProduct(slug) {
-    const p = PRODUCTS.find((x) => x.slug === slug);
-    if (!p) return renderNotFound();
+    const idx = PRODUCTS.findIndex((x) => x.slug === slug);
+    if (idx === -1) return renderNotFound();
+    const p = PRODUCTS[idx];
+    const prevP = PRODUCTS[(idx - 1 + PRODUCTS.length) % PRODUCTS.length];
+    const nextP = PRODUCTS[(idx + 1) % PRODUCTS.length];
 
     const nm = pName(p);
     const gen = pGeneric(p);
     const act = pActive(p);
     const form = pForm(p);
+    const areas = pAreaList(p);
+    const primaryArea = areas[0] || "";
+    const theme = (MEDIA.areaThemes || {})[primaryArea] || { accent: "#0052CC", gradient: "linear-gradient(135deg, #0A2540 0%, #0052CC 100%)" };
     const doses = pDoseParts(p);
     const doseHtml = doses.length
       ? `<div class="flex flex-wrap gap-1.5">${doses.map((d) => `<span class="ddp-dose-chip"><bdi dir="ltr" class="font-latin">${esc(currentLang === "en" ? d.replace("قرص", "Tablet").replace("شربت", "Syrup") : d)}</bdi></span>`).join("")}</div>`
       : "—";
+    const showBothNames = gen !== "—" && act !== "—" && norm(gen) !== norm(act);
+    const related = PRODUCTS.filter((x) => x.slug !== p.slug && pAreaList(x).some((a) => areas.includes(a))).slice(0, 4);
     const fb = fallbackSvg(nm);
+
     document.title = `${nm} — DDP`;
-    if (metaDesc) metaDesc.setAttribute("content", `${nm} (${act}) — ${pSummary(p).slice(0, 140)}`);
+    if (metaDesc) metaDesc.setAttribute("content", `${nm}${act !== "—" ? ` (${act})` : ""} — ${pSummary(p).slice(0, 140)}`);
 
     appRoot.innerHTML = `
-      <section class="py-10 sm:py-14 bg-[#F4F7FA] border-b border-[#E7E9ED]">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <a href="#/products" class="text-xs font-bold text-[#0052CC] hover:underline">${esc(t("back_products"))}</a>
-          <div class="bg-white border border-[#E7E9ED] rounded-2xl p-6 sm:p-8 grid md:grid-cols-12 gap-8 items-center">
-            <div class="md:col-span-5 aspect-[4/3] rounded-xl bg-[#F4F7FA] border border-[#E7E9ED] p-6 flex items-center justify-center">
-              <img src="${esc(safeImgSrc(p.featured_image, fb))}" data-fb="${esc(fb)}" alt="${esc(nm)}" width="400" height="300" class="max-w-full max-h-full object-contain" />
+      <!-- 1. Therapeutic-Area Tinted Editorial Product Hero -->
+      <section class="ddp-product-hero-band py-10 sm:py-14" style="background:${esc(theme.gradient)}">
+        <div class="ddp-product-hero-pattern" aria-hidden="true"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
+          ${renderBreadcrumbs([
+            { label: t("nav_home"), href: "#/" },
+            { label: t("nav_products"), href: "#/products" },
+            { label: pAreaLabel(primaryArea), href: `#/products?area=${encodeURIComponent(primaryArea)}` },
+            { label: nm }
+          ], true)}
+
+          <div class="grid md:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="md:col-span-5">
+              <div class="ddp-product-stage aspect-[4/3] p-8 flex items-center justify-center">
+                <img src="${esc(safeImgSrc(p.featured_image, fb))}" data-fb="${esc(fb)}" alt="${esc(nm)}" width="480" height="360" class="max-w-full max-h-full object-contain" />
+              </div>
             </div>
             <div class="md:col-span-7 space-y-4">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#EEF4FF] text-[#0052CC]">${esc(pAreaList(p).map(pAreaLabel).join(" | "))}</span>
+                ${areas.map((a) => `<a href="#/products?area=${encodeURIComponent(a)}" class="text-xs font-bold px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/25 transition-colors">${esc(pAreaLabel(a))}</a>`).join("")}
               </div>
-              <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">${esc(nm)}</h1>
-              <p class="text-sm text-[#475569]">${gen !== "—" ? `${esc(gen)} — ` : ""}<bdi dir="ltr" class="${/^[A-Za-z]/.test(act) ? "font-latin" : ""}">${esc(act)}</bdi></p>
-              <div class="pt-2">
-                <h2 class="text-sm font-bold text-[#0A2540] mb-1.5">${esc(t("lbl_summary"))}</h2>
-                <p class="text-sm text-[#334155] leading-8">${esc(pSummary(p))}</p>
+              <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">${esc(nm)}</h1>
+              <p class="text-base text-blue-100">
+                ${showBothNames ? `${esc(gen)} — ` : ""}<bdi dir="ltr" class="${/^[A-Za-z]/.test(act) ? "font-latin" : ""}">${esc(act !== "—" ? act : gen)}</bdi>
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+                <div class="rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5">
+                  <div class="text-[11px] text-blue-100">${esc(t("lbl_form"))}</div>
+                  <div class="text-xs sm:text-sm font-bold mt-0.5">${esc(form)}</div>
+                </div>
+                <div class="rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5">
+                  <div class="text-[11px] text-blue-100">${esc(t("lbl_dose"))}</div>
+                  <div class="text-xs sm:text-sm font-bold mt-0.5"><bdi dir="ltr" class="font-latin">${esc(pDoseFirst(p))}</bdi>${doses.length > 1 ? ` <span class="opacity-80 text-[11px]">(+${esc(fmtNum(doses.length - 1))})</span>` : ""}</div>
+                </div>
+                <div class="rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5 col-span-2 sm:col-span-1">
+                  <div class="text-[11px] text-blue-100">${esc(t("lbl_class"))}</div>
+                  <div class="text-xs sm:text-sm font-bold mt-0.5 truncate">${esc(pClass(p))}</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button type="button" data-page-scroll="singleInquiryBox" class="ddp-btn-primary text-xs sm:text-sm">${esc(t("lbl_inquiry_title"))}</button>
+                <a href="#/adr" class="ddp-btn-ghost-light text-xs sm:text-sm">${esc(t("lbl_adr_link"))}</a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="py-10 sm:py-14 bg-white">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div>
-            <h2 class="text-lg font-extrabold text-[#0A2540] mb-3">${esc(t("lbl_specs"))}</h2>
-            <div class="border border-[#E7E9ED] rounded-xl overflow-x-auto">
+      <!-- 2. Summary, Technical Specs & Safety -->
+      <section class="py-12 sm:py-16 bg-white border-b border-[#E7E9ED]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div class="ddp-reveal space-y-3">
+            <h2 class="text-xl font-extrabold text-[#0A2540]">${esc(t("lbl_summary"))}</h2>
+            <p class="text-sm sm:text-base text-[#334155] leading-8 bg-[#F4F7FA] border border-[#E7E9ED] rounded-2xl p-6">${esc(pSummary(p))}</p>
+          </div>
+
+          <div class="ddp-reveal space-y-3">
+            <h2 class="text-xl font-extrabold text-[#0A2540]">${esc(t("lbl_specs"))}</h2>
+            <div class="border border-[#E7E9ED] rounded-2xl overflow-x-auto">
               <table class="w-full text-sm">
                 <tbody class="divide-y divide-[#E7E9ED]">
-                  <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold w-44">${esc(t("lbl_generic"))}</th><td class="px-4 py-3">${esc(gen)}</td></tr>
-                  <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold">${esc(t("lbl_active"))}</th><td class="px-4 py-3"><bdi dir="ltr" class="${/^[A-Za-z]/.test(act) ? "font-latin" : ""}">${esc(act)}</bdi></td></tr>
-                  <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold">${esc(t("lbl_class"))}</th><td class="px-4 py-3">${esc(pClass(p))}</td></tr>
-                  <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold">${esc(t("lbl_form"))}</th><td class="px-4 py-3">${esc(form)}</td></tr>
-                  <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold">${esc(t("lbl_dose"))}</th><td class="px-4 py-3">${doseHtml}</td></tr>
-                  <tr><th class="bg-[#F4F7FA] text-start px-4 py-3 text-[#475569] font-semibold">${esc(t("lbl_downloads"))}</th><td class="px-4 py-3 text-[#475569]">${esc(t("lbl_downloads_none"))} <button type="button" id="reqLeafletBtn" class="font-bold text-[#0052CC] hover:underline ms-1">${esc(t("lbl_downloads_req"))}</button></td></tr>
+                  <tr><th class="bg-[#F4F7FA] text-start px-5 py-3.5 text-[#475569] font-semibold w-44">${esc(t("lbl_generic"))}</th><td class="px-5 py-3.5">${esc(gen)}</td></tr>
+                  <tr><th class="bg-[#F4F7FA] text-start px-5 py-3.5 text-[#475569] font-semibold">${esc(t("lbl_active"))}</th><td class="px-5 py-3.5"><bdi dir="ltr" class="${/^[A-Za-z]/.test(act) ? "font-latin" : ""}">${esc(act)}</bdi></td></tr>
+                  <tr><th class="bg-[#F4F7FA] text-start px-5 py-3.5 text-[#475569] font-semibold">${esc(t("lbl_class"))}</th><td class="px-5 py-3.5">${esc(pClass(p))}</td></tr>
+                  <tr><th class="bg-[#F4F7FA] text-start px-5 py-3.5 text-[#475569] font-semibold">${esc(t("lbl_form"))}</th><td class="px-5 py-3.5">${esc(form)}</td></tr>
+                  <tr><th class="bg-[#F4F7FA] text-start px-5 py-3.5 text-[#475569] font-semibold">${esc(t("lbl_dose"))}</th><td class="px-5 py-3.5">${doseHtml}</td></tr>
+                  <tr><th class="bg-[#F4F7FA] text-start px-5 py-3.5 text-[#475569] font-semibold">${esc(t("lbl_downloads"))}</th><td class="px-5 py-3.5 text-[#475569]">${esc(t("lbl_downloads_none"))} <button type="button" id="reqLeafletBtn" class="font-bold text-[#0052CC] hover:underline ms-1">${esc(t("lbl_downloads_req"))}</button></td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-          <div class="ddp-safety-box p-5 space-y-3">
-            <h2 class="text-sm font-extrabold text-[#B91C1C]">${esc(t("lbl_safety"))}</h2>
+          <div class="ddp-safety-box ddp-reveal p-6 space-y-3">
+            <h2 class="text-base font-extrabold text-[#B91C1C]">${esc(t("lbl_safety"))}</h2>
             <p class="text-sm text-[#7F1D1D] leading-7">${esc(t("lbl_safety_text"))}</p>
             ${HIGH_ALERT_SLUGS.has(p.slug) ? `<p class="text-xs font-bold text-[#991B1B] bg-white border border-[#FECACA] rounded-lg p-3">${esc(t("lbl_high_alert"))}</p>` : ""}
             <a href="#/adr" class="ddp-btn-safety">${esc(t("lbl_adr_link"))}</a>
           </div>
 
-          <div class="border border-[#E7E9ED] rounded-2xl p-6 bg-[#F4F7FA] space-y-4">
-            <h2 class="text-base font-extrabold text-[#0A2540]">${esc(t("lbl_inquiry_title"))}</h2>
+          <div id="singleInquiryBox" class="ddp-about-section ddp-reveal border border-[#E7E9ED] rounded-2xl p-6 sm:p-7 bg-[#F4F7FA] space-y-4">
+            <h2 class="text-lg font-extrabold text-[#0A2540]">${esc(t("lbl_inquiry_title"))}</h2>
             <p class="text-xs text-[#92400E] bg-[#FFFBEB] border border-[#FCD34D] rounded-lg p-3">${esc(t("form_demo_note"))}</p>
-            <form id="singleInquiryForm" class="space-y-3">
-              <div class="grid sm:grid-cols-2 gap-3">
-                <input name="full_name" required maxlength="100" class="ddp-input" placeholder="${esc(t("form_name"))}" />
-                <input name="email" type="email" required maxlength="120" class="ddp-input font-latin" placeholder="${esc(t("form_email"))}" />
+            <form id="singleInquiryForm" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sinqName" class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("form_name"))} *</label>
+                  <input id="sinqName" name="full_name" required maxlength="100" class="ddp-input" />
+                </div>
+                <div>
+                  <label for="sinqEmail" class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("form_email"))} *</label>
+                  <input id="sinqEmail" name="email" type="email" dir="ltr" required maxlength="120" class="ddp-input font-latin" />
+                </div>
               </div>
-              <textarea id="singleInqMsg" name="message" rows="3" required maxlength="1000" class="ddp-input" placeholder="${esc(t("form_msg"))}"></textarea>
+              <div>
+                <label for="singleInqMsg" class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("form_msg"))} *</label>
+                <textarea id="singleInqMsg" name="message" rows="3" required maxlength="1000" class="ddp-input"></textarea>
+              </div>
               <button type="submit" class="ddp-btn-primary">${esc(t("form_submit"))}</button>
               <div id="singleInqFb" class="hidden text-xs font-bold text-[#92400E]" role="status"></div>
             </form>
           </div>
         </div>
+      </section>
+
+      <!-- 3. Related Medicines & Prev/Next Product Navigation -->
+      <section class="py-12 sm:py-14 bg-[#F4F7FA]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          ${related.length ? `
+            <div class="space-y-5">
+              <div class="flex items-end justify-between gap-3">
+                <h2 class="text-xl font-extrabold text-[#0A2540]">${esc(currentLang === "fa" ? `سایر داروهای حوزه ${pAreaLabel(primaryArea)}` : `Related Medicines in ${pAreaLabel(primaryArea)}`)}</h2>
+                <a href="#/products?area=${encodeURIComponent(primaryArea)}" class="text-xs font-bold text-[#0052CC] hover:underline whitespace-nowrap">${esc(t("areas_view_full"))}</a>
+              </div>
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">${related.map(renderProductCard).join("")}</div>
+            </div>` : ""}
+
+          <nav aria-label="${esc(currentLang === "fa" ? "ناوبری محصولات" : "Product navigation")}" class="grid sm:grid-cols-2 gap-4 pt-4 border-t border-[#E7E9ED]">
+            <a href="#/products/${encodeURIComponent(prevP.slug)}" class="rounded-xl bg-white border border-[#E7E9ED] p-4 hover:border-[#0052CC] transition-colors flex flex-col gap-1">
+              <span class="text-[11px] font-semibold text-[#475569]">${esc(currentLang === "fa" ? "← محصول قبلی" : "← Previous Product")}</span>
+              <span class="font-bold text-sm text-[#0A2540]">${esc(pName(prevP))}</span>
+            </a>
+            <a href="#/products/${encodeURIComponent(nextP.slug)}" class="rounded-xl bg-white border border-[#E7E9ED] p-4 hover:border-[#0052CC] transition-colors flex flex-col gap-1 sm:items-end">
+              <span class="text-[11px] font-semibold text-[#475569]">${esc(currentLang === "fa" ? "محصول بعدی →" : "Next Product →")}</span>
+              <span class="font-bold text-sm text-[#0A2540]">${esc(pName(nextP))}</span>
+            </a>
+          </nav>
+        </div>
       </section>`;
 
     bindImageFallbacks(appRoot);
+    initMotionEngine();
     document.getElementById("reqLeafletBtn")?.addEventListener("click", () => {
       const msg = document.getElementById("singleInqMsg");
       if (msg) msg.value = currentLang === "fa" ? `درخواست دریافت برگه راهنمای رسمی داروی ${nm}` : `Requesting the official leaflet for ${nm}`;
-      document.getElementById("singleInquiryForm")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("singleInquiryBox")?.scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(() => msg?.focus(), 350);
     });
     document.getElementById("singleInquiryForm").addEventListener("submit", (e) => {
@@ -1256,21 +1564,18 @@
     if (metaDesc) metaDesc.setAttribute("content", ab.meta_desc || t("about_page_sub"));
 
     appRoot.innerHTML = `
-      <!-- 1. About Hero (Single H1, High-Contrast Lab Photography) -->
-      <section class="ddp-about-hero text-white">
-        <img src="${esc(safeImgSrc(hero.image, "assets/img/about-qc-brand.jpg"))}" alt="${esc(hero.image_alt || hero.title || "")}" width="1200" height="900" class="ddp-about-hero-media" />
-        <div class="ddp-about-hero-scrim" aria-hidden="true"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 sm:py-20 relative z-10">
-          <div class="max-w-2xl space-y-5">
-            <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold text-[#BFDBFE] backdrop-blur-sm">${esc(hero.kicker || "")}</span>
-            <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold leading-[1.4] sm:leading-[1.35] tracking-tight">${esc(hero.title || "")}</h1>
-            <p class="text-sm sm:text-base lg:text-lg text-slate-100 leading-8 max-w-xl">${esc(hero.subtitle || "")}</p>
-            <nav aria-label="${esc(hero.kicker || "")}" class="flex flex-wrap gap-2 pt-2">
-              ${(hero.anchors || []).map((a) => `<button type="button" data-about-scroll="${esc(a.id)}" class="ddp-about-anchor">${esc(a.label)}</button>`).join("")}
-            </nav>
-          </div>
-        </div>
-      </section>
+      <!-- 1. About Hero (Unified renderPageHero with Breadcrumbs) -->
+      ${renderPageHero({
+        slot: "about",
+        kicker: hero.kicker || "",
+        title: hero.title || "",
+        subtitle: hero.subtitle || "",
+        breadcrumbs: [
+          { label: t("nav_home"), href: "#/" },
+          { label: t("nav_about") }
+        ],
+        anchors: hero.anchors || []
+      })}
 
       <!-- 2. Company Introduction (2-Column Editorial Layout) -->
       <section id="aboutIntro" class="ddp-about-section py-16 sm:py-20 bg-white border-b border-[#E7E9ED]">
@@ -1341,8 +1646,9 @@
           </div>
           <div class="ddp-tl-wrap space-y-6 lg:space-y-8">
             <div class="ddp-tl-spine" aria-hidden="true"></div>
+            <div class="ddp-tl-spine-progress" aria-hidden="true"></div>
             ${(tl.items || []).map((it, idx) => `
-              <div class="ddp-tl-item ${idx % 2 === 0 ? "is-start" : "is-end"}">
+              <div class="ddp-tl-item ddp-reveal ${idx % 2 === 0 ? "is-start" : "is-end"}" style="--ddp-delay:${idx * 55}ms">
                 <span class="ddp-tl-node" aria-hidden="true"></span>
                 <article class="ddp-tl-card space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1410,99 +1716,190 @@
         </div>
       </section>`;
 
-    appRoot.querySelectorAll("[data-about-scroll]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = document.getElementById(btn.getAttribute("data-about-scroll"));
-        if (target) target.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "start" });
-      });
-    });
+    initMotionEngine({ readingProgress: true, timelineProgress: true });
   }
 
   /* ============================================================
-     ROUTE 5: Quality & Research (#/quality-rd)
+     ROUTE 5: Quality & Research (#/quality-rd) — Editorial Hero + 4-Stage Process Strip
      ============================================================ */
   function renderQualityRd() {
     document.title = `${t("rd_page_title")} — DDP`;
     if (metaDesc) metaDesc.setAttribute("content", t("rd_page_sub"));
-    const blocks = currentLang === "fa" ? [
-      { img: "assets/img/rd-glassware.jpg", tag: "پژوهش و فرمولاسیون", title: "فرمولاسیون تخصصی و انتقال فناوری", body: "طراحی و بهینه‌سازی اشکال دارویی روکش‌دار، دولایه، پیوسته‌رهش، بازشونده در دهان و فرآورده‌های گیاهی با تکیه بر داده‌های علمی و مستندسازی دقیق." },
-      { img: "assets/img/placeholder-lab-qc.jpg", tag: "کنترل کیفیت (QC)", title: "آزمون‌های آنالیز دستگاهی و تضمین کیفیت", body: "اجرای آزمون‌های فیزیکوشیمیایی، میکروبی و آنالیز دستگاهی مطابق ضوابط برای سری‌های منتخب و دوره‌ای پیش از آزادسازی." },
-      { img: "assets/img/placeholder-stability-study.jpg", tag: "مطالعات پایداری", title: "پایش پیوسته پایداری و ایمنی", body: "نگهداری و پایش نمونه‌ها در شرایط کنترل‌شده دمایی و رطوبتی جهت تضمین حفظ کیفیت و اثربخشی دارو تا پایان عمر قفسه‌ای." }
+    const qm = MEDIA.quality_rd_blocks || {};
+    const processSteps = currentLang === "fa" ? [
+      { n: "۰۱", color: "#0F766E", icon: "flask", title: "فرمولاسیون تخصصی", desc: "طراحی و بهینه‌سازی اشکال دارویی با مستندسازی دقیق علمی." },
+      { n: "۰۲", color: "#0052CC", icon: "microscope", title: "کنترل کیفیت (QC)", desc: "آزمون‌های آنالیز دستگاهی و فیزیکوشیمیایی مطابق ضوابط." },
+      { n: "۰۳", color: "#0A2540", icon: "layers", title: "مطالعات پایداری", desc: "پایش کنترل‌شده نمونه‌ها در شرایط دمایی و رطوبتی استاندارد." },
+      { n: "۰۴", color: "#B91C1C", icon: "shield", title: "پایش ایمنی (PV)", desc: "گردآوری و ارزیابی مستمر گزارش‌های عوارض دارویی پس از عرضه." }
     ] : [
-      { img: "assets/img/rd-glassware.jpg", tag: "Research & Formulation", title: "Specialized Formulation & Tech Transfer", body: "Development and optimization of film-coated, bilayer, extended-release, ODT, and herbal dosage forms guided by scientific documentation." },
-      { img: "assets/img/placeholder-lab-qc.jpg", tag: "Quality Control", title: "Instrumental Analysis & Quality Assurance", body: "Physicochemical, microbiological, and compliant instrumental testing on selected and periodic production batches prior to release." },
-      { img: "assets/img/placeholder-stability-study.jpg", tag: "Stability", title: "Ongoing Stability & Safety Monitoring", body: "Controlled temperature and humidity testing ensuring consistent potency, safety, and efficacy across shelf life." }
+      { n: "01", color: "#0F766E", icon: "flask", title: "Formulation", desc: "Developing and optimizing specialized dosage forms with scientific rigor." },
+      { n: "02", color: "#0052CC", icon: "microscope", title: "Quality Control", desc: "Compliant instrumental and physicochemical testing prior to release." },
+      { n: "03", color: "#0A2540", icon: "layers", title: "Stability Studies", desc: "Controlled temperature and humidity testing across product shelf life." },
+      { n: "04", color: "#B91C1C", icon: "shield", title: "Safety Monitoring", desc: "Ongoing post-market pharmacovigilance and adverse-event evaluation." }
+    ];
+    const blocks = currentLang === "fa" ? [
+      { id: "rdFormulation", img: safeImgSrc(qm.formulation?.desktopImage, "assets/img/rd-glassware.jpg"), tag: "پژوهش و فرمولاسیون", title: "فرمولاسیون تخصصی و انتقال فناوری", body: "طراحی و بهینه‌سازی اشکال دارویی روکش‌دار، دولایه، پیوسته‌رهش، بازشونده در دهان و فرآورده‌های گیاهی با تکیه بر داده‌های علمی و مستندسازی دقیق." },
+      { id: "rdQc", img: safeImgSrc(qm.qc?.desktopImage, "assets/img/placeholder-lab-qc.jpg"), tag: "کنترل کیفیت (QC)", title: "آزمون‌های آنالیز دستگاهی و تضمین کیفیت", body: "اجرای آزمون‌های فیزیکوشیمیایی، میکروبی و آنالیز دستگاهی مطابق ضوابط برای سری‌های منتخب و دوره‌ای پیش از آزادسازی." },
+      { id: "rdStability", img: safeImgSrc(qm.stability?.desktopImage, "assets/img/placeholder-stability-study.jpg"), tag: "مطالعات پایداری", title: "پایش پیوسته پایداری و ایمنی", body: "نگهداری و پایش نمونه‌ها در شرایط کنترل‌شده دمایی و رطوبتی جهت تضمین حفظ کیفیت و اثربخشی دارو تا پایان عمر قفسه‌ای." }
+    ] : [
+      { id: "rdFormulation", img: safeImgSrc(qm.formulation?.desktopImage, "assets/img/rd-glassware.jpg"), tag: "Research & Formulation", title: "Specialized Formulation & Tech Transfer", body: "Development and optimization of film-coated, bilayer, extended-release, ODT, and herbal dosage forms guided by scientific documentation." },
+      { id: "rdQc", img: safeImgSrc(qm.qc?.desktopImage, "assets/img/placeholder-lab-qc.jpg"), tag: "Quality Control", title: "Instrumental Analysis & Quality Assurance", body: "Physicochemical, microbiological, and compliant instrumental testing on selected and periodic production batches prior to release." },
+      { id: "rdStability", img: safeImgSrc(qm.stability?.desktopImage, "assets/img/placeholder-stability-study.jpg"), tag: "Stability", title: "Ongoing Stability & Safety Monitoring", body: "Controlled temperature and humidity testing ensuring consistent potency, safety, and efficacy across shelf life." }
     ];
 
     appRoot.innerHTML = `
-      <section class="bg-[#0A2540] text-white py-14 sm:py-16">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <h1 class="text-3xl sm:text-4xl font-extrabold">${esc(t("rd_page_title"))}</h1>
-          <p class="text-sm sm:text-base text-slate-200 max-w-2xl leading-7">${esc(t("rd_page_sub"))}</p>
+      ${renderPageHero({
+        slot: "quality_rd",
+        kicker: currentLang === "fa" ? "استاندارد علمی و پایش کیفیت" : "Scientific Rigor & Quality Oversight",
+        title: t("rd_page_title"),
+        subtitle: t("rd_page_sub"),
+        breadcrumbs: [
+          { label: t("nav_home"), href: "#/" },
+          { label: t("rd_page_title") }
+        ],
+        anchors: [
+          { id: "rdProcess", label: currentLang === "fa" ? "فرآیند کنترل کیفیت" : "Quality Process" },
+          { id: "rdFormulation", label: currentLang === "fa" ? "فرمولاسیون" : "Formulation" },
+          { id: "rdQc", label: currentLang === "fa" ? "کنترل کیفیت" : "Quality Control" },
+          { id: "rdStability", label: currentLang === "fa" ? "مطالعات پایداری" : "Stability" }
+        ]
+      })}
+
+      <!-- 4-Stage Process Diagram -->
+      <section id="rdProcess" class="ddp-about-section py-14 sm:py-16 bg-[#F4F7FA] border-b border-[#E7E9ED]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div class="max-w-2xl space-y-1.5">
+            <span class="text-xs font-bold text-[#0F766E]">${esc(currentLang === "fa" ? "زنجیره علمی" : "Scientific Workflow")}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">${esc(currentLang === "fa" ? "از ایده فرمولاسیون تا پایش ایمنی پس از عرضه" : "From Formulation to Post-Market Safety")}</h2>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            ${processSteps.map((st, i) => `
+              <div class="ddp-process-step ddp-reveal" style="--ddp-delay:${i * 65}ms">
+                <div class="flex items-center justify-between">
+                  <span class="ddp-process-num" style="background-color:${esc(st.color)}">${esc(st.n)}</span>
+                  <span style="color:${esc(st.color)}">${aboutIconSvg(st.icon, "w-5 h-5")}</span>
+                </div>
+                <h3 class="text-base font-extrabold text-[#0A2540]">${esc(st.title)}</h3>
+                <p class="text-xs sm:text-sm text-[#475569] leading-7">${esc(st.desc)}</p>
+              </div>`).join("")}
+          </div>
         </div>
       </section>
-      <section class="py-14 bg-white">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+      <!-- Alternating Editorial Blocks -->
+      <section class="py-14 sm:py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           ${blocks.map((b, i) => `
-            <div class="grid md:grid-cols-12 gap-8 items-center">
+            <div id="${esc(b.id)}" class="ddp-about-section ddp-reveal grid md:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div class="md:col-span-6 ${i % 2 === 1 ? "md:order-2" : ""}">
-                <img src="${esc(b.img)}" alt="${esc(b.title)}" width="1200" height="900" class="w-full aspect-[4/3] object-cover rounded-2xl border border-[#E7E9ED]" />
+                <figure class="rounded-2xl overflow-hidden border border-[#E7E9ED] shadow-sm bg-[#F4F7FA]">
+                  <img src="${esc(b.img)}" alt="${esc(b.title)}" width="1200" height="900" loading="lazy" class="w-full aspect-[4/3] object-cover ddp-news-img-zoom" />
+                </figure>
               </div>
-              <div class="md:col-span-6 space-y-3 ${i % 2 === 1 ? "md:order-1" : ""}">
-                <span class="text-xs font-bold text-[#0F766E]">${esc(b.tag)}</span>
-                <h2 class="text-2xl font-extrabold text-[#0A2540]">${esc(b.title)}</h2>
-                <p class="text-sm text-[#475569] leading-8">${esc(b.body)}</p>
+              <div class="md:col-span-6 space-y-3.5 ${i % 2 === 1 ? "md:order-1" : ""}">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#ECFDF5] text-[#0F766E] text-xs font-bold">${esc(b.tag)}</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] leading-[1.38]">${esc(b.title)}</h2>
+                <p class="text-sm sm:text-[15px] text-[#475569] leading-8">${esc(b.body)}</p>
               </div>
             </div>`).join("")}
-          <div class="ddp-safety-box p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+          <div class="ddp-safety-box ddp-reveal p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 class="text-base font-extrabold text-[#B91C1C]">${esc(t("footer_safety"))}</h2>
-              <p class="text-sm text-[#7F1D1D] mt-1">${esc(t("footer_safety_p"))}</p>
+              <p class="text-sm text-[#7F1D1D] mt-1 leading-7">${esc(t("footer_safety_p"))}</p>
             </div>
             <a href="#/adr" class="ddp-btn-safety shrink-0">${esc(t("adr_short"))}</a>
           </div>
         </div>
+      </section>
+
+      <section class="bg-[#0A2540] text-white py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-1">
+            <h2 class="text-xl sm:text-2xl font-extrabold">${esc(currentLang === "fa" ? "آشنایی بیشتر با دپارتمان‌های تخصصی دارو درمان پارس" : "Meet the Specialized Departments Behind DDP")}</h2>
+            <p class="text-sm text-slate-300">${esc(currentLang === "fa" ? "ساختار آزمایشگاه تحقیق و توسعه، واحد فناوری اطلاعات و تیم علمی در صفحه درباره ما." : "Explore R&D, Information Technology, and Sales & Marketing on the About page.")}</p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="#/about" class="ddp-btn-primary">${esc(t("nav_about"))}</a>
+            <a href="#/products" class="ddp-btn-ghost-light">${esc(t("nav_products"))}</a>
+          </div>
+        </div>
       </section>`;
+    initMotionEngine({ readingProgress: true });
   }
 
   /* ============================================================
-     ROUTE 6: News Hub (#/news) + Readers
+     ROUTE 6: News Hub (#/news) — Photographic Hero + Featured Story Editorial Layout
      ============================================================ */
   function renderNewsHub() {
     document.title = `${t("news_page_title")} — DDP`;
     if (metaDesc) metaDesc.setAttribute("content", t("news_page_sub"));
     const all = getNewsItems();
     const list = newsFilter === "all" ? all : all.filter((x) => x.type === newsFilter);
+    const featured = list[0];
+    const rest = list.slice(1);
 
     appRoot.innerHTML = `
-      <section class="bg-[#F4F7FA] border-b border-[#E7E9ED] py-10 sm:py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <h1 class="text-3xl font-extrabold text-[#0A2540]">${esc(t("news_page_title"))}</h1>
-          <p class="text-sm text-[#475569]">${esc(t("news_page_sub"))}</p>
-          <div class="flex flex-wrap gap-2 pt-2">
-            ${[["all", t("news_filter_all")], ["event", t("news_filter_events")], ["article", t("news_filter_articles")]].map(([k, lbl]) => `
-              <button type="button" data-nfilter="${k}" class="ddp-chip ${newsFilter === k ? "is-active" : ""}">${esc(lbl)}</button>`).join("")}
-          </div>
+      ${renderPageHero({
+        slot: "news",
+        kicker: t("news_kicker"),
+        title: t("news_page_title"),
+        subtitle: t("news_page_sub"),
+        breadcrumbs: [
+          { label: t("nav_home"), href: "#/" },
+          { label: t("nav_news") }
+        ]
+      })}
+
+      <section class="bg-[#F4F7FA] border-b border-[#E7E9ED] py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap gap-2">
+          ${[["all", t("news_filter_all")], ["event", t("news_filter_events")], ["article", t("news_filter_articles")]].map(([k, lbl]) => `
+            <button type="button" data-nfilter="${k}" class="ddp-chip ${newsFilter === k ? "is-active" : ""}">${esc(lbl)}</button>`).join("")}
         </div>
       </section>
-      <section class="py-12 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
-          ${list.map((n) => `
-            <a href="${esc(n.href)}" class="ddp-news-card group">
-              <div class="relative aspect-[16/9] bg-[#F4F7FA] overflow-hidden">
-                <img src="${esc(n.img)}" alt="${esc(n.title)}" width="1280" height="720" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
-                <span class="ddp-date-badge">${esc(n.date)}</span>
+
+      <section class="py-12 sm:py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          ${featured ? `
+            <a href="${esc(featured.href)}" class="ddp-news-featured ddp-reveal group grid lg:grid-cols-12 items-stretch">
+              <div class="lg:col-span-7 relative aspect-[16/9] lg:aspect-auto bg-[#F4F7FA] overflow-hidden min-h-[260px]">
+                <img src="${esc(featured.img)}" alt="${esc(featured.title)}" width="1280" height="720" class="w-full h-full object-cover ddp-news-img-zoom" />
+                <span class="ddp-date-badge">${esc(featured.date)}</span>
               </div>
-              <div class="p-5 flex flex-col flex-1 gap-2">
-                <span class="text-[11px] font-bold text-[#0052CC]">${esc(n.cat)}</span>
-                <h2 class="font-bold text-base text-[#0A2540] leading-snug">${esc(n.title)}</h2>
-                <p class="text-xs text-[#475569] leading-6 flex-1">${esc(n.summary)}</p>
-                <span class="text-xs font-bold text-[#0052CC] pt-2">${esc(t("read_more"))}</span>
+              <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center gap-3.5">
+                <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#EEF4FF] text-[#0052CC]">${esc(featured.cat)}</span>
+                  <span class="text-[#475569] font-medium">${esc(featured.readTime || "")}</span>
+                </div>
+                <h2 class="font-extrabold text-xl sm:text-2xl text-[#0A2540] leading-[1.4] group-hover:text-[#0052CC] transition-colors">${esc(featured.title)}</h2>
+                <p class="text-sm text-[#475569] leading-7 line-clamp-4">${esc(featured.summary)}</p>
+                <span class="text-xs font-bold text-[#0052CC] pt-1">${esc(t("read_more"))}</span>
               </div>
-            </a>`).join("")}
+            </a>` : ""}
+
+          ${rest.length ? `
+            <div class="grid md:grid-cols-2 gap-6">
+              ${rest.map((n, i) => `
+                <a href="${esc(n.href)}" class="ddp-news-card ddp-reveal group" style="--ddp-delay:${i * 70}ms">
+                  <div class="relative aspect-[16/9] bg-[#F4F7FA] overflow-hidden">
+                    <img src="${esc(n.img)}" alt="${esc(n.title)}" width="1280" height="720" loading="lazy" class="w-full h-full object-cover ddp-news-img-zoom" />
+                    <span class="ddp-date-badge">${esc(n.date)}</span>
+                  </div>
+                  <div class="p-6 flex flex-col flex-1 gap-2">
+                    <div class="flex items-center gap-2 text-[11px]">
+                      <span class="font-bold text-[#0052CC]">${esc(n.cat)}</span>
+                      <span class="text-[#64748B]">· ${esc(n.readTime || "")}</span>
+                    </div>
+                    <h3 class="font-extrabold text-lg text-[#0A2540] leading-snug group-hover:text-[#0052CC] transition-colors">${esc(n.title)}</h3>
+                    <p class="text-sm text-[#475569] leading-7 line-clamp-2 flex-1">${esc(n.summary)}</p>
+                    <span class="text-xs font-bold text-[#0052CC] pt-2">${esc(t("read_more"))}</span>
+                  </div>
+                </a>`).join("")}
+            </div>` : ""}
         </div>
       </section>`;
 
+    initMotionEngine();
     appRoot.querySelectorAll("[data-nfilter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         newsFilter = btn.getAttribute("data-nfilter");
@@ -1518,15 +1915,23 @@
     const enObj = kind === "article" ? EN.article : EN.event;
     const title = currentLang === "en" ? (enObj.title || src.title) : src.title;
     const paras = currentLang === "en" ? (enObj.paragraphs || src.paragraphs || []) : (src.paragraphs || []);
-    const img = kind === "article" ? "assets/img/article-diabetes-ckd.jpg" : "assets/img/congress-cardio-25.jpg";
+    const jMedia = MEDIA.journal || {};
+    const img = kind === "article"
+      ? safeImgSrc(jMedia.diabetes_article, "assets/img/article-diabetes-ckd.jpg")
+      : safeImgSrc(jMedia.congress_event, "assets/img/congress-cardio-25.jpg");
+    const related = getNewsItems().filter((x) => !x.href.includes(encodeURIComponent(slug))).slice(0, 2);
     document.title = `${title} — DDP`;
     if (metaDesc) metaDesc.setAttribute("content", src.meta_description || title);
 
     appRoot.innerHTML = `
       <article class="py-10 sm:py-14 bg-[#F4F7FA]">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-6">
-          <a href="#/news" class="text-xs font-bold text-[#0052CC] hover:underline">${esc(t("back_news"))}</a>
-          <div class="bg-white border border-[#E7E9ED] rounded-2xl p-6 sm:p-10 space-y-6">
+          ${renderBreadcrumbs([
+            { label: t("nav_home"), href: "#/" },
+            { label: t("nav_news"), href: "#/news" },
+            { label: title }
+          ], false)}
+          <div class="bg-white border border-[#E7E9ED] rounded-2xl p-6 sm:p-10 space-y-6 shadow-sm">
             <header class="space-y-3 border-b border-[#E7E9ED] pb-5">
               <div class="flex flex-wrap items-center gap-2 text-xs text-[#475569]">
                 <span class="px-2.5 py-0.5 rounded-full bg-[#EEF4FF] text-[#0052CC] font-bold">${esc(kind === "article" ? t("news_filter_articles") : t("news_filter_events"))}</span>
@@ -1535,16 +1940,28 @@
               <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] leading-[1.45]">${esc(title)}</h1>
             </header>
             <img src="${esc(img)}" alt="${esc(title)}" width="1280" height="720" class="w-full aspect-[16/9] object-cover rounded-xl border border-[#E7E9ED]" />
-            <div class="space-y-4 text-sm sm:text-[15px] text-[#1E293B] leading-8">
+            <div class="space-y-4 text-sm sm:text-[15.5px] text-[#1E293B] leading-8">
               ${paras.map((p) => `<p>${esc(p)}</p>`).join("")}
             </div>
           </div>
+          ${related.length ? `
+            <div class="pt-4 space-y-4">
+              <h2 class="text-lg font-extrabold text-[#0A2540]">${esc(currentLang === "fa" ? "مطالب مرتبط" : "Related Reading")}</h2>
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${related.map((r) => `
+                  <a href="${esc(r.href)}" class="rounded-xl bg-white border border-[#E7E9ED] p-4 hover:border-[#0052CC] transition-colors space-y-1">
+                    <span class="text-[11px] font-bold text-[#0052CC]">${esc(r.cat)}</span>
+                    <div class="font-bold text-sm text-[#0A2540]">${esc(r.title)}</div>
+                  </a>`).join("")}
+              </div>
+            </div>` : ""}
         </div>
       </article>`;
+    initMotionEngine({ readingProgress: true });
   }
 
   /* ============================================================
-     ROUTE 7: Contact & Partnerships (#/contact)
+     ROUTE 7: Contact & Partnerships (#/contact) — HQ Hero + Labeled Form + Interactive B2B
      ============================================================ */
   function renderContact() {
     document.title = `${t("contact_page_title")} — DDP`;
@@ -1552,39 +1969,51 @@
     const addr = currentLang === "fa" ? META.address : (EN.meta.address || META.address);
     const hrs = formatWorkingHours(META.working_hours);
     const waNum = getWhatsappDisplay();
+    const b2bIcons = ["network", "flask", "layers"];
+    const b2bAccents = ["#0052CC", "#0F766E", "#0A2540"];
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(META.address || "Tehran Sheikh Bahaei Darou Darman Pars")}`;
 
     appRoot.innerHTML = `
-      <section class="bg-[#F4F7FA] border-b border-[#E7E9ED] py-10 sm:py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
-          <h1 class="text-3xl font-extrabold text-[#0A2540]">${esc(t("contact_page_title"))}</h1>
-          <p class="text-sm text-[#475569]">${esc(t("contact_page_sub"))}</p>
-        </div>
-      </section>
-      <section class="py-12 bg-white space-y-14">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
-            <div class="border border-[#E7E9ED] rounded-2xl p-5 flex items-center gap-3.5">
+      ${renderPageHero({
+        slot: "contact",
+        kicker: currentLang === "fa" ? "ارتباط مستقیم و همکاری تجاری" : "Direct Contact & B2B Partnerships",
+        title: t("contact_page_title"),
+        subtitle: t("contact_page_sub"),
+        breadcrumbs: [
+          { label: t("nav_home"), href: "#/" },
+          { label: t("nav_contact") }
+        ],
+        anchors: [
+          { id: "contactChannels", label: currentLang === "fa" ? "راه‌های ارتباطی" : "Contact Channels" },
+          { id: "contactB2b", label: t("partner_title") }
+        ]
+      })}
+
+      <section id="contactChannels" class="ddp-about-section py-12 sm:py-16 bg-white space-y-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4 ddp-reveal">
+            <div class="border border-[#E7E9ED] rounded-2xl p-5 flex items-center gap-3.5 bg-white shadow-sm">
               <span class="w-10 h-10 rounded-full bg-[#0A2540] text-white inline-flex items-center justify-center shrink-0">${phoneIconSvg("w-4 h-4")}</span>
               <div>
                 <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_phone"))}</div>
                 <a href="${esc(safeUrl(META.phone_href))}" class="text-[15px] font-bold text-[#0A2540] hover:text-[#0052CC] font-latin"><bdi dir="ltr">${esc(META.phone_display)}</bdi></a>
               </div>
             </div>
-            <div class="border border-[#E7E9ED] rounded-2xl p-5 flex items-center gap-3.5">
+            <div class="border border-[#E7E9ED] rounded-2xl p-5 flex items-center gap-3.5 bg-white shadow-sm">
               <span class="w-10 h-10 rounded-full inline-flex items-center justify-center shrink-0">${whatsappSvg("w-10 h-10")}</span>
               <div>
                 <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_wa"))}</div>
                 <a href="${esc(safeUrl(META.whatsapp_href))}" target="_blank" rel="noopener noreferrer" class="text-[15px] font-bold text-[#0A2540] hover:text-[#0052CC] font-latin"><bdi dir="ltr">${esc(waNum)}</bdi></a>
               </div>
             </div>
-            <div class="border border-[#E7E9ED] rounded-2xl p-5 flex items-center gap-3.5">
+            <div class="border border-[#E7E9ED] rounded-2xl p-5 flex items-center gap-3.5 bg-white shadow-sm">
               <span class="w-10 h-10 rounded-full bg-[#0A2540] text-white inline-flex items-center justify-center shrink-0">${emailIconSvg("w-4 h-4")}</span>
               <div class="min-w-0">
                 <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_email"))}</div>
-                <a href="mailto:${esc(META.email)}" class="text-[15px] font-bold text-[#0A2540] hover:text-[#0052CC] font-latin break-all"><bdi dir="ltr">${esc(META.email)}</bdi></a>
+                <a href="mailto:${esc(META.email)}" class="text-sm sm:text-[15px] font-bold text-[#0A2540] hover:text-[#0052CC] font-latin break-all"><bdi dir="ltr">${esc(META.email)}</bdi></a>
               </div>
             </div>
-            <div class="border border-[#E7E9ED] rounded-2xl p-5 flex items-center gap-3.5">
+            <div class="border border-[#E7E9ED] rounded-2xl p-5 flex items-center gap-3.5 bg-white shadow-sm">
               <span class="w-10 h-10 rounded-full bg-[#0A2540] text-white inline-flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               </span>
@@ -1593,41 +2022,86 @@
                 <div class="text-sm font-bold text-[#0A2540]">${esc(hrs)}</div>
               </div>
             </div>
-            <div class="border border-[#E7E9ED] bg-[#F4F7FA] rounded-2xl p-5 sm:col-span-2 flex items-center gap-3.5">
-              <span class="w-10 h-10 rounded-full bg-[#0A2540] text-white inline-flex items-center justify-center shrink-0">${locationIconSvg("w-4 h-4")}</span>
-              <div>
-                <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_address"))}</div>
-                <div class="text-sm font-bold text-[#0A2540] leading-7">${esc(addr)}</div>
+            <div class="border border-[#E7E9ED] bg-[#F4F7FA] rounded-2xl p-5 sm:col-span-2 space-y-3">
+              <div class="flex items-start gap-3.5">
+                <span class="w-10 h-10 rounded-full bg-[#0A2540] text-white inline-flex items-center justify-center shrink-0">${locationIconSvg("w-4 h-4")}</span>
+                <div class="space-y-1">
+                  <div class="text-xs font-semibold text-[#475569]">${esc(t("contact_address"))}</div>
+                  <div class="text-sm font-bold text-[#0A2540] leading-7">${esc(addr)}</div>
+                </div>
               </div>
+              <a href="${esc(safeUrl(mapsUrl))}" target="_blank" rel="noopener noreferrer" class="ddp-btn-outline text-xs py-2 px-4">${esc(currentLang === "fa" ? "مسیریابی روی نقشه ↗" : "Open in Maps ↗")}</a>
             </div>
           </div>
-          <div class="lg:col-span-6 border border-[#E7E9ED] bg-[#F4F7FA] rounded-2xl p-6 space-y-4">
+
+          <div id="contactFormCard" class="lg:col-span-6 border border-[#E7E9ED] bg-[#F4F7FA] rounded-2xl p-6 sm:p-7 space-y-4 ddp-reveal">
+            <h2 class="text-lg font-extrabold text-[#0A2540]">${esc(currentLang === "fa" ? "ارسال پیام یا درخواست همکاری" : "Send a Message or Inquiry")}</h2>
             <p class="text-xs text-[#92400E] bg-[#FFFBEB] border border-[#FCD34D] rounded-lg p-3">${esc(t("form_demo_note"))}</p>
-            <form id="contactPageForm" class="space-y-3">
-              <div class="grid sm:grid-cols-2 gap-3">
-                <input name="full_name" required maxlength="100" class="ddp-input" placeholder="${esc(t("form_name"))}" />
-                <input name="phone" type="tel" maxlength="20" class="ddp-input font-latin" placeholder="${esc(t("form_phone"))}" />
+            <form id="contactPageForm" class="space-y-3.5">
+              <div>
+                <label for="cntTopic" class="block text-xs font-semibold text-[#475569] mb-1">${esc(currentLang === "fa" ? "موضوع پیام" : "Topic")}</label>
+                <select id="cntTopic" name="topic" class="ddp-select">
+                  <option value="general">${esc(currentLang === "fa" ? "ارتباط عمومی" : "General Inquiry")}</option>
+                  ${t("partner_tracks").map((tr) => `<option value="${esc(tr.k)}">${esc(tr.t)}</option>`).join("")}
+                </select>
               </div>
-              <input name="email" type="email" required maxlength="120" class="ddp-input font-latin" placeholder="${esc(t("form_email"))}" />
-              <textarea name="message" rows="4" required maxlength="1000" class="ddp-input" placeholder="${esc(t("form_msg"))}"></textarea>
+              <div class="grid sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="cntName" class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("form_name"))} *</label>
+                  <input id="cntName" name="full_name" required maxlength="100" class="ddp-input" />
+                </div>
+                <div>
+                  <label for="cntPhone" class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("form_phone"))}</label>
+                  <input id="cntPhone" name="phone" type="tel" dir="ltr" maxlength="20" class="ddp-input font-latin" />
+                </div>
+              </div>
+              <div>
+                <label for="cntEmail" class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("form_email"))} *</label>
+                <input id="cntEmail" name="email" type="email" dir="ltr" required maxlength="120" class="ddp-input font-latin" />
+              </div>
+              <div>
+                <label for="cntMsg" class="block text-xs font-semibold text-[#475569] mb-1">${esc(t("form_msg"))} *</label>
+                <textarea id="cntMsg" name="message" rows="4" required maxlength="1000" class="ddp-input"></textarea>
+              </div>
               <button type="submit" class="ddp-btn-primary">${esc(t("form_submit"))}</button>
               <div id="contactPageFb" class="hidden text-xs font-bold text-[#92400E]" role="status"></div>
             </form>
           </div>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <h2 class="text-2xl font-extrabold text-[#0A2540]">${esc(t("partner_title"))}</h2>
-          <div class="grid md:grid-cols-3 gap-5">
+        <div id="contactB2b" class="ddp-about-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div class="max-w-2xl space-y-1.5">
+            <span class="text-xs font-bold text-[#0052CC]">${esc(currentLang === "fa" ? "همکاری سازمانی (B2B)" : "B2B Cooperation")}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">${esc(t("partner_title"))}</h2>
+          </div>
+          <div class="grid md:grid-cols-3 gap-5 items-stretch">
             ${t("partner_tracks").map((tr, i) => `
-              <div class="rounded-2xl border border-[#E7E9ED] bg-white p-6 space-y-2">
-                <span class="text-xs font-bold text-[#0052CC] font-latin">0${i + 1}</span>
-                <h3 class="font-extrabold text-[#0A2540]">${esc(tr.t)}</h3>
-                <p class="text-xs sm:text-sm text-[#475569] leading-7">${esc(tr.d)}</p>
-              </div>`).join("")}
+              <button type="button" data-b2b-track="${esc(tr.k)}" data-b2b-label="${esc(tr.t)}" class="ddp-b2b-card ddp-reveal group" style="--b2b-accent:${b2bAccents[i]};--ddp-delay:${i * 70}ms">
+                <div class="flex items-center justify-between w-full">
+                  <span class="w-11 h-11 rounded-xl text-white inline-flex items-center justify-center" style="background-color:${b2bAccents[i]}">${aboutIconSvg(b2bIcons[i], "w-5 h-5")}</span>
+                  <span class="text-xs font-bold text-[#64748B] font-latin">0${i + 1}</span>
+                </div>
+                <h3 class="font-extrabold text-lg text-[#0A2540] group-hover:text-[#0052CC] transition-colors">${esc(tr.t)}</h3>
+                <p class="text-xs sm:text-sm text-[#475569] leading-7 flex-1">${esc(tr.d)}</p>
+                <span class="text-xs font-bold text-[#0052CC] pt-1">${esc(currentLang === "fa" ? "انتخاب این مسیر همکاری ←" : "Select this track →")}</span>
+              </button>`).join("")}
           </div>
         </div>
       </section>`;
+
+    initMotionEngine();
+    appRoot.querySelectorAll("[data-b2b-track]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.getAttribute("data-b2b-track");
+        const lbl = btn.getAttribute("data-b2b-label");
+        const topic = document.getElementById("cntTopic");
+        const msg = document.getElementById("cntMsg");
+        if (topic) topic.value = k;
+        if (msg && !msg.value.trim()) msg.value = currentLang === "fa" ? `درخواست همکاری در زمینه «${lbl}»` : `Inquiry regarding "${lbl}"`;
+        document.getElementById("contactFormCard")?.scrollIntoView({ behavior: MOTION_ON ? "smooth" : "auto", block: "center" });
+        setTimeout(() => document.getElementById("cntName")?.focus(), 350);
+      });
+    });
 
     document.getElementById("contactPageForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1700,33 +2174,58 @@
         </div>
       </section>
       <section class="py-10 sm:py-14 bg-[#F4F7FA]">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-5">
-          <!-- Stepper Locked to maxStep (P0-2) -->
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#475569]">
-            <span>${esc(t("adr_step_of")(step))} — ${esc(t("adr_steps")[step - 1])}</span>
-            <div class="flex gap-1.5">
-              ${[1, 2, 3, 4].map((n) => `<button type="button" data-adr-jump="${n}" ${n > adrState.maxStep ? "disabled" : ""} class="w-8 h-2 rounded-full transition-colors ${n <= step ? "bg-[#B91C1C]" : (n <= adrState.maxStep ? "bg-[#FCA5A5]" : "bg-[#CBD5E1] cursor-not-allowed")}" aria-label="${esc(t("adr_step_of")(n))}"></button>`).join("")}
-            </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
+          <!-- Calm, Visible Labeled Stepper (Locked to maxStep) -->
+          <div class="flex flex-wrap gap-2" role="navigation" aria-label="${esc(t("adr_title"))}">
+            ${[1, 2, 3, 4].map((n) => `<button type="button" data-adr-jump="${n}" ${n > adrState.maxStep ? "disabled" : ""} class="ddp-adr-step-chip ${n === step ? "is-active" : (n < step ? "is-done" : "")}">
+              <span>${esc(fmtNum(n))}.</span>
+              <span>${esc(t("adr_steps")[n - 1])}</span>
+            </button>`).join("")}
           </div>
           ${adrState.done ? `<div class="rounded-xl bg-[#FFFBEB] border border-[#FCD34D] p-5 space-y-3 text-sm text-[#92400E] font-semibold leading-7" role="status">
             <p>${esc(t("adr_demo_done"))}</p>
             <button type="button" id="adrResetAllBtn" class="ddp-btn-outline text-xs">${esc(t("adr_clear"))}</button>
           </div>` : `
-          <form id="adrWizardForm" class="bg-white border border-[#E7E9ED] rounded-2xl p-6 space-y-6">
-            <p class="text-xs text-[#92400E] bg-[#FFFBEB] border border-[#FCD34D] rounded-lg p-3">${esc(t("form_demo_note"))}</p>
-            ${stepHtml}
-            <div id="adrErrBox" class="hidden text-xs font-bold text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded-lg p-3" role="alert"></div>
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E7E9ED]">
-              <div class="flex items-center gap-2">
-                <button id="adrPrevBtn" type="button" class="ddp-btn-outline ${step === 1 ? "invisible" : ""}">${esc(t("adr_prev"))}</button>
-                <button id="adrClearBtn" type="button" class="ddp-btn-outline text-xs py-2 px-4 text-[#475569] hover:text-[#B91C1C] hover:border-[#FECACA]">${esc(t("adr_clear"))}</button>
+          <div class="grid lg:grid-cols-12 gap-6 items-start">
+            <form id="adrWizardForm" class="lg:col-span-8 bg-white border border-[#E7E9ED] rounded-2xl p-6 space-y-6 shadow-sm">
+              <div class="border-b border-[#E7E9ED] pb-3">
+                <span class="text-[11px] font-bold text-[#B91C1C]">${esc(t("adr_step_of")(step))}</span>
+                <h2 class="text-lg font-extrabold text-[#0A2540] mt-0.5">${esc(t("adr_steps")[step - 1])}</h2>
               </div>
-              <button type="submit" class="${step === 4 ? "ddp-btn-safety" : "ddp-btn-primary"}">${esc(step === 4 ? t("adr_finish") : t("adr_next"))}</button>
-            </div>
-          </form>`}
+              <p class="text-xs text-[#92400E] bg-[#FFFBEB] border border-[#FCD34D] rounded-lg p-3">${esc(t("form_demo_note"))}</p>
+              ${stepHtml}
+              <div id="adrErrBox" class="hidden text-xs font-bold text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded-lg p-3" role="alert"></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E7E9ED]">
+                <div class="flex items-center gap-2">
+                  <button id="adrPrevBtn" type="button" class="ddp-btn-outline ${step === 1 ? "invisible" : ""}">${esc(t("adr_prev"))}</button>
+                  <button id="adrClearBtn" type="button" class="ddp-btn-outline text-xs py-2 px-4 text-[#475569] hover:text-[#B91C1C] hover:border-[#FECACA]">${esc(t("adr_clear"))}</button>
+                </div>
+                <button type="submit" class="${step === 4 ? "ddp-btn-safety" : "ddp-btn-primary"}">${esc(step === 4 ? t("adr_finish") : t("adr_next"))}</button>
+              </div>
+            </form>
+            <aside class="lg:col-span-4 space-y-4">
+              <div class="rounded-2xl bg-white border border-[#E7E9ED] p-5 space-y-2.5 text-xs text-[#475569] leading-6">
+                <div class="flex items-center gap-2 text-[#0A2540] font-extrabold text-sm">
+                  <span class="w-8 h-8 rounded-lg bg-[#FEF2F2] text-[#B91C1C] inline-flex items-center justify-center shrink-0">${aboutIconSvg("shield", "w-4 h-4")}</span>
+                  <span>${esc(currentLang === "fa" ? "محرمانگی اطلاعات" : "Privacy & Safety")}</span>
+                </div>
+                <p>${esc(currentLang === "fa" ? "این نسخه آزمایشی هیچ اطلاعاتی را در سرور ذخیره نمی‌کند. با بستن صفحه یا پاک‌سازی فرم، داده‌ها فوراً از حافظه مرورگر حذف می‌شوند." : "This demo stores zero data on any server. Leaving the page or clicking Clear immediately removes entered fields from memory.")}</p>
+              </div>
+              <div class="rounded-2xl bg-[#FEF2F2] border border-[#FECACA] p-5 space-y-2 text-xs text-[#7F1D1D] leading-6">
+                <div class="font-extrabold text-[#B91C1C]">${esc(currentLang === "fa" ? "مسیر رسمی گزارش فوری" : "Official National Portal")}</div>
+                <p>${esc(currentLang === "fa" ? "برای ثبت واقعی عارضه دارویی به سامانه فرم زرد سازمان غذا و دارو مراجعه کنید:" : "To file an official report, use Iran FDA's Yellow Card portal:")}</p>
+                <div class="flex flex-wrap gap-2 pt-1 font-bold">
+                  <a href="https://adr.ttac.ir" target="_blank" rel="noopener noreferrer" class="underline">adr.ttac.ir ↗</a>
+                  <span>·</span>
+                  <a href="tel:190" class="underline">190</a>
+                </div>
+              </div>
+            </aside>
+          </div>`}
         </div>
       </section>`;
 
+    initMotionEngine();
     if (adrState.done) {
       document.getElementById("adrResetAllBtn")?.addEventListener("click", () => {
         adrState = { step: 1, maxStep: 1, dirty: false, done: false, data: {} };
@@ -1876,8 +2375,16 @@
 
     if (path === "/" || path === "/home") renderHome();
     else if (path === "/products") {
-      if (params.has("area")) archiveState.area = safeDecode(params.get("area") || "");
-      if (params.has("q")) archiveState.q = safeDecode(params.get("q") || "");
+      // Clear stale filters when returning to bare #/products without query params
+      if (!params.has("area") && !params.has("q")) {
+        archiveState = { area: "", q: "", mode: "categories", active: "", form: "", dose: "", showMore: false };
+      } else {
+        archiveState.area = params.has("area") ? safeDecode(params.get("area") || "") : "";
+        archiveState.q = params.has("q") ? safeDecode(params.get("q") || "") : "";
+        archiveState.active = "";
+        archiveState.form = "";
+        archiveState.dose = "";
+      }
       renderProductsArchive();
     } else if (path.startsWith("/products/")) renderSingleProduct(safeDecode(path.slice("/products/".length)));
     else if (path === "/about") renderAbout();
