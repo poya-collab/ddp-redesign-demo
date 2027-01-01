@@ -10,9 +10,9 @@
   const META = SITE.site_meta || {};
   const ARTICLES = Array.isArray(SITE.articles) ? SITE.articles : [];
   const NEWS_EVENTS = Array.isArray(SITE.news_events) ? SITE.news_events : [];
-  const STATIC = SITE.static_pages || {};
   const EN = window.DDP_EN || { meta: {}, areas: {}, areaDescs: {}, forms: {}, doseLabels: {}, classes: {}, products: {}, article: {}, event: {}, about: { intros: [], policy: [], mission: [], vision: [], timeline: [], depts: [] } };
   const HOME_CFG = window.DDP_HOME_CONFIG || { heroAutoplayMs: 6500, heroSlides: [], aboutSection: { stats: [] }, rdSection: {} };
+  const ABOUT_CFG = window.DDP_ABOUT_CONTENT || {};
   const REDUCED_MOTION = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   const MISSING_RAW = "نیازمند تأیید علمی";
@@ -412,9 +412,6 @@
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210"><rect width="280" height="210" fill="#F4F7FA"/><rect x="98" y="48" width="84" height="84" rx="22" fill="#EEF4FF"/><path d="M140 72v36M122 90h36" stroke="#0052CC" stroke-width="5" stroke-linecap="round"/><text x="140" y="164" text-anchor="middle" fill="#0A2540" font-family="sans-serif" font-size="14" font-weight="700">${esc(short)}</text></svg>`;
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
   }
-
-  /* Strip internal audit notes from public UI (P0-7) */
-  const cleanPublicText = (s) => String(s || "").replace(/\s*\(نیازمند ارائه گواهی معتبر\)/g, "").replace(/\s*نیازمند تأیید علمی/g, "").trim();
 
   /* Product Accessors (Localized, P0-7 clean) */
   const splitVals = (v) => String(v || "").split("|").map((x) => x.trim()).filter(Boolean);
@@ -1226,87 +1223,199 @@
   }
 
   /* ============================================================
-     ROUTE 4: About & History (#/about) — P0-7 clean (no internal leaks or duplicated dept)
+     ROUTE 4: About & History (#/about) — Modern Pharmaceutical Corporate Design
+     Content sourced from window.DDP_ABOUT_CONTENT (FA & EN, zero invented claims).
      ============================================================ */
+  function aboutIconSvg(name, cls = "w-6 h-6") {
+    const map = {
+      target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
+      horizon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18M5 17a7 7 0 0114 0M12 4v3M6.34 7.34l2.12 2.12M17.66 7.34l-2.12 2.12"/>',
+      shield: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>',
+      flag: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 21V5m0 0h10l-1.5 4L15 13H5"/>',
+      microscope: '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18h12M9 18v-2a5 5 0 015-5h1m-4-6l3 3-4 4-3-3 4-4z"/>',
+      flask: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v6L4.5 19a1.5 1.5 0 001.3 2.2h12.4a1.5 1.5 0 001.3-2.2L14 9V3M7.5 15h9"/>',
+      leaf: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 20c0-8 5-14 14-15-1 9-7 14-14 15zm0 0l7-7"/>',
+      handshake: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 11l3-3 4 4 3-3M3 12l4 4m14-4l-4 4M10 16l2 2 2-2"/>',
+      layers: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3l9 5-9 5-9-5 9-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/>',
+      server: '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path stroke-linecap="round" d="M7 7h.01M7 17h.01"/>',
+      network: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path stroke-linecap="round" d="M10.7 7.2L6.3 15.8M13.3 7.2l4.4 8.6M7.5 18h9"/>'
+    };
+    return `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">${map[name] || map.layers}</svg>`;
+  }
+
   function renderAbout() {
-    document.title = `${t("about_page_title")} — DDP`;
-    if (metaDesc) metaDesc.setAttribute("content", t("about_page_sub"));
-    const ab = STATIC.about || {};
-    const intros = (currentLang === "en" ? (EN.about.intros || []) : (ab.intro_paragraphs || [])).map(cleanPublicText);
-    const policyArr = (currentLang === "en" ? (EN.about.policy || []) : [].concat(ab.policy?.intro || [], ab.policy?.bullets || [])).map(cleanPublicText);
-    const missionArr = (currentLang === "en" ? (EN.about.mission || []) : (ab.mission?.paragraphs || [])).map(cleanPublicText);
-    const visionArr = (currentLang === "en" ? (EN.about.vision || []) : (ab.vision?.paragraphs || [])).map(cleanPublicText);
-    const timeline = (ab.timeline || []).filter((it) => !it.needs_management_review);
-    const depts = (ab.departments || []).filter((d) => !d.needs_management_review);
+    const ab = ABOUT_CFG[currentLang] || ABOUT_CFG.fa || {};
+    const hero = ab.hero || {};
+    const intro = ab.intro || {};
+    const pillars = ab.pillars || { items: [] };
+    const tl = ab.timeline || { items: [] };
+    const depts = ab.departments || { items: [] };
+    const ctaBand = ab.cta_band || {};
+
+    document.title = ab.meta_title || `${t("about_page_title")} — DDP`;
+    if (metaDesc) metaDesc.setAttribute("content", ab.meta_desc || t("about_page_sub"));
 
     appRoot.innerHTML = `
-      <section class="relative bg-[#0A2540] text-white overflow-hidden">
-        <img src="assets/img/about-qc-brand.jpg" alt="${esc(t("about_page_title"))}" width="1200" height="900" class="w-full h-[300px] sm:h-[360px] object-cover opacity-35" />
-        <div class="absolute inset-0 flex items-center">
-          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-2">
-            <h1 class="text-3xl sm:text-4xl font-extrabold">${esc(t("about_page_title"))}</h1>
-            <p class="text-sm sm:text-base text-slate-200 max-w-2xl">${esc(t("about_page_sub"))}</p>
+      <!-- 1. About Hero (Single H1, High-Contrast Lab Photography) -->
+      <section class="ddp-about-hero text-white">
+        <img src="${esc(safeImgSrc(hero.image, "assets/img/about-qc-brand.jpg"))}" alt="${esc(hero.image_alt || hero.title || "")}" width="1200" height="900" class="ddp-about-hero-media" />
+        <div class="ddp-about-hero-scrim" aria-hidden="true"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 sm:py-20 relative z-10">
+          <div class="max-w-2xl space-y-5">
+            <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold text-[#BFDBFE] backdrop-blur-sm">${esc(hero.kicker || "")}</span>
+            <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold leading-[1.4] sm:leading-[1.35] tracking-tight">${esc(hero.title || "")}</h1>
+            <p class="text-sm sm:text-base lg:text-lg text-slate-100 leading-8 max-w-xl">${esc(hero.subtitle || "")}</p>
+            <nav aria-label="${esc(hero.kicker || "")}" class="flex flex-wrap gap-2 pt-2">
+              ${(hero.anchors || []).map((a) => `<button type="button" data-about-scroll="${esc(a.id)}" class="ddp-about-anchor">${esc(a.label)}</button>`).join("")}
+            </nav>
           </div>
         </div>
       </section>
 
-      <section class="py-14 bg-white border-b border-[#E7E9ED]">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div class="space-y-4 text-sm sm:text-base text-[#334155] leading-8">
-            ${intros.slice(0, 3).map((x) => `<p>${esc(x)}</p>`).join("")}
+      <!-- 2. Company Introduction (2-Column Editorial Layout) -->
+      <section id="aboutIntro" class="ddp-about-section py-16 sm:py-20 bg-white border-b border-[#E7E9ED]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs font-bold text-[#0052CC]">${esc(intro.kicker || "")}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] leading-[1.4]">${esc(intro.title || "")}</h2>
+            <blockquote class="ddp-about-quote text-sm sm:text-base font-bold text-[#0A2540] leading-8">
+              ${esc(intro.highlight || "")}
+            </blockquote>
+            <div class="space-y-4 text-sm sm:text-[15px] text-[#334155] leading-8">
+              ${(intro.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("")}
+            </div>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#/products" class="ddp-btn-primary text-xs sm:text-sm">${esc(intro.cta_products || t("nav_products"))}</a>
+              <a href="#/quality-rd" class="ddp-btn-outline text-xs sm:text-sm">${esc(intro.cta_rd || t("nav_rd"))}</a>
+            </div>
           </div>
-          <div class="grid md:grid-cols-3 gap-5 pt-2">
-            <div class="rounded-2xl border border-[#E7E9ED] bg-[#F4F7FA] p-6 space-y-2">
-              <h2 class="font-extrabold text-[#0A2540] text-base">${esc(t("about_mission"))}</h2>
-              <p class="text-xs sm:text-sm text-[#475569] leading-7">${esc(missionArr.join(" ") || "—")}</p>
-            </div>
-            <div class="rounded-2xl border border-[#E7E9ED] bg-[#F4F7FA] p-6 space-y-2">
-              <h2 class="font-extrabold text-[#0A2540] text-base">${esc(t("about_vision"))}</h2>
-              <p class="text-xs sm:text-sm text-[#475569] leading-7">${esc(visionArr.join(" ") || "—")}</p>
-            </div>
-            <div class="rounded-2xl border border-[#E7E9ED] bg-[#F4F7FA] p-6 space-y-2">
-              <h2 class="font-extrabold text-[#0A2540] text-base">${esc(t("about_policy"))}</h2>
-              <p class="text-xs sm:text-sm text-[#475569] leading-7">${esc(policyArr.slice(0, 3).join(" ") || "—")}</p>
+          <div class="lg:col-span-6">
+            <div class="relative">
+              <figure class="rounded-2xl overflow-hidden border border-[#E7E9ED] bg-[#F4F7FA] aspect-[4/3] shadow-sm">
+                <img src="${esc(safeImgSrc(intro.image, "assets/img/placeholder-lab-qc.jpg"))}" alt="${esc(intro.image_alt || intro.title || "")}" width="1200" height="900" loading="lazy" class="w-full h-full object-cover" />
+              </figure>
+              <div class="mt-3 sm:mt-0 sm:absolute sm:-bottom-5 sm:inset-inline-start-5 inline-flex items-center gap-3 rounded-xl bg-[#0A2540] text-white px-5 py-3 shadow-lg border border-white/10">
+                <span class="text-2xl font-extrabold tracking-tight text-[#93C5FD]" style="font-variant-numeric:tabular-nums">${esc(intro.badge_year || "")}</span>
+                <span class="text-xs font-medium text-slate-200 border-s border-white/20 ps-3">${esc(intro.badge_label || "")}</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="py-14 bg-[#F4F7FA] border-b border-[#E7E9ED]">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <h2 class="text-2xl font-extrabold text-[#0A2540]">${esc(t("about_timeline"))}</h2>
-          <div class="space-y-3">
-            ${timeline.map((it) => {
-              const rawIdx = (ab.timeline || []).indexOf(it);
-              const enIt = (EN.about.timeline || [])[rawIdx] || {};
-              const txt = cleanPublicText(currentLang === "en" ? (enIt.text || it.text) : it.text);
-              const yr = currentLang === "en" ? (enIt.year || it.year) : it.year;
-              return `<div class="rounded-xl border border-[#E7E9ED] bg-white p-5 flex flex-col sm:flex-row gap-3 sm:gap-6 items-start">
-                <span class="px-3 py-1 rounded-full bg-[#0A2540] text-white text-xs font-bold shrink-0">${esc(yr)}</span>
-                <p class="text-sm text-[#334155] leading-7">${esc(txt)}</p>
-              </div>`;
+      <!-- 3. Mission, Vision & Quality Policy (3 Distinct Pillar Cards) -->
+      <section id="aboutPillars" class="ddp-about-section py-16 sm:py-20 bg-[#F4F7FA] border-b border-[#E7E9ED]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div class="max-w-2xl space-y-2">
+            <span class="text-xs font-bold text-[#0052CC]">${esc(pillars.kicker || "")}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">${esc(pillars.title || "")}</h2>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6 items-stretch">
+            ${(pillars.items || []).map((item) => `
+              <article class="ddp-pillar-card ddp-pillar-${esc(item.accent || "navy")}">
+                <div class="p-6 sm:p-7 flex flex-col flex-1 gap-4">
+                  <div class="flex items-center gap-3.5">
+                    <span class="ddp-pillar-icon">${aboutIconSvg(item.icon, "w-6 h-6")}</span>
+                    <div class="min-w-0">
+                      <span class="block text-[11px] font-bold uppercase tracking-wide text-[#64748B]">${esc(item.eyebrow || "")}</span>
+                      <h3 class="text-base sm:text-lg font-extrabold text-[#0A2540] leading-snug">${esc(item.title || "")}</h3>
+                    </div>
+                  </div>
+                  <p class="text-sm font-semibold text-[#0F172A] leading-7">${esc(item.lead || "")}</p>
+                  <div class="space-y-3 text-xs sm:text-[13.5px] text-[#475569] leading-7 border-t border-[#F1F5F9] pt-4">
+                    ${(item.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("")}
+                  </div>
+                </div>
+              </article>`).join("")}
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. History & Milestones Visual Timeline (1384 -> Today) -->
+      <section id="aboutTimeline" class="ddp-about-section py-16 sm:py-20 bg-white border-b border-[#E7E9ED]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div class="text-center max-w-2xl mx-auto space-y-2">
+            <span class="text-xs font-bold text-[#0F766E]">${esc(tl.kicker || "")}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] leading-[1.4]">${esc(tl.title || "")}</h2>
+            <p class="text-sm text-[#475569] leading-7">${esc(tl.subtitle || "")}</p>
+          </div>
+          <div class="ddp-tl-wrap space-y-6 lg:space-y-8">
+            <div class="ddp-tl-spine" aria-hidden="true"></div>
+            ${(tl.items || []).map((it, idx) => `
+              <div class="ddp-tl-item ${idx % 2 === 0 ? "is-start" : "is-end"}">
+                <span class="ddp-tl-node" aria-hidden="true"></span>
+                <article class="ddp-tl-card space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="ddp-tl-year">
+                      ${aboutIconSvg(it.icon, "w-3.5 h-3.5")}
+                      <span>${esc(it.year || "")}</span>
+                    </span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-[#0A2540]">${esc(it.title || "")}</h3>
+                  <p class="text-xs sm:text-sm text-[#334155] leading-7">${esc(it.text || "")}</p>
+                </article>
+              </div>`).join("")}
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Specialized Departments (3 Visual Cards with Expandable Details) -->
+      <section id="aboutDepts" class="ddp-about-section py-16 sm:py-20 bg-[#F4F7FA]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div class="max-w-2xl space-y-2">
+            <span class="text-xs font-bold text-[#0052CC]">${esc(depts.kicker || "")}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">${esc(depts.title || "")}</h2>
+            <p class="text-sm text-[#475569] leading-7">${esc(depts.subtitle || "")}</p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6 items-stretch">
+            ${(depts.items || []).map((d) => {
+              const badgeColor = d.accent === "teal" ? "bg-[#0F766E]" : (d.accent === "blue" ? "bg-[#0052CC]" : "bg-[#0A2540]");
+              return `<article class="ddp-dept-card">
+                <div class="relative aspect-[16/9] bg-[#E2E8F0] overflow-hidden">
+                  <img src="${esc(safeImgSrc(d.image, "assets/img/rd-glassware.jpg"))}" alt="${esc(d.image_alt || d.title || "")}" width="1280" height="720" loading="lazy" class="w-full h-full object-cover" />
+                  <span class="w-10 h-10 rounded-xl ${badgeColor} text-white inline-flex items-center justify-center shadow-md absolute bottom-3 inset-inline-start-3">${aboutIconSvg(d.icon, "w-5 h-5")}</span>
+                </div>
+                <div class="p-6 flex flex-col flex-1 gap-3">
+                  <h3 class="text-lg font-extrabold text-[#0A2540]">${esc(d.title || "")}</h3>
+                  <p class="text-sm text-[#334155] leading-7">${esc(d.lead || "")}</p>
+                  ${(d.details || []).length ? `
+                    <details class="ddp-dept-details mt-auto pt-2 border-t border-[#F1F5F9]">
+                      <summary>
+                        <span class="ddp-dept-more-lbl">${esc(depts.read_more || "")}</span>
+                        <span class="ddp-dept-less-lbl">${esc(depts.read_less || "")}</span>
+                        <svg class="w-4 h-4 ddp-dept-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                      </summary>
+                      <div class="space-y-2.5 text-xs sm:text-[13.5px] text-[#475569] leading-7 pt-3">
+                        ${(d.details || []).map((p) => `<p>${esc(p)}</p>`).join("")}
+                      </div>
+                    </details>` : ""}
+                </div>
+              </article>`;
             }).join("")}
           </div>
         </div>
       </section>
 
-      <section class="py-14 bg-white">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <h2 class="text-2xl font-extrabold text-[#0A2540]">${esc(t("about_depts"))}</h2>
-          <div class="grid sm:grid-cols-2 gap-4">
-            ${depts.map((d) => {
-              const rawIdx = (ab.departments || []).indexOf(d);
-              const enD = (EN.about.depts || [])[rawIdx] || {};
-              const title = currentLang === "en" ? (enD.name || enD.title || d.name || "") : (d.name || "");
-              const body = cleanPublicText(currentLang === "en" ? (enD.description || enD.body || d.description || "") : (d.description || ""));
-              return `<div class="rounded-2xl border border-[#E7E9ED] bg-[#F4F7FA] p-5 space-y-2">
-                <h3 class="font-bold text-[#0A2540]">${esc(title)}</h3>
-                <p class="text-xs sm:text-sm text-[#475569] leading-7">${esc(body)}</p>
-              </div>`;
-            }).join("")}
+      <!-- 6. Contextual Internal Links Band -->
+      <section class="bg-[#0A2540] text-white py-12 sm:py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-1.5 max-w-2xl">
+            <h2 class="text-xl sm:text-2xl font-extrabold">${esc(ctaBand.title || "")}</h2>
+            <p class="text-sm text-slate-300 leading-7">${esc(ctaBand.subtitle || "")}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="#/products" class="ddp-btn-primary">${esc(ctaBand.btn_products || t("nav_products"))}</a>
+            <a href="#/quality-rd" class="ddp-btn-ghost-light">${esc(ctaBand.btn_rd || t("nav_rd"))}</a>
           </div>
         </div>
       </section>`;
+
+    appRoot.querySelectorAll("[data-about-scroll]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.getAttribute("data-about-scroll"));
+        if (target) target.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "start" });
+      });
+    });
   }
 
   /* ============================================================
